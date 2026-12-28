@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sakız Adası '26 — İki Aile, Üç Gün, Bir Ada</title>
+<meta name="description" content="26–28 Temmuz 2026 Sakız Adası (Chios) aile gezisi rehberi: plan, plajlar, köyler, lezzetler ve çocuk oyunları.">
+<meta name="theme-color" content="#0e3a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23cfe9f0'/%3E%3Crect x='39' y='20' width='22' height='18' rx='4' fill='%23e79a2e'/%3E%3Crect x='20' y='36' width='60' height='20' rx='5' fill='%230e3a52'/%3E%3Cpath d='M12 56 h76 l-10 16 H22Z' fill='%23f0ece0'/%3E%3Cpath d='M0 84 q12 -10 25 0 t25 0 t25 0 t25 0 V100 H0Z' fill='%2316688a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sakız '26">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="backlink" href="/" aria-label="Tüm seyahatler">‹</a>
+  <h1 id="logoDrop">Sakız Adası '26</h1>
+  <span class="dates">26–28 Temmuz</span>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <p class="eyebrow">İki aile · Üç çocuk · Bir ada</p>
+  <h2>Sakız'a<br><span class="thin">gidiyoruz!</span></h2>
+  <p class="sub">Baharözü & Karagöz kafilesinin 3 günlük Ege kaçamağı — her şey hazır, keyfinize bakın.</p>
+  <div class="countdown" id="countdown" aria-live="polite"></div>
+
+  <div class="sea-stage" aria-hidden="true">
+    <span class="port cesme">ÇEŞME</span>
+    <span class="port sakiz">SAKIZ</span>
+    <svg class="ferry" viewBox="0 0 120 70">
+      <path d="M8 44 h104 l-12 18 H18 Z" fill="#e8e4d8"/>
+      <rect x="30" y="28" width="60" height="16" rx="3" fill="#0e3a52"/>
+      <rect x="46" y="14" width="28" height="14" rx="3" fill="#e79a2e"/>
+      <circle cx="40" cy="36" r="3.4" fill="#8ecadd"/>
+      <circle cx="56" cy="36" r="3.4" fill="#8ecadd"/>
+      <circle cx="72" cy="36" r="3.4" fill="#8ecadd"/>
+      <circle cx="86" cy="36" r="3.4" fill="#8ecadd"/>
+      <path d="M60 14 V6 l12 4 -12 4" fill="#c9302c"/>
+    </svg>
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+    <div class="wave w3"></div>
+  </div>
+</section>
+<div class="xysta" aria-hidden="true"></div>
+
+<main>
+
+<!-- ================= PANEL: PLAN ================= -->
+<section class="panel active" id="panel-plan">
+
+  <div class="now-banner" id="nowBanner" hidden></div>
+
+  <div class="card idea-card" id="ideaCard">
+    <h4>🤔 Şimdi ne yapsak?</h4>
+    <p class="meta">Saate, havaya ve konumuna bakıp tek bir öneri verir. Seçenek yığını yok.</p>
+    <button class="btn citrus" id="ideaBtn" type="button">Bana bir şey öner</button>
+    <div class="idea-out" id="ideaOut" hidden></div>
+  </div>
+
+  <div class="card weather" id="weatherCard" hidden>
+    <h4>🌤️ Sakız'da hava</h4>
+    <div class="wx-strip" id="wxStrip"></div>
+    <p class="meta" id="wxNote"></p>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Yolculuk künyesi</span>
+    <h3>Her şey ayarlandı</h3>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card" id="card-ferry">
+    <h4>⛴️ Feribot — Çeşme → Sakız</h4>
+    <span class="big-time" id="ferryDepart">09:00</span>
+    <p class="meta" id="ferryMeta"></p>
+    <ul>
+      <li><strong>Evden çıkış: <span id="leaveHome">05:30</span></strong> (en geç <span id="leaveHomeLatest">06:00</span> — feribotu kaçırmak yok! 😄)</li>
+      <li>Limanda olma: <strong id="portArrive">07:30</strong> — pasaport ve gümrük işlemleri için</li>
+      <li>Dönüş: <strong>28 Temmuz <span id="returnDepart">18:00</span></strong> · limanda <strong id="returnPortArrive">16:45</strong></li>
+      <li id="visaLine">🟢 Kapı vizesi ONAYLANDI</li>
+    </ul>
+    <a class="btn citrus" id="voucherBtn" href="#" target="_blank" rel="noopener">🎫 Feribot voucher'ı (Baharözü ailesi)</a>
+  </div>
+
+  <div class="card" id="card-car">
+    <h4><a class="tlink" id="carMaps" href="#" target="_blank" rel="noopener">🚗 Kiralık araç — ofis <span class="pin">📍</span></a></h4>
+    <p id="carModel" class="meta"></p>
+    <ul id="carList"></ul>
+    <a class="btn ghost" id="carPhone" href="#">📞 Ofisi ara</a>
+  </div>
+
+  <div class="card">
+    <h4>🏠 Konaklama — <span id="stayName">Chios Shallow Sea</span></h4>
+    <p class="meta" id="stayArea"></p>
+    <ul id="stayList"></ul>
+    <a class="btn citrus" href="https://www.booking.com/hotel/gr/chios-shallow-sea.tr.html" target="_blank" rel="noopener">🔗 Booking sayfası</a>
+    <a class="btn" id="stayMaps" href="#" target="_blank" rel="noopener">📍 Haritada aç</a>
+    <a class="btn ghost" id="stayPhone" href="#">📞 Ev sahibi</a>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Gün gün plan</span>
+    <h3>3 gün, bol seçenek</h3>
+    <p class="lede">Her günün iki planı var — sabah kahvaltıda oylayın, kazanan uygulanır. İkisi de güzeldir, yanlış seçim yok. 😌</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <!-- GÜN 1 -->
+  <div class="card day-card">
+    <div class="day-head">
+      <span class="day-no">1. Gün — 26 Temmuz Pazar</span>
+      <h4>Merhaba Sakız!</h4>
+      <p class="day-sub">Erken kalkış, kısa yolculuk, ilk deniz.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="1. gün plan seçenekleri">
+      <button class="active" data-day="1" data-plan="a">Plan A · Önce şehir</button>
+      <button data-day="1" data-plan="b">Plan B · Önce deniz</button>
+    </div>
+    <div class="plan active" id="plan-1a">
+      <ul class="tl">
+        <li class="hot"><span class="t">05:30</span><span class="what">Yola çıkış 🌙</span><span class="note">Uykucular arabada uyur. Pasaportlar en üstte!</span></li>
+        <li><span class="t">07:30</span><span class="what"><a class="geo" href="https://maps.google.com/?q=%C3%87e%C5%9Fme%20Liman%C4%B1" target="_blank" rel="noopener">Çeşme Limanı</a> — check-in</span><span class="note">Pasaport + gümrük. Kapı vizesi onaylı, evraklar çantada.</span></li>
+        <li class="hot"><span class="t">09:00</span><span class="what">Feribot kalkıyor ⛴️</span><span class="note">Güvertede martı sayma yarışması başlasın (bkz. Bingo).</span></li>
+        <li><span class="t">09:30</span><span class="what">Sakız'a varış + araç teslimi</span><span class="note">Musa & Gizem aracı alırken (<a href="https://goo.gl/maps/hE16Xu5g6xTigEcG8" target="_blank" rel="noopener">Neorion 3</a>, limana 5 dk) diğerleri liman kahvesinde.</span></li>
+        <li><span class="t">10:30</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Chios%20Town" target="_blank" rel="noopener">Chios Town</a> keşfi</span><span class="note">Vounaki Meydanı → <a href="https://maps.google.com/?q=Aplotaria+Street+Chios" target="_blank" rel="noopener">Aplotaria Çarşısı</a> → Ceneviz Kalesi surları. Gölgeli, puset dostu.</span></li>
+        <li><span class="t">12:30</span><span class="what">Öğle: liman tavernası 🐙</span><span class="note">Kordonda balık-meze. Çocuklara patates her yerde var, garanti.</span></li>
+        <li><span class="t">14:30</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a>'a geçiş (10 dk)</span><span class="note">Market molası: su, meyve, kahvaltılık.</span></li>
+        <li class="hot"><span class="t">15:00</span><span class="what">Check-in: <a class="geo" href="https://maps.google.com/?q=Chios%20Shallow%20Sea%20Karfas" target="_blank" rel="noopener">Chios Shallow Sea</a> 🏠</span><span class="note">Karşılamaya gelecekler. Bavulu at, mayoyu giy!</span></li>
+        <li><span class="t">15:45</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Karfas%20Beach%20Chios" target="_blank" rel="noopener">Karfas Plajı</a> 🏖️</span><span class="note">Kapının dibinde: kumlu, sığ, 2 yaş için birebir.</span></li>
+        <li><span class="t">19:30</span><span class="what">Akşam: <a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a> sahil tavernası</span><span class="note">Gün batımına karşı ilk "Yamas!" 🥂</span></li>
+      </ul>
+    </div>
+    <div class="plan" id="plan-1b">
+      <ul class="tl">
+        <li class="hot"><span class="t">05:30</span><span class="what">Yola çıkış 🌙</span><span class="note">Aynı senaryo: en geç 06:00, tercihen 05:30.</span></li>
+        <li><span class="t">09:00</span><span class="what">Feribot + varış + araç teslimi</span><span class="note">Musa & Gizem araçta, ekip kahvede.</span></li>
+        <li><span class="t">10:15</span><span class="what">Doğruca <a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a> 🏖️</span><span class="note">Geç kahvaltı + ilk deniz. Şezlonglu kısım çocuklarla rahat.</span></li>
+        <li class="hot"><span class="t">15:00</span><span class="what">Check-in + öğle uykusu 😴</span><span class="note">2 yaş şekerlemesi = herkese mola.</span></li>
+        <li><span class="t">17:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Daskalopetra%20Chios" target="_blank" rel="noopener">Daskalopetra</a> — Homeros'un Kayası 🗿</span><span class="note"><a href="https://maps.google.com/?q=Daskalopetra+Chios" target="_blank" rel="noopener">20 dk kuzeye</a>. Homeros'un öğrencilerine burada ders verdiği söylenir. Çocuklara masal gibi anlatın!</span></li>
+        <li><span class="t">19:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Chios%20Town" target="_blank" rel="noopener">Chios Town</a> kordonu</span><span class="note">Akşam yemeği + liman ışıkları.</span></li>
+        <li class="hot"><span class="t">21:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Kronos%20Ice%20Cream%20Chios" target="_blank" rel="noopener">Kronos</a> dondurması 🍦</span><span class="note">1930'dan beri! Sakızlı (masticha) mutlaka denenecek.</span></li>
+      </ul>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front">🎁 Günün sürprizi — dokun!</div>
+        <div class="flip-face flip-back">Akşam dondurmacıda "en komik sakızlı dondurma yüz ifadesi" yarışması: kazanan yarınki rotayı seçer! 📸</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GÜN 2 -->
+  <div class="card day-card">
+    <div class="day-head">
+      <span class="day-no">2. Gün — 27 Temmuz Pazartesi</span>
+      <h4>Mastik Diyarı & Siyah Plaj</h4>
+      <p class="day-sub">Güneye yolculuk: desenli evler, volkan taşları, masal sokaklar.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="2. gün plan seçenekleri">
+      <button class="active" data-day="2" data-plan="a">Plan A · Plaj ağırlıklı</button>
+      <button data-day="2" data-plan="b">Plan B · Keşif ağırlıklı</button>
+    </div>
+    <div class="plan active" id="plan-2a">
+      <ul class="tl">
+        <li><span class="t">09:00</span><span class="what">Güneye hareket 🚗</span><span class="note">~40 dk. Yol üstünde sakız ağaçlarına dikkat — "ağlayan" ağaçlar bunlar!</span></li>
+        <li class="hot"><span class="t">09:45</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Pyrgi%20Chios" target="_blank" rel="noopener">Pyrgi</a> — desenli köy 🖤🤍</span><span class="note"><a href="https://maps.google.com/?q=Pyrgi+Chios" target="_blank" rel="noopener">Geometrik "ksista" evler</a>. Meydanda kahve, çocuklara görev: en desenli evi bul!</span></li>
+        <li><span class="t">11:15</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Mavra%20Volia%20Beach%20Chios" target="_blank" rel="noopener">Mavra Volia</a> — siyah plaj 🌑</span><span class="note"><a href="https://maps.google.com/?q=Mavra+Volia+Beach" target="_blank" rel="noopener">Volkanik siyah çakıllar</a>, masmavi su. Deniz ayakkabısı şart; 2 yaş kıyı kenarında.</span></li>
+        <li><span class="t">13:00</span><span class="what">Öğle: <a class="geo" href="https://maps.google.com/?q=Emporios%20Chios" target="_blank" rel="noopener">Emporios</a> limanı 🐟</span><span class="note">Küçük koyun tavernaları — ahtapot burada başka güzel.</span></li>
+        <li class="hot"><span class="t">14:30</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Komi%20Beach%20Chios" target="_blank" rel="noopener">Komi Plajı</a> 🏖️</span><span class="note"><a href="https://maps.google.com/?q=Komi+Beach+Chios" target="_blank" rel="noopener">Uzun kumsal</a>, sığ deniz, şezlong + duş. Çocuk cenneti — kumdan kale vakti.</span></li>
+        <li><span class="t">17:30</span><span class="what">Dönüş yolu + dondurma molası</span><span class="note">Komi sahilinde dondurmacılar var; yol üstünde Armolia çömlek atölyeleri.</span></li>
+        <li><span class="t">19:30</span><span class="what">Akşam: <a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a></span><span class="note">Yorgun ama mutlu. Erken yatış — yarın veda günü.</span></li>
+      </ul>
+    </div>
+    <div class="plan" id="plan-2b">
+      <ul class="tl">
+        <li><span class="t">09:00</span><span class="what">Güneye hareket 🚗</span><span class="note">Önce en uçtaki köyden başlıyoruz.</span></li>
+        <li class="hot"><span class="t">09:50</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Mesta%20Chios" target="_blank" rel="noopener">Mesta</a> — labirent köy 🌀</span><span class="note"><a href="https://maps.google.com/?q=Mesta+Chios" target="_blank" rel="noopener">Korsanlara karşı labirent</a> gibi kurulmuş taş sokaklar. Görev çocuklarda: meydana giden yolu onlar bulacak!</span></li>
+        <li><span class="t">11:30</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Chios%20Mastic%20Museum" target="_blank" rel="noopener">Sakız Müzesi</a> 🌳</span><span class="note"><a href="https://maps.google.com/?q=Chios+Mastic+Museum" target="_blank" rel="noopener">Mastik Müzesi</a> (10:00–18:00, bugün açık). Damla sakızının hikâyesi — bahçesinde sakız ağaçları.</span></li>
+        <li><span class="t">13:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Pyrgi%20Chios" target="_blank" rel="noopener">Pyrgi</a>'de öğle + köy turu</span><span class="note">Meydan tavernasında yemek, desenli evler arasında yürüyüş.</span></li>
+        <li class="hot"><span class="t">15:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Mavra%20Volia%20Beach%20Chios" target="_blank" rel="noopener">Mavra Volia</a> — siyah plaj 🌑</span><span class="note">İkindi serinliğinde deniz + dünyanın en fotojenik plajında aile fotoğrafı.</span></li>
+        <li><span class="t">18:00</span><span class="what">Dönüş: <a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a></span><span class="note">Yolda Armolia'da çömlek vitrinlerine göz atın.</span></li>
+        <li><span class="t">20:00</span><span class="what">Akşam yemeği</span><span class="note">Karfas ya da Chios Town — enerjiye göre.</span></li>
+      </ul>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front">🎁 Günün sürprizi — dokun!</div>
+        <div class="flip-face flip-back">Kumsalda hazine avı: büyükler plajda küçük sürprizler saklar, harita çizilir, çocuklar bulur! 🗺️ (Sürprizleri evden çantaya koymayı unutmayın 🤫)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GÜN 3 -->
+  <div class="card day-card">
+    <div class="day-head">
+      <span class="day-no">3. Gün — 28 Temmuz Salı</span>
+      <h4>Veda Turu & Kebap Finali</h4>
+      <p class="day-sub">Check-out 11:00 · Feribot 18:00 · Akşam Manisa kebabı!</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="3. gün plan seçenekleri">
+      <button class="active" data-day="3" data-plan="a">Plan A · Batı rotası</button>
+      <button data-day="3" data-plan="b">Plan B · Rahat veda</button>
+    </div>
+    <div class="plan active" id="plan-3a">
+      <ul class="tl">
+        <li><span class="t">09:00</span><span class="what">Kahvaltı + bavul + check-out</span><span class="note">En geç 11:00'de çıkış; bavullar araçlara.</span></li>
+        <li class="hot"><span class="t">10:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Anavatos%20Chios" target="_blank" rel="noopener">Anavatos</a> — hayalet köy 🏰</span><span class="note"><a href="https://maps.google.com/?q=Anavatos+Chios" target="_blank" rel="noopener">Kayalık tepede terk edilmiş taş köy</a> — adanın en dramatik manzarası. 2 yaş için taşıyıcı iyi olur; yol üstünde Avgonyma'da fotoğraf molası.</span></li>
+        <li><span class="t">11:45</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Nea%20Moni%20Chios" target="_blank" rel="noopener">Nea Moni Manastırı</a> ✨</span><span class="note"><a href="https://maps.google.com/?q=Nea+Moni+Chios" target="_blank" rel="noopener">1000 yıllık UNESCO mirası</a> — Bizans mozaikleri. Kısa ve etkileyici bir mola.</span></li>
+        <li><span class="t">13:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Lithi%20Beach%20Chios" target="_blank" rel="noopener">Lithi Plajı</a> + balık öğlesi 🐟</span><span class="note"><a href="https://maps.google.com/?q=Lithi+Beach+Chios" target="_blank" rel="noopener">Batı kıyısının kumlu koyu</a>; plaj tavernasında taze balık, ardından son deniz.</span></li>
+        <li><span class="t">15:45</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Chios%20Town" target="_blank" rel="noopener">Chios Town</a>'a dönüş (35 dk)</span><span class="note">Hızlı hediyelik turu: damla sakızı, sakız reçeli, loukoumi.</span></li>
+        <li class="hot"><span class="t">16:30</span><span class="what"><a class="geo" href="https://goo.gl/maps/hE16Xu5g6xTigEcG8" target="_blank" rel="noopener">Araç iadesi</a> 🚗</span><span class="note">Neorion 3 ofisine teslim, limana yürüme mesafesi.</span></li>
+        <li class="hot"><span class="t">18:00</span><span class="what">Feribot: <a class="geo" href="https://maps.google.com/?q=Chios%20Port" target="_blank" rel="noopener">Sakız → Çeşme</a> ⛴️</span><span class="note">Güvertede veda + Bingo ödül töreni!</span></li>
+        <li><span class="t">20:30</span><span class="what">Manisa: <a class="geo" href="https://maps.google.com/?q=Spor%20Kebap%20Manisa" target="_blank" rel="noopener">Spor Kebapçısı</a> 🍢</span><span class="note"><a href="https://maps.google.com/?q=Spor+Kebap+Manisa" target="_blank" rel="noopener">Ali Koç'un da yediği</a> meşhur Manisa kebabıyla kapanış.</span></li>
+      </ul>
+    </div>
+    <div class="plan" id="plan-3b">
+      <ul class="tl">
+        <li><span class="t">09:00</span><span class="what">Ağırdan kahvaltı + bavul</span><span class="note">Check-out 11:00 — acele yok.</span></li>
+        <li class="hot"><span class="t">11:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a>'ta son deniz 🏖️</span><span class="note">Plaj zaten evin önünde; duşlar plajda var.</span></li>
+        <li><span class="t">13:30</span><span class="what">Öğle: <a class="geo" href="https://maps.google.com/?q=Karfas%20Chios" target="_blank" rel="noopener">Karfas</a> tavernası</span><span class="note">Mastelo peyniri ızgarası şansı — son fırsat!</span></li>
+        <li><span class="t">15:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Chios%20Town" target="_blank" rel="noopener">Chios Town</a> hediyelik turu 🛍️</span><span class="note">Aplotaria'da damla sakızı, sakızlı kurabiye, sabun; çocuklara küçük hatıralar.</span></li>
+        <li class="hot"><span class="t">16:00</span><span class="what"><a class="geo" href="https://maps.google.com/?q=Kronos%20Ice%20Cream%20Chios" target="_blank" rel="noopener">Kronos</a> finali 🍦</span><span class="note">Son bir sakızlı dondurma — gelenek tamamlanır.</span></li>
+        <li class="hot"><span class="t">16:30</span><span class="what"><a class="geo" href="https://goo.gl/maps/hE16Xu5g6xTigEcG8" target="_blank" rel="noopener">Araç iadesi</a> 🚗</span><span class="note">Neorion 3 — sonra limana yürüyüş.</span></li>
+        <li class="hot"><span class="t">18:00</span><span class="what">Feribot: <a class="geo" href="https://maps.google.com/?q=Chios%20Port" target="_blank" rel="noopener">Sakız → Çeşme</a> ⛴️</span><span class="note">Bingo ödül töreni güvertede!</span></li>
+        <li><span class="t">20:30</span><span class="what">Manisa: <a class="geo" href="https://maps.google.com/?q=Spor%20Kebap%20Manisa" target="_blank" rel="noopener">Spor Kebapçısı</a> 🍢</span><span class="note">Manisa kebabı finali — eve mis gibi kokularla dönüş.</span></li>
+      </ul>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front">🎁 Günün sürprizi — dokun!</div>
+        <div class="flip-face flip-back">Feribotta ödül töreni: Sakız Bingo şampiyonuna madalya + dönüşte kebapta ilk sipariş hakkı! 🏅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANEL: PLAJLAR ================= -->
+<section class="panel" id="panel-beach">
+  <div class="card near-card" id="nearCard">
+    <h4>📍 Yanımda ne var?</h4>
+    <p class="meta" id="nearHint">Konum iznini bir kez ver — liste hareket ettikçe kendini günceller. İnternet gerekmez.</p>
+    <button class="btn citrus" id="nearBtn" type="button">📍 Konumumu kullan</button>
+    <div class="near-status" id="nearStatus" hidden></div>
+    <div class="near-filters" id="nearFilters" hidden>
+      <button class="active" data-f="all" type="button">Hepsi</button>
+      <button data-f="beach" type="button">🏖️ Plaj</button>
+      <button data-f="spot" type="button">🏘️ Gezilecek</button>
+      <button data-f="food" type="button">🍽️ Yemek</button>
+    </div>
+    <div class="near-list" id="nearList"></div>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Plaj rehberi</span>
+    <h3>Hangi plaj, hangi çocuğa?</h3>
+    <p class="lede">Damla sayısı = çocuklarla rahatlık puanı (🌢 5 üzerinden). Hepsi haritaya bağlı, dokun ve git.</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card" id="card-karfas">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Karfas+Beach+Chios" target="_blank" rel="noopener">🏖️ Karfas <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 5">🌢🌢🌢🌢🌢</span></div>
+    <p class="meta">Evimizin önündeki plaj. Yumuşak kum, diz boyu ilerleyen sığ deniz — 2 yaş için adanın en iyisi.</p>
+    <div class="beach-facts">
+      <span class="tag">Kum</span><span class="tag">Sığ ve ılık</span><span class="tag">Şezlong + duş</span><span class="tag">Kafeler yanında</span><span class="tag sea">Eve 3 dk</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-komi">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Komi+Beach+Chios" target="_blank" rel="noopener">🏖️ Komi <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 5">🌢🌢🌢🌢🌢</span></div>
+    <p class="meta">Güneyin uzun kumsalı. Sığ, dalgasız, arkası taverna dolu — 2. günün plaj yıldızı.</p>
+    <div class="beach-facts">
+      <span class="tag">İnce kum</span><span class="tag">Çok sığ</span><span class="tag">Taverna + dondurma</span><span class="tag sea">Karfas'a 35 dk</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-mavra">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Mavra+Volia+Beach+Chios" target="_blank" rel="noopener">🌑 Mavra Volia <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 3">🌢🌢🌢<span class="off">🌢🌢</span></span></div>
+    <p class="meta">Adanın imzası: volkanik siyah çakıllar + kobalt mavisi su. Manzara 10/10; deniz çabuk derinleşir.</p>
+    <div class="beach-facts">
+      <span class="tag dark">Siyah çakıl</span><span class="tag warn">Deniz ayakkabısı şart</span><span class="tag warn">2 yaş kıyıda</span><span class="tag">Gölge yok — şapka!</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-lithi">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Lithi+Beach+Chios" target="_blank" rel="noopener">🐟 Lithi <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 4">🌢🌢🌢🌢<span class="off">🌢</span></span></div>
+    <p class="meta">Batı kıyısının sakin, kumlu koyu. Plajın dibinde balık tavernaları — öğle yemeği + deniz kombosu.</p>
+    <div class="beach-facts">
+      <span class="tag">Kum</span><span class="tag">Sığ</span><span class="tag">Balık tavernası</span><span class="tag sea">3. gün Plan A'da</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-agiafotini">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Agia+Fotini+Beach+Chios" target="_blank" rel="noopener">🤍 Agia Fotini <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 4">🌢🌢🌢🌢<span class="off">🌢</span></span></div>
+    <p class="meta">Karfas'ın 10 dk güneyinde, beyaz çakıllı, berrak sulu sakin koy. Karfas kalabalık gelirse B planı.</p>
+    <div class="beach-facts">
+      <span class="tag">İnce çakıl</span><span class="tag">Berrak su</span><span class="tag">Sakin</span><span class="tag sea">Karfas'a 10 dk</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-vroulidia">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Vroulidia+Beach+Chios" target="_blank" rel="noopener">🕵️ Vroulidia <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 2">🌢🌢<span class="off">🌢🌢🌢</span></span></div>
+    <p class="meta">Adanın güney ucunda saklı mini koy — beyaz çakıl, turkuaz su. Merdivenle iniliyor; büyük çocuklarla kısa macera, puset gelemez.</p>
+    <div class="beach-facts">
+      <span class="tag warn">Merdivenli iniş</span><span class="tag">Manzara 5/5</span><span class="tag">Küçük ve sessiz</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-limnionas">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Megas+Limnionas+Beach+Chios" target="_blank" rel="noopener">🏖️ Megas Limnionas <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 4">🌢🌢🌢🌢<span class="off">🌢</span></span></div>
+    <p class="meta">Karfas'ın 5 dk güneyindeki küçük kardeşi: kum + sığ deniz, kıyısında tavernalar. Karfas kalabalık geldiğinde ilk kaçış noktası.</p>
+    <div class="beach-facts">
+      <span class="tag">Kum</span><span class="tag">Sığ</span><span class="tag">Kıyıda taverna</span><span class="tag sea">Eve 5 dk</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-elinda">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Elinda+Beach+Chios" target="_blank" rel="noopener">🌅 Elinda <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 3">🌢🌢🌢<span class="off">🌢🌢</span></span></div>
+    <p class="meta">Batı yolunun üstünde, zeytinliklerle çevrili korunaklı koy. Deniz cam gibi durgun; gün batımı adanın en iyilerinden. 3. gün Batı rotasıyla birleşir.</p>
+    <div class="beach-facts">
+      <span class="tag">İnce çakıl</span><span class="tag">Dalgasız</span><span class="tag warn">Tesis yok — su alın</span><span class="tag sea">Anavatos yoluna 10 dk</span>
+    </div>
+  </div>
+
+  <div class="card" id="card-dynami">
+    <div class="beach-head"><h4><a class="tlink" href="https://maps.google.com/?q=Agia+Dynami+Beach+Chios" target="_blank" rel="noopener">💎 Agia Dynami <span class="pin">📍</span></a></h4><span class="drops" aria-label="5 üzerinden 3">🌢🌢🌢<span class="off">🌢🌢</span></span></div>
+    <p class="meta">Olympi'nin altında saklı mini koy — adanın en turkuaz suyu burada derler. Küçük, sakin, masalsı. 2. gün güney turuna 15 dk'lık tatlı bir sapak.</p>
+    <div class="beach-facts">
+      <span class="tag">Beyaz kum + çakıl</span><span class="tag">Turkuaz</span><span class="tag warn">Gölge az — şemsiye</span><span class="tag sea">Olympi'ye 10 dk</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>🧠 Plaj taktikleri</h4>
+    <ul>
+      <li>Deniz ayakkabıları çakıl plajların anahtarı — üçü de çantada olsun.</li>
+      <li>En sıcak saatler (13:00–16:00) için: Karfas'ın şezlonglu bölümü gölgelikli.</li>
+      <li>2 yaş uykusu plaj dönüş saatine denk gelirse araç = mobil uyku odası. 😴</li>
+      <li>Duş + üst değiştirme: Karfas ve Komi'de var, Mavra Volia'da yok.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PANEL: KEŞİF ================= -->
+<section class="panel" id="panel-explore">
+  <div class="section-head">
+    <span class="kicker">Ada haritası</span>
+    <h3>Nereye dokunursan oraya</h3>
+    <p class="lede">Noktalara dokun — ilgili karta götürür. Yeşil: köy & keşif, mavi: plaj.</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card map-card">
+    <svg id="islandMap" viewBox="0 0 300 500" role="group" aria-label="Sakız Adası haritası">
+      <path d="M161,39 C185,42 196,70 203,96 C216,130 238,168 246,201 C250,225 248,240 249,258
+               C251,278 254,292 250,306 C244,330 228,345 217,363 C205,388 192,405 182,420
+               C177,428 173,431 169,435 C160,448 152,462 146,473 C134,470 120,466 111,459
+               C96,436 78,392 68,364 C74,344 92,322 104,310 C114,300 124,292 133,287
+               C112,268 84,232 74,205 C68,172 82,132 96,110 C112,80 138,50 161,39 Z"
+            fill="#e6eedd" stroke="#567f5b" stroke-width="3" stroke-linejoin="round"/>
+      <text x="150" y="150" text-anchor="middle" class="map-label-big">SAKIZ</text>
+      <g class="map-dot sea" data-target="card-ferry" data-panel="panel-plan"><circle cx="243" cy="258" r="9"/><text x="230" y="252">Liman ⛴️</text></g>
+      <g class="map-dot sea" data-target="card-karfas" data-panel="panel-beach"><circle cx="243" cy="306" r="9"/><text x="230" y="310">Karfas 🏠</text></g>
+      <g class="map-dot sea" data-target="card-agiafotini" data-panel="panel-beach"><circle cx="234" cy="330" r="9"/><text x="222" y="348">A. Fotini</text></g>
+      <g class="map-dot sea" data-target="card-komi" data-panel="panel-beach"><circle cx="182" cy="419" r="9"/><text x="196" y="415">Komi</text></g>
+      <g class="map-dot sea" data-target="card-mavra" data-panel="panel-beach"><circle cx="166" cy="440" r="9"/><text x="180" y="447">M. Volia</text></g>
+      <g class="map-dot sea" data-target="card-vroulidia" data-panel="panel-beach"><circle cx="146" cy="466" r="9"/><text x="140" y="488">Vroulidia</text></g>
+      <g class="map-dot sea" data-target="card-lithi" data-panel="panel-beach"><circle cx="130" cy="288" r="9"/><text x="88" y="282">Lithi</text></g>
+      <g class="map-dot" data-target="card-pyrgi" data-panel="panel-explore"><circle cx="146" cy="395" r="9"/><text x="112" y="390">Pyrgi</text></g>
+      <g class="map-dot" data-target="card-mesta" data-panel="panel-explore"><circle cx="89" cy="363" r="9"/><text x="56" y="352">Mesta</text></g>
+      <g class="map-dot" data-target="card-anavatos" data-panel="panel-explore"><circle cx="140" cy="228" r="9"/><text x="98" y="222">Anavatos</text></g>
+      <g class="map-dot" data-target="card-neamoni" data-panel="panel-explore"><circle cx="176" cy="254" r="9"/><text x="188" y="248">Nea Moni</text></g>
+      <g class="map-dot" data-target="card-daskalopetra" data-panel="panel-explore"><circle cx="238" cy="207" r="9"/><text x="176" y="200">Daskalopetra</text></g>
+      <g class="map-dot sea" data-target="card-limnionas" data-panel="panel-beach"><circle cx="238" cy="317" r="7"/></g>
+      <g class="map-dot sea" data-target="card-elinda" data-panel="panel-beach"><circle cx="109" cy="314" r="9"/><text x="120" y="318">Elinda</text></g>
+      <g class="map-dot sea" data-target="card-dynami" data-panel="panel-beach"><circle cx="118" cy="440" r="9"/><text x="60" y="434">A. Dynami</text></g>
+      <g class="map-dot" data-target="card-cave" data-panel="panel-explore"><circle cx="103" cy="412" r="9"/><text x="52" y="406">Mağara</text></g>
+      <g class="map-dot" data-target="card-kambos" data-panel="panel-explore"><circle cx="228" cy="282" r="9"/><text x="170" y="278">Kambos</text></g>
+    </svg>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Köyler & yerler</span>
+    <h3>Adanın masal tarafı</h3>
+    <p class="lede">Sakız'ın köyleri korsanlara karşı labirent gibi kurulmuş — çocuklara "kale köyler" diye anlatın, keşif oyuna dönsün.</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card" id="card-pyrgi">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Pyrgi+Chios" target="_blank" rel="noopener">🖤 Pyrgi — desenli köy <span class="pin">📍</span></a></h4>
+    <p class="meta">Evleri gri-beyaz geometrik desenlerle kazınmış ("ksista" tekniği) — Yunanistan'da başka örneği yok. Meydanda domatesler balkonlardan sarkar, kahveler meydanı izler.</p>
+    <div class="beach-facts"><span class="tag">2. gün rotasında</span><span class="tag sea">Karfas'a 40 dk</span><span class="tag">Puset kısmen OK</span></div>
+  </div>
+
+  <div class="card" id="card-mesta">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Mesta+Chios" target="_blank" rel="noopener">🌀 Mesta — labirent köy <span class="pin">📍</span></a></h4>
+    <p class="meta">Taş kemerli sokaklar birbirine öyle dolanır ki köyün kendisi bir bulmaca. Ortadaki meydanda Taksiarhis Kilisesi ve gölgeli tavernalar. Kaybolmak serbest — zaten plan bu.</p>
+    <div class="beach-facts"><span class="tag">2. gün Plan B</span><span class="tag warn">Taş zemin — taşıyıcı iyi olur</span></div>
+  </div>
+
+  <div class="card" id="card-anavatos">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Anavatos+Chios" target="_blank" rel="noopener">🏰 Anavatos — hayalet köy <span class="pin">📍</span></a></h4>
+    <p class="meta">Kayalık bir tepeye yapışmış, terk edilmiş taş köy. Uzaktan kayadan ayırt edilmiyor. Adanın en etkileyici manzarası — sabah serinliğinde gidilir.</p>
+    <div class="beach-facts"><span class="tag">3. gün Plan A</span><span class="tag warn">Dik patika — 2 yaş taşıyıcıda</span></div>
+  </div>
+
+  <div class="card" id="card-neamoni">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Nea+Moni+Chios" target="_blank" rel="noopener">✨ Nea Moni — 1000 yıllık manastır <span class="pin">📍</span></a></h4>
+    <p class="meta">Bizans döneminden kalma UNESCO Dünya Mirası; altın mozaikleri Türkiye'deki Ayasofya ustalarının çağdaşları yapmış. Kısa ziyaret, büyük etki.</p>
+    <div class="beach-facts"><span class="tag">3. gün Plan A</span><span class="tag">Omuzlar kapalı — şal alın</span></div>
+  </div>
+
+  <div class="card">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Chios+Mastic+Museum" target="_blank" rel="noopener">🌳 Sakız Müzesi (Mastic Museum) <span class="pin">📍</span></a></h4>
+    <p class="meta">Damla sakızının 3000 yıllık hikâyesi modern bir müzede. Bahçesi sakız ağaçlarıyla dolu — "ağlayan ağacı" burada canlı görürsünüz. 10:00–18:00 (Salı kapalı; bizim pazartesi uygun).</p>
+    <div class="beach-facts"><span class="tag">2. gün Plan B</span><span class="tag">Bebek arabası OK</span></div>
+  </div>
+
+  <div class="card" id="card-daskalopetra">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Daskalopetra+Chios" target="_blank" rel="noopener">🗿 Daskalopetra — Homeros'un Kayası <span class="pin">📍</span></a></h4>
+    <p class="meta">Rivayete göre Homeros öğrencilerine bu kayanın üstünde ders verirdi. Deniz kenarında kısa bir durak; İlyada'yı yazan adamın "sınıfında" fotoğraf çektirilir.</p>
+    <div class="beach-facts"><span class="tag">1. gün Plan B</span><span class="tag sea">Chios Town'a 15 dk</span></div>
+  </div>
+
+  <div class="card" id="card-cave">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Olympi+Cave+Chios" target="_blank" rel="noopener">🦇 Olympi Mağarası <span class="pin">📍</span></a></h4>
+    <p class="meta">57 milyon yıllık sarkıt-dikit sarayı — ışıklandırılmış yürüyüş yoluyla ~30 dk'lık rehberli tur. 7-8 yaş için "vay be" garantili; 2 yaş kucakta iner (merdivenli). 2. gün Plan B'ye cuk oturur; saatleri girişte sorun.</p>
+    <div class="beach-facts"><span class="tag">Rehberli tur</span><span class="tag">Serin — hırka alın</span><span class="tag sea">Olympi'ye 5 dk</span></div>
+  </div>
+
+  <div class="card" id="card-kambos">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Kambos+Chios" target="_blank" rel="noopener">🍊 Kambos — narenciye köşkleri <span class="pin">📍</span></a></h4>
+    <p class="meta">Yüksek taş duvarlı sokaklar, ardında portakal-mandalina bahçeleri ve Ceneviz köşkleri. <a href="https://maps.google.com/?q=Citrus+Memories+Museum+Chios" target="_blank" rel="noopener">Citrus Museum</a>'un bahçe kafesinde narenciye reçelli mola çok iyi gider. Chios Town'a 10 dk — 1. veya 3. güne kolayca sıkışır.</p>
+    <div class="beach-facts"><span class="tag">Bahçe kafe</span><span class="tag">Puset OK</span><span class="tag sea">Şehre 10 dk</span></div>
+  </div>
+
+  <div class="card">
+    <h4><a class="tlink" href="https://maps.google.com/?q=Windmills+of+Chios+Vrontados" target="_blank" rel="noopener">🌬️ Vrontados yel değirmenleri <span class="pin">📍</span></a></h4>
+    <p class="meta">Deniz kenarında yan yana dört taş değirmen — adanın en fotojenik köşelerinden. Daskalopetra'nın hemen yanında; Homeros Kayası'na giderken 10 dk'lık fotoğraf molası olarak birleştirin.</p>
+    <div class="beach-facts"><span class="tag">Fotoğraf durağı</span><span class="tag sea">Daskalopetra'nın yanı</span></div>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Lezzet haritası</span>
+    <h3>Ne yenir, ne alınır?</h3>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <h4>🍦 Mutlaka tadın</h4>
+    <ul>
+      <li><strong>Sakızlı dondurma</strong> — Chios Town'da <a href="https://maps.google.com/?q=Kronos+Ice+Cream+Chios" target="_blank" rel="noopener">Kronos (1930'dan beri)</a> klasik durak.</li>
+      <li><strong>Mastelo peyniri</strong> — adaya özgü, ızgarada servis edilir; çocuklar da bayılır.</li>
+      <li><strong>Ypovrichio ("denizaltı")</strong> — soğuk suya batırılmış vanilya/sakız macunu çubuğu; çocuk klasiği.</li>
+      <li><strong>Taze balık & ahtapot</strong> — Emporios ve Lithi tavernalarında güneş kurusu ahtapot.</li>
+      <li><strong>Souvlaki</strong> — garantici çocuklar için her yerde güvenli liman.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🛍️ Bavula girecekler</h4>
+    <ul>
+      <li><strong>Damla sakızı (mastiha)</strong> — dünyada sadece bu adada üretilir; ELMA marka sakızlar hediyelik klasiği.</li>
+      <li><strong>Sakızlı reçel & loukoumi</strong> — kahve yanına.</li>
+      <li><strong>Sakızlı sabun ve krem</strong> — bavul dostu hediyeler.</li>
+      <li><strong>Armolia çömlekleri</strong> — 2. gün yol üstünde atölyeler.</li>
+    </ul>
+    <p class="meta">Alışveriş için en iyi yer: Chios Town, Aplotaria Çarşısı (3. gün planda var).</p>
+  </div>
+
+  <div class="card">
+    <h4>🍽️ Nerede yiyelim? — bölge bölge</h4>
+    <p class="meta">İsme dokun, harita açılır — canlı puanı da orada görürsün. Aşağıdaki puanlar Temmuz 2026 derlemesi; Google'da ±0,1 oynayabilir.</p>
+    <ul class="eat">
+      <li class="eat-tier">Muhakkak gidilmeli</li>
+      <li class="must"><a href="https://maps.google.com/?q=To+Kechrimpari+Chios" target="_blank" rel="noopener">To Kechrimpari</a> <span class="rate top">★ 4,8</span><span class="where">Chios Town · 1.500+ değerlendirme</span>Adanın en sevilen meze evi — küçük tabaklar, ouzo, kalabalık bir Yunan akşamı. Kalabalık olur, erken gidin ya da arayıp masa ayırtın.</li>
+      <li class="must"><a href="https://maps.google.com/?q=Karatzas+Karfas+Chios" target="_blank" rel="noopener">Karatzas</a> <span class="rate top">★ 4,8</span><span class="where">Karfas plajı · yürüme mesafesi 🚶</span>Tam evin dibinde, kumun üstünde: ev yapımı Yunan mutfağı. Bu puanla bu mesafe kaçırılmaz — akşamlardan biri buraya.</li>
+
+      <li class="eat-tier">Çok iyi</li>
+      <li><a href="https://maps.google.com/?q=Bachari+Agia+Ermioni+Chios" target="_blank" rel="noopener">Bachari</a> <span class="rate hi">★ 4,6</span><span class="where">Agia Ermioni · eve 5 dk</span>Koy manzaralı deniz ürünleri — "özel akşam" adayı.</li>
+      <li><a href="https://maps.google.com/?q=The+Pastards+Chios" target="_blank" rel="noopener">The Pastards</a> <span class="rate hi">★ 4,6</span><span class="where">Chios Town, liman</span>Pizza & makarna — çocuklarda garanti liman.</li>
+      <li><a href="https://maps.google.com/?q=To+Asteri+Avgonima+Chios" target="_blank" rel="noopener">To Asteri</a> <span class="rate hi">★ 4,5</span><span class="where">Avgonyma · 3. gün Plan A</span>Ege'ye bakan teras; Anavatos yolunun öğle durağı.</li>
+      <li><a href="https://maps.google.com/?q=Hotzas+Tavern+Chios" target="_blank" rel="noopener">Hotzas</a> <span class="rate hi">★ 4,4</span><span class="where">Chios Town</span>Adanın klasiği, her şey el yapımı — yoğurtlu kuzu kebabı meşhur.</li>
+
+      <li class="eat-tier">Yol üstü & bölgesel</li>
+      <li><a href="https://maps.google.com/?q=Taverna+Mouria+Vrontados+Chios" target="_blank" rel="noopener">Taverna Mouria</a> <span class="rate">★ 4,3</span><span class="where">Vrontados · Daskalopetra yanı</span>200 yıllık dut ağacının altında, deniz manzarası; fiyatlar da uygun.</li>
+      <li><a href="https://maps.google.com/?q=Ice+Creams+Kronos+Chios" target="_blank" rel="noopener">Kronos</a> <span class="rate">★ 4,3</span><span class="where">Chios Town 🍦</span>1930'dan beri — sakızlı dondurma burada denenir.</li>
+      <li><a href="https://maps.google.com/?q=Kyra+Despoina+Lithi+Chios" target="_blank" rel="noopener">Kyra Despoina</a> <span class="rate">★ 4,2</span><span class="where">Lithi plajı · 3. gün</span>1953'ten beri; taze balık, ayağın kumda.</li>
+      <li><a href="https://maps.google.com/?q=Mestousiko+Mesta+Chios" target="_blank" rel="noopener">Mestousiko</a> <span class="rate">★ 4,0</span><span class="where">Mesta meydanı</span>Izgara + ev yemekleri; labirent turundan sonra.</li>
+      <li><a href="https://maps.google.com/?q=Pizza+Likos+Komi+Chios" target="_blank" rel="noopener">Pizza Likos</a> <span class="rate">★ 4,0</span><span class="where">Komi plajı</span>Pizza ve peynirli pide (evet, pide!) — plaj günü pratik çözüm.</li>
+      <li><a href="https://maps.google.com/?q=Meltemaki+Katarraktis+Chios" target="_blank" rel="noopener">Meltemaki</a><span class="where">Katarraktis · Komi dönüşü</span>1997'den beri masalar denizin dibinde; mastelo dolgulu kalamar. Puanı derleyemedim, gidince siz bakın.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>💡 Biliyor muydunuz?</h4>
+    <ul>
+      <li>Sakız ağacı dünyanın her yerinde yetişir ama <strong>sadece bu adanın güneyinde "ağlar"</strong> — reçinesi damla damla toplanır.</li>
+      <li>Adanın Türkçe adı da buradan gelir: Sakız Adası. Yunanlar "Hios" der.</li>
+      <li>Çeşme ile Sakız arası yaklaşık <strong>8 deniz mili</strong> — feribot yolculuğu çay içimi kadar.</li>
+      <li>Mavra Volia'nın siyah taşları eski bir volkan patlamasının hediyesi.</li>
+      <li>Homeros'un bu adada doğduğuna inanılır — İlyada'nın yazarıyla hemşehri oluyorsunuz (2 günlüğüne).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PANEL: ÇOCUKLAR ================= -->
+<section class="panel" id="panel-kids">
+  <div class="section-head">
+    <span class="kicker">Çocuk üssü</span>
+    <h3>Sakız Bingo 🎯</h3>
+    <p class="lede">Görevi yapan kutuya basar, damga alır. Hepsini toplayan feribotta madalya töreniyle ŞAMPİYON ilan edilir!</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="bingo-grid" id="bingoGrid"></div>
+  <p class="bingo-status" id="bingoStatus"></p>
+  <div style="text-align:center">
+    <button class="btn ghost" id="bingoReset">Bingoyu sıfırla</button>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Mini dil okulu</span>
+    <h3>5 dakikada Yunanca</h3>
+    <p class="lede">Tavernada bir "efharisto" demek, dondurmada bonus gülümseme getirir. Garanti.</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="phrase"><span class="gr">Yasu! <small>(Γεια σου)</small></span><span class="tr">Merhaba / Selam</span></div>
+    <div class="phrase"><span class="gr">Kalimera</span><span class="tr">Günaydın</span></div>
+    <div class="phrase"><span class="gr">Efharisto</span><span class="tr">Teşekkürler</span></div>
+    <div class="phrase"><span class="gr">Parakalo</span><span class="tr">Lütfen / Rica ederim</span></div>
+    <div class="phrase"><span class="gr">Ne</span><span class="tr">EVET! (şaşırtmaca — "ne" evet demek 😄)</span></div>
+    <div class="phrase"><span class="gr">Ohi</span><span class="tr">Hayır</span></div>
+    <div class="phrase"><span class="gr">Pagoto</span><span class="tr">Dondurma (en kritik kelime 🍦)</span></div>
+    <div class="phrase"><span class="gr">Nero</span><span class="tr">Su</span></div>
+    <div class="phrase"><span class="gr">Poso kani?</span><span class="tr">Kaç para?</span></div>
+    <div class="phrase"><span class="gr">Yamas!</span><span class="tr">Şerefe!</span></div>
+  </div>
+
+  <div class="card">
+    <h4>🚗 Araçta oyunlar</h4>
+    <ul>
+      <li><strong>Renk avı:</strong> ilk mavi kapıyı / ilk kediyi / ilk sakız ağacını gören puan alır.</li>
+      <li><strong>Yunanca tabela okuma:</strong> ΤΑΒΕΡΝΑ'yı ilk sökebilen kazanır (cevap: taverna!).</li>
+      <li><strong>Masal modu:</strong> Anavatos yolunda "taş köyün sırrı" masalını büyükler uydurur, çocuklar devamını getirir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PANEL: CEPTE ================= -->
+<section class="panel" id="panel-pocket">
+  <div class="section-head">
+    <span class="kicker">Cepte dursun</span>
+    <h3>Belgeler & numaralar</h3>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <h4>📄 Rezervasyon künyeleri</h4>
+    <ul>
+      <li>⛴️ Feribot: <strong>Feribotlines</strong> · <span id="pkVisa"></span></li>
+      <li>🏠 Otel: <strong id="pkStay"></strong></li>
+      <li>🚗 Araç: <strong id="pkCar"></strong></li>
+    </ul>
+    <a class="btn citrus" id="pkVoucher" href="#" target="_blank" rel="noopener">🎫 Feribot voucher'ı (Baharözü ailesi)</a>
+  </div>
+
+  <div class="card">
+    <h4>📞 Önemli numaralar</h4>
+    <ul>
+      <li>🏠 Ev sahibi: <a id="pkStayPhone" href="#">+30 227 103 0399</a></li>
+      <li>🚗 Araç ofisi (Avance): <a id="pkCarPhone" href="#">+30 227 102 1666</a></li>
+      <li>⛴️ Feribotlines: <a id="pkFerryPhone" href="#">+90 850 885 0097</a></li>
+      <li>🚨 Acil durum (AB geneli): <a href="tel:112">112</a></li>
+      <li>💊 Eczane = yeşil haç tabelası (ΦΑΡΜΑΚΕΙΟ)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>💶 Para & pratik</h4>
+    <ul>
+      <li>💶 <strong>Nakit durumu: toplam ~100 €</strong> — köy tavernası, plaj büfesi gibi "sadece nakit" yerlere saklayın. Gerisi dert değil: kredi kartı her yerde sorunsuz geçiyor.</li>
+      <li>Araç depozitosu (868 €) için <strong>Gizem adına, üzerinde numarası yazılı fiziksel kart</strong> — limiti kontrol edin.</li>
+      <li>Saat farkı yok — yazın Yunanistan ve Türkiye aynı saatte. 🎉</li>
+      <li>Telefon: yurt dışı paketi alın ya da ev + taverna wifi'ı; sınırda otomatik Yunan operatörüne geçer.</li>
+      <li>Trafik aynı (sağdan); Türk ehliyeti geçerli. Köy yolları dar — kornaya değil sabra güvenin.</li>
+      <li>Benzinci güneyde seyrek — 2. gün çıkmadan depoya bakın.</li>
+      <li>Musluk suyu yerine şişe su; marketler bol.</li>
+      <li>26'sı Pazar: bazı dükkânlar kapalı olabilir; market ihtiyacını cumartesiden değil, adada ilk gün öğleden önce alın.</li>
+      <li>Öğle 14:00–17:30 arası küçük dükkânlar "siesta"da olabilir.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>👶 2 yaş özel notları</h4>
+    <ul>
+      <li>Puset: Chios Town kordonu, Karfas, Sakız Müzesi rahat. Mesta/Anavatos taş zemin — <strong>taşıyıcı</strong> kurtarır.</li>
+      <li>Öğle uykusunu araç yolculuklarına denk getirin (2. gün güney yolu ~40 dk, cuk oturur).</li>
+      <li>Bez, mama, tanıdık atıştırmalıklar yeterli stokla — marka bulmak garantili değil.</li>
+      <li>Ateş düşürücü + termometre çantada; eczaneler öğlen kapanabiliyor.</li>
+    </ul>
+  </div>
+
+  <div class="section-head">
+    <span class="kicker">Son kontrol</span>
+    <h3>Bavul listesi</h3>
+    <p class="lede">İşaretledikleriniz telefonda kayıtlı kalır — havalimanı klasiği "acaba aldık mı?" krizine son.</p>
+    <div class="xysta-zigzag" aria-hidden="true"></div>
+  </div>
+
+  <div class="card" id="checklist"></div>
+  <div style="text-align:center">
+    <button class="btn ghost" id="checkReset">Listeyi sıfırla</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="xysta on-dark flip" aria-hidden="true" style="margin:-26px -16px 18px"></div>
+  <p class="fam">Baharözü & Karagöz kafilesi · Sakız Adası 2026</p>
+  <p>İki aile, üç çocuk, bir ada — hatıralar burada başlar. 🌊</p>
+  <p style="opacity:0.6;font-size:0.75rem">Hava durumu: Open-Meteo</p>
+</footer>
+
+<nav class="tabbar" aria-label="Bölümler">
+  <button class="active" data-panel="panel-plan"><span class="ico">🗓️</span>Plan</button>
+  <button data-panel="panel-beach"><span class="ico">🏖️</span>Plajlar</button>
+  <button data-panel="panel-explore"><span class="ico">🏘️</span>Keşif</button>
+  <button data-panel="panel-kids"><span class="ico">🎯</span>Çocuklar</button>
+  <button data-panel="panel-pocket"><span class="ico">🎒</span>Cepte</button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

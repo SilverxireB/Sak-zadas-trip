@@ -85,6 +85,15 @@ a { color: var(--sea); }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
+.topbar .backlink {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--sea);
+  text-decoration: none;
+  padding: 0 6px 3px 0;
+  font-weight: 700;
+}
+.topbar h1 { cursor: pointer; }
 .topbar .drop-btn {
   background: none;
   border: none;

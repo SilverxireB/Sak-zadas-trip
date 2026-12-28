@@ -1,32 +1,39 @@
-# Sakız Adası '26 🌊
+# Seyahatler 🧳
 
-İki ailenin 26–28 Temmuz 2026 Sakız Adası (Chios) gezisi için mobil öncelikli rehber sitesi.
+Baharözü ailesinin gezi siteleri. Kök dizin bir giriş sayfası; her seyahatin kendi
+klasörü, kendi rengi ve kendi uygulaması var.
 
-## İçerik
+```
+/                 Seyahatler — giriş sayfası (hub.css, hub.js)
+/sakiz/           Sakız Adası, 26–28 Temmuz 2026 (tamamlandı)
+/vietnam/         Vietnam, 22 Ocak – 5 Şubat 2027 (yaklaşıyor)
+/sw.js            Tüm siteler için tek servis çalışanı (çevrimdışı destek)
+/manifest.webmanifest
+```
 
-- **Plan** — feribot / araç / konaklama künyesi + A/B seçenekli 3 günlük program ve günlük sürpriz kartları
-- **Plajlar** — çocuk uygunluk puanlı plaj rehberi, harita bağlantılı
-- **Keşif** — mastik köyleri, gezilecek yerler, lezzetler ve alışveriş
-- **Çocuklar** — Sakız Bingo oyunu (telefonda kayıtlı kalır), mini Yunanca sözlük, araç oyunları
-- **Cepte** — rezervasyon numaraları, telefonlar, pratik bilgiler, bavul listesi
+## Ortak özellikler
 
-Gizli sürpriz: üstteki sakız damlasına 5 kez dokunun. 🤫
+Her gezi sitesi aynı iskeleti paylaşır:
 
-## Özellikler
-
-- **PWA / çevrimdışı**: Telefonda "Ana ekrana ekle" deyin — adada internet olmasa bile site açılır (uydu görselleri dahil önbelleğe alınır).
-- **"Şu an neredeyiz?"**: Gezi günlerinde (26–28 Tem) Plan sekmesi saate bakıp aktif adımı turuncu vurgular, sıradakini gösterir.
-- **Canlı hava durumu**: Sakız için 26–28 Temmuz tahmini (Open-Meteo, anahtarsız); son cevap önbellekte tutulur.
-- **Dokunmatik ada haritası**: Keşif sekmesindeki haritada noktaya dokun, ilgili karta ışınlan.
-- **Gerçek görüntüler**: Kart afişleri her lokasyonun gerçek uydu görüntüsü (`images/`, © Google).
+- **Canlı panel** — gezi öncesi geri sayım, gezi sırasında saat + "şu an neredeyiz"
+- **Yanımda ne var?** — konum sürekli izlenir, yerler en yakından uzağa sıralanır (internet gerekmez)
+- **Şimdi ne yapsak?** — saate, havaya ve konuma bakıp tek öneri verir
+- **Hava durumu** — Open-Meteo, önbellekli
+- **Bingo** — çocuklar için görev kartları, telefonda kayıtlı kalır
+- **Bavul listesi** — işaretler localStorage'da durur
+- **Çevrimdışı** — "Ana ekrana ekle" deyince internetsiz de açılır
 
 ## Bilgileri güncelleme
 
-Tüm rezervasyon bilgileri **`data.js`** dosyasında. Saat/telefon/link değişirse sadece o dosyayı düzenleyin — siteye otomatik yansır.
+Her gezinin tüm rezervasyon bilgisi kendi `data.js` dosyasında. Saat, telefon, otel
+değişirse sadece o dosyayı düzenleyin.
 
-## Deploy (Vercel)
+Yeni gezi eklemek için: `/<gezi>/` klasörü açın, `hub.js` içindeki `TRIPS` dizisine
+bir satır ekleyin, `index.html`'e kartını koyun, `sw.js`'teki `SHELL` listesini genişletin.
 
-Statik site — derleme gerekmez. Vercel'de repo'yu import etmek yeterli (Framework Preset: **Other**, build komutu yok, output: kök dizin).
+## Deploy
+
+Statik site, derleme yok. Vercel'de `main` dalı production'a bağlı.
 
 ## Yerelde çalıştırma
 

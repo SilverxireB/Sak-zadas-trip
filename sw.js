@@ -1,32 +1,44 @@
-/* Sakız '26 — çevrimdışı destek.
-   Uygulama kabuğu kurulumda önbelleğe alınır; diğer her şey
-   "önce önbellek, yoksa ağ, inince kaydet" mantığıyla çalışır.
-   Adada internet olmasa bile site açılır. */
+/* Seyahatler — çevrimdışı destek (tüm geziler için tek servis çalışanı).
+   HTML/CSS/JS: önce ağ (güncellik), düşerse önbellek.
+   Diğer her şey: önce önbellek. Yurt dışında internet olmasa da açılır. */
 
-var CACHE = "sakiz26-v12";
+var CACHE = "seyahat-v1";
 var SHELL = [
-  "./",
-  "index.html",
-  "styles.css",
-  "app.js",
-  "data.js",
-  "manifest.webmanifest",
-  "icon-192.png",
-  "icon-512.png"
+  "/",
+  "/index.html",
+  "/hub.css",
+  "/hub.js",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/sakiz/",
+  "/sakiz/index.html",
+  "/sakiz/styles.css",
+  "/sakiz/app.js",
+  "/sakiz/data.js",
+  "/vietnam/",
+  "/vietnam/index.html",
+  "/vietnam/styles.css",
+  "/vietnam/app.js",
+  "/vietnam/data.js"
 ];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () {
-      return self.skipWaiting();
-    })
+    caches.open(CACHE).then(function (c) {
+      // Tek bir dosya eksik olsa bile kurulum devam etsin
+      return Promise.all(SHELL.map(function (u) {
+        return c.add(u).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+        .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -35,36 +47,23 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
 
-  // Sayfanın kendisi (HTML): HER ZAMAN önce ağ — güncel sürüm anında gelir;
-  // internet yoksa önbellekteki son kopyaya düşer.
+  // Sayfalar: önce ağ, çevrimdışıysa önbellekteki kopya
   if (e.request.mode === "navigate") {
     e.respondWith(
       fetch(e.request).then(function (res) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put("index.html", copy); });
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
         return res;
       }).catch(function () {
-        return caches.match("index.html").then(function (hit) {
-          return hit || caches.match("./");
+        return caches.match(e.request).then(function (hit) {
+          return hit || caches.match("/index.html");
         });
       })
     );
     return;
   }
 
-  // CSS/JS de önce ağ (küçük dosyalar, güncellik önemli)
-  if (url.origin === location.origin && /\.(css|js)$|data\.js/.test(url.pathname)) {
-    e.respondWith(
-      fetch(e.request).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        return res;
-      }).catch(function () { return caches.match(e.request); })
-    );
-    return;
-  }
-
-  // Hava durumu: önce ağ, düşerse önbellekteki son cevap
+  // Hava durumu: önce ağ, düşerse son cevap
   if (url.hostname.indexOf("open-meteo.com") > -1) {
     e.respondWith(
       fetch(e.request).then(function (res) {
@@ -76,19 +75,30 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  // Geri kalan her şey: önce önbellek, yoksa ağdan al ve kaydet
+  // Kendi CSS/JS dosyalarımız: önce ağ
+  if (url.origin === location.origin && /\.(css|js)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () { return caches.match(e.request); })
+    );
+    return;
+  }
+
+  // Geri kalan (yazı tipleri, ikonlar): önce önbellek
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: url.origin === location.origin }).then(function (hit) {
+    caches.match(e.request).then(function (hit) {
       if (hit) return hit;
       return fetch(e.request).then(function (res) {
-        if (res.ok && (url.origin === location.origin || url.hostname.indexOf("gstatic") > -1 || url.hostname.indexOf("googleapis") > -1)) {
+        if (res.ok && (url.origin === location.origin ||
+            url.hostname.indexOf("gstatic") > -1 || url.hostname.indexOf("googleapis") > -1)) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
         }
         return res;
-      }).catch(function () {
-        if (e.request.mode === "navigate") return caches.match("index.html");
-      });
+      }).catch(function () { return undefined; });
     })
   );
 });
