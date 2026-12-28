@@ -2,7 +2,7 @@
    HTML/CSS/JS: önce ağ (güncellik), düşerse önbellek.
    Diğer her şey: önce önbellek. Yurt dışında internet olmasa da açılır. */
 
-var CACHE = "seyahat-v1";
+var CACHE = "seyahat-v2";
 var SHELL = [
   "/",
   "/index.html",
@@ -20,7 +20,12 @@ var SHELL = [
   "/vietnam/index.html",
   "/vietnam/styles.css",
   "/vietnam/app.js",
-  "/vietnam/data.js"
+  "/vietnam/data.js",
+  "/vietnam/palms.svg",
+  "/vietnam/boat.svg",
+  "/vietnam/manifest.webmanifest",
+  "/vietnam/icon-192.png",
+  "/vietnam/icon-512.png"
 ];
 
 self.addEventListener("install", function (e) {
@@ -46,6 +51,9 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
+
+  // Sunucu fonksiyonları (Sor) hiç önbelleğe girmesin
+  if (url.origin === location.origin && url.pathname.indexOf("/api/") === 0) return;
 
   // Sayfalar: önce ağ, çevrimdışıysa önbellekteki kopya
   if (e.request.mode === "navigate") {

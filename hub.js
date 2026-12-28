@@ -7,7 +7,7 @@
     {
       key: "vietnam",
       name: "Vietnam",
-      where: "Saigon · Phu Quoc",
+      where: "Phu Quoc · Saigon",
       start: "2027-01-22T07:20:00+03:00",
       end: "2027-02-05T05:45:00+03:00",
       url: "/vietnam/"

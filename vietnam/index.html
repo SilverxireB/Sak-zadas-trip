@@ -3,490 +3,427 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vietnam '27 — Saigon &amp; Phu Quoc</title>
-<meta name="description" content="22 Ocak – 5 Şubat 2027 Vietnam gezisi: uçuşlar, Phu Quoc, Saigon, Tết, çocuk rehberi ve pratik bilgiler.">
-<meta name="theme-color" content="#7d1a16">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23a7231d'/%3E%3Cpath d='M50 24 l7 21 h22 l-18 13 7 21 -18-13 -18 13 7-21 -18-13 h22Z' fill='%23f2c14e'/%3E%3C/svg%3E">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Vietnam '27 — Phu Quoc &amp; Saigon</title>
+<meta name="description" content="22 Ocak – 5 Şubat 2027 Vietnam gezisi: bugün ne var, uçuşlar, Phu Quoc, Saigon, Tết ve cepte duracak her şey.">
+<meta name="theme-color" content="#1d1020">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vietnam '27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Figtree:wght@400;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="topbar">
   <a class="backlink" href="/" aria-label="Tüm seyahatler">‹</a>
-  <h1 id="logoStar">Vietnam '27</h1>
+  <h1 id="logoTap">Vietnam '27</h1>
   <span class="dates">22 Oca – 5 Şub</span>
 </header>
 
 <!-- ================= HERO ================= -->
-<section class="hero" id="hero">
-  <div class="sun" aria-hidden="true"></div>
-  <p class="eyebrow">Saigon · Phu Quoc · 14 gün</p>
-  <h2>Vietnam'a<br><span class="thin">gidiyoruz!</span></h2>
-  <p class="sub" id="heroSub">Doğan, Gizem ve Doğa'nın uzak doğu macerası — plan cebinizde.</p>
-  <div class="countdown" id="countdown" aria-live="polite"></div>
-
-  <div class="sea-stage" aria-hidden="true">
-    <span class="port left">İSTANBUL</span>
-    <span class="port right">SAIGON</span>
-    <svg class="boat" viewBox="0 0 130 72">
-      <path d="M10 48 h110 l-14 18 H24 Z" fill="#f3e6c8"/>
-      <path d="M30 48 V20 l44 12 -44 10" fill="#c0392b"/>
-      <path d="M78 48 V26 l22 9 -22 7" fill="#f2c14e"/>
-      <circle cx="30" cy="18" r="3.5" fill="#f2c14e"/>
-    </svg>
-    <div class="wave w1"></div>
-    <div class="wave w2"></div>
-    <div class="wave w3"></div>
+<section class="hero island" id="hero">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="sea"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="silhouette"></span>
+  </div>
+  <div class="hero-in">
+    <p class="eyebrow" id="heroEyebrow">Phu Quoc · Saigon · 14 gün</p>
+    <h2 id="heroTitle">Vietnam'a<br><em>gidiyoruz</em></h2>
+    <div id="heroSlot"></div>
   </div>
 </section>
-<div class="lotus" aria-hidden="true"></div>
 
 <main>
 
-<!-- ================= PANEL: ROTA ================= -->
-<section class="panel active" id="panel-rota">
+<!-- ================= BUGÜN ================= -->
+<section class="panel active" id="panel-bugun">
+
+  <div class="card ask" id="askCard">
+    <h3 class="ask-h">✨ Sor</h3>
+    <p class="meta">Geziyi bilen bir yardımcı. Ne yapacağınızı sorun, Vietnamca çeviri isteyin, bir şeye karar verin.</p>
+    <div class="ask-chips" id="askChips">
+      <button type="button" data-q="Bugün ne yapsak? Kısa ve net bir öneri ver.">Bugün ne yapsak?</button>
+      <button type="button" data-q="Akşam yemeği için ne önerirsin?">Akşam nereye?</button>
+      <button type="button" data-q="Doğa (8 yaş) için bugün en iyi fikir ne?">Doğa için fikir</button>
+      <button type="button" data-q="Şunu Vietnamca nasıl söylerim: ">Vietnamca'ya çevir</button>
+    </div>
+    <form class="ask-form" id="askForm">
+      <input id="askInput" type="text" placeholder="Bir şey sor…" autocomplete="off">
+      <button type="submit" aria-label="Gönder">↑</button>
+    </form>
+    <div class="ask-out" id="askOut" hidden></div>
+  </div>
 
   <div id="todoBox"></div>
 
-  <div class="now-banner" id="nowBanner" hidden></div>
-
-  <div class="card idea-card" id="ideaCard">
-    <h4>🤔 Şimdi ne yapsak?</h4>
-    <p class="meta">Saate, havaya ve konumuna bakıp tek bir öneri verir.</p>
-    <button class="btn gold" id="ideaBtn" type="button">Bana bir şey öner</button>
-    <div class="idea-out" id="ideaOut" hidden></div>
-  </div>
-
-  <div class="card weather" id="weatherCard" hidden>
-    <h4>🌤️ <span id="wxCity">Vietnam</span>'da hava</h4>
+  <div class="card" id="wxCard" hidden>
+    <h3><span id="wxCity">Vietnam</span>'da hava</h3>
     <div class="wx-strip" id="wxStrip"></div>
     <p class="meta" id="wxNote"></p>
   </div>
 
   <div class="section-head">
-    <span class="kicker">Yolculuk künyesi</span>
-    <h3>Her şey ayarlandı</h3>
-    <div class="zig" aria-hidden="true"></div>
+    <span class="kicker">Hızlı erişim</span>
+    <h3>Sık kullanacaklarımız</h3>
   </div>
+  <div class="apps mini" id="appsMini"></div>
 
-  <div class="card" id="card-flights">
-    <h4>✈️ Uçuşlar</h4>
-    <p class="meta" id="flightMeta"></p>
-    <div class="leg-label">Gidiş</div>
-    <ul class="flights" id="flightsOut"></ul>
-    <div class="connect-warn">
-      ⚠️ <strong>Saigon aktarması dar:</strong> 02:40'ta iniyoruz, 06:50'de Phu Quoc uçağı var.
-      Gece yarısı pasaport + bagaj + iç hat terminaline geçiş = ~4 saat. VietJet online check-in
-      23 Oca 05:50'de kapanıyor, uçakta hallet.
-    </div>
-    <div class="leg-label">Dönüş</div>
-    <ul class="flights" id="flightsBack"></ul>
-  </div>
+</section>
 
-  <div class="card" id="card-stays">
-    <h4>🏠 Konakladığımız yerler</h4>
-    <div id="staysBox"></div>
-  </div>
+<!-- ================= PLAN ================= -->
+<section class="panel" id="panel-plan">
 
   <div class="section-head">
     <span class="kicker">Rota</span>
     <h3>14 gün, dört bacak</h3>
-    <p class="lede">Phu Quoc'ta program yok, fikir havuzu var — 8 gün tatil, 8 gün maraton değil.</p>
-    <div class="zig" aria-hidden="true"></div>
+  </div>
+  <ol class="route" id="routeList"></ol>
+
+  <div class="section-head">
+    <span class="kicker">Uçuşlar</span>
+    <h3>Gidiş ve dönüş</h3>
+    <p class="lede" id="flightNote"></p>
+  </div>
+  <div class="card seg-card">
+    <div class="seg-label">Gidiş · 22–23 Ocak</div>
+    <div id="segOut"></div>
+    <div class="seg-label">Dönüş · 31 Ocak ve 4–5 Şubat</div>
+    <div id="segBack"></div>
   </div>
 
-  <div class="card route-card">
-    <ol class="route" id="routeList"></ol>
+  <div class="section-head">
+    <span class="kicker">Konaklama</span>
+    <h3>Kaldığımız yerler</h3>
   </div>
+  <div id="staysBox"></div>
 
-  <!-- PHU QUOC GÜN FİKİRLERİ -->
-  <div class="card day-card" id="day-phuquoc">
-    <div class="day-head pq">
-      <span class="day-no">23 – 31 Ocak · 8 gün</span>
-      <h4>Phu Quoc fikir havuzu</h4>
-      <p class="day-sub">Günü sabah kahvaltıda seçin. Hepsini yapmak zorunda değiliz.</p>
-    </div>
-    <ul class="ideas">
-      <li><span class="ico">🏖️</span><div><b>Plaj günü</b><span>Ong Lang kapımızın önünde. Güneye inerseniz Bai Sao bembeyaz ve sığ — Doğa için en iyisi. Şemsiye + deniz ayakkabısı.</span></div></li>
-      <li><span class="ico">🎢</span><div><b>VinWonders günü</b><span>Adanın büyük tema parkı. Tam gün sürer; sabah erken girip öğlen gölgeye kaçın. Bilet ve boy sınırlarını girişte doğrulayın.</span></div></li>
-      <li><span class="ico">🦒</span><div><b>Safari + Grand World</b><span>Sabah Vinpearl Safari'de zürafa besleme, akşam Grand World'de gondol ve gece gösterisi. İkisi yan yana, aynı güne sığar.</span></div></li>
-      <li><span class="ico">🚡</span><div><b>Hon Thom &amp; An Thoi adaları</b><span>Dünyanın en uzun deniz teleferiğiyle karşı adaya; altınızda balıkçı tekneleri. İstersek tekneyle şnorkel turu — Ocak'ta deniz en durgun dönemde.</span></div></li>
-      <li><span class="ico">🌶️</span><div><b>Kuzey keşif</b><span>Biber çiftliği, arı çiftliği, inci çiftliği ve milli park ormanı. Araba/scooter ile yarım gün, yol boyunca duraklar.</span></div></li>
-      <li><span class="ico">🦐</span><div><b>Duong Dong akşamı</b><span>Dinh Cau Kayası'nda gün batımı, sonra gece pazarında deniz ürünleri. Fiyatı masaya oturmadan sorun.</span></div></li>
-      <li><span class="ico">😴</span><div><b>Hiçbir şey yapmama günü</b><span>Havuz, kitap, uzun kahvaltı. 8 günlük adada bu da bir plan — hatta en iyisi.</span></div></li>
-    </ul>
+  <div class="section-head">
+    <span class="kicker">Phu Quoc · 8 gün</span>
+    <h3>Fikir havuzu</h3>
+    <p class="lede">Program yok. Sabah kahvaltıda birini seçin — hepsini yapmak zorunda değiliz.</p>
   </div>
+  <div class="card"><ul class="ideas" id="pqIdeas"></ul></div>
 
-  <!-- SAIGON GÜNLERİ -->
-  <div class="card day-card" id="day-saigon">
-    <div class="day-head sg">
-      <span class="day-no">31 Ocak – 4 Şubat · 4 gün</span>
-      <h4>Saigon günleri</h4>
-      <p class="day-sub">Şehir sıcak ve hızlı. Sabah dışarı, öğlen gölge, akşam sokak.</p>
-    </div>
-    <ul class="tl" id="saigonPlan">
-      <li><span class="t">31 Oca</span><span class="what">Phu Quoc → Saigon, yerleşme</span><span class="note">Daireye 15:00'te giriş. Akşam <a class="geo" href="https://maps.google.com/?q=Nguyen+Hue+Walking+Street" target="_blank" rel="noopener">Nguyen Hue</a> yaya caddesinde ilk tur + nehir kenarı.</span></li>
-      <li><span class="t">1 Şub</span><span class="what">Şehir klasikleri</span><span class="note"><a class="geo" href="https://maps.google.com/?q=Saigon+Central+Post+Office" target="_blank" rel="noopener">Merkez Postane</a> → <a class="geo" href="https://maps.google.com/?q=Independence+Palace+Ho+Chi+Minh+City" target="_blank" rel="noopener">Bağımsızlık Sarayı</a> → <a class="geo" href="https://maps.google.com/?q=Ben+Thanh+Market" target="_blank" rel="noopener">Ben Thanh Pazarı</a>. Akşam su kuklası gösterisi (~50 dk, Doğa bayılır).</span></li>
-      <li><span class="t">2 Şub</span><span class="what">Tam gün gezi: Mekong <i>ya da</i> Cu Chi</span><span class="note">İkisini aynı güne sıkıştırmayın — araları 4 saat. <b>Mekong</b> çocukla daha eğlenceli (sampan, hindistancevizi şekeri, meyve bahçesi). <b>Cu Chi</b> daha tarihî, ~2 saat yol.</span></li>
-      <li><span class="t">3 Şub</span><span class="what">Doğa günü + Tết hazırlığı</span><span class="note">Sabah <a class="geo" href="https://maps.google.com/?q=Dam+Sen+Water+Park" target="_blank" rel="noopener">Dam Sen</a> su parkı ya da hayvanat bahçesi. Akşam şehir Tết süsleriyle dolu — çiçek sokağı bu günlerde kuruluyor.</span></li>
-      <li class="hot"><span class="t">4 Şub</span><span class="what">Son gün · hediyelik · havalimanı</span><span class="note">Daire çıkışı 12:00. Uçuş 19:20 ama <b>Tết tatilinin ilk günü</b> — trafik ağır olur, en geç 15:30'da havalimanı yolunda olun.</span></li>
+  <div class="section-head">
+    <span class="kicker">Saigon · 4 gün</span>
+    <h3>Gün gün</h3>
+  </div>
+  <div class="card"><ol class="days" id="sgDays"></ol></div>
+
+  <div class="section-head">
+    <span class="kicker">Takvim</span>
+    <h3>Tết — Ay Yılbaşı</h3>
+  </div>
+  <div class="card tet">
+    <p class="meta">2027 Tết'i <b>6 Şubat Cumartesi</b>, resmî tatil <b>4–10 Şubat</b>. Biz 4 Şubat akşamı dönüyoruz: tatilin ilk gününde.</p>
+    <ul class="tet-list">
+      <li><span class="when">31 Oca – 2 Şub</span><span>Şehir hazırlanıyor: kumquat ağaçları, şeftali dalları, kırmızı süsler her yerde. En güzel fotoğraf günleri.</span></li>
+      <li><span class="when">3 Şub</span><span>Nguyen Hue çiçek sokağı genelde bu günlerde kuruluyor. Bazı küçük dükkânlar erken kapanmaya başlar.</span></li>
+      <li class="hot"><span class="when">4 Şub</span><span>Tatilin ilk günü. Herkes memleketine gidiyor — trafik ağır, havalimanı yoğun. Uçuş 19:20, <b>15:30'da yolda olun</b>.</span></li>
+      <li><span class="when">6 Şub</span><span>Tết. Biz çoktan evdeyiz — ama şehrin o havasını son günlerde yakalamış olacağız.</span></li>
     </ul>
   </div>
 </section>
 
-<!-- ================= PANEL: PHU QUOC ================= -->
-<section class="panel" id="panel-phuquoc">
-  <div class="card near-card" id="nearCard">
-    <h4>📍 Yanımda ne var?</h4>
-    <p class="meta" id="nearHint">Konum iznini bir kez ver — liste hareket ettikçe kendini günceller. İnternet gerekmez.</p>
-    <button class="btn gold" id="nearBtn" type="button">📍 Konumumu kullan</button>
+<!-- ================= YERLER ================= -->
+<section class="panel" id="panel-yerler">
+
+  <div class="card near" id="nearCard">
+    <h3>📍 Yanımda ne var?</h3>
+    <p class="meta" id="nearHint">Konum iznini bir kez ver — liste hareket ettikçe kendini sıralar. İnternet gerekmez.</p>
+    <button class="btn" id="nearBtn" type="button">Konumumu kullan</button>
     <div class="near-status" id="nearStatus" hidden></div>
-    <div class="near-filters" id="nearFilters" hidden>
+    <div class="chipbar" id="nearFilters" hidden>
       <button class="active" data-f="all" type="button">Hepsi</button>
-      <button data-f="beach" type="button">🏖️ Plaj</button>
-      <button data-f="park" type="button">🎢 Park</button>
-      <button data-f="spot" type="button">📌 Yer</button>
-      <button data-f="food" type="button">🍜 Yemek</button>
+      <button data-f="beach" type="button">Plaj</button>
+      <button data-f="park" type="button">Park</button>
+      <button data-f="spot" type="button">Yer</button>
+      <button data-f="food" type="button">Yemek</button>
     </div>
-    <div class="near-list" id="nearList"></div>
+    <div id="nearList"></div>
   </div>
 
-  <div class="section-head">
-    <span class="kicker">Ada rehberi</span>
-    <h3>Phu Quoc'ta nereye?</h3>
-    <p class="lede">Ocak, adanın en iyi ayı: kuru mevsimin zirvesi, batı kıyısı durgun, yağmur neredeyse yok.</p>
-    <div class="zig" aria-hidden="true"></div>
+  <div class="chipbar big" id="placeTabs">
+    <button class="active" data-pl="pq" type="button">🏝️ Phu Quoc</button>
+    <button data-pl="sg" type="button">🏙️ Saigon</button>
   </div>
 
-  <div class="card" id="pq-onglang">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Ong+Lang+Beach+Phu+Quoc" target="_blank" rel="noopener">🏖️ Ong Lang <span class="pin">📍</span></a></h4>
-    <p class="meta">Otelimizin plajı. Batı kıyısında, sakin ve ağaç gölgeli; gün batımı doğrudan denize iniyor. Kumu Bai Sao kadar beyaz değil ama kalabalık da değil.</p>
-    <div class="tags"><span class="tag">Kapımızın önü</span><span class="tag">Gün batımı 5/5</span><span class="tag">Aile işletmesi lokantalar</span></div>
+  <!-- PHU QUOC -->
+  <div id="pl-pq">
+    <div class="section-head">
+      <span class="kicker">Ada</span>
+      <h3>Phu Quoc'ta nereye?</h3>
+      <p class="lede">Ocak adanın en iyi ayı: kuru mevsimin zirvesi, batı kıyısı durgun, yağmur neredeyse yok.</p>
+    </div>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Ong+Lang+Beach+Phu+Quoc" target="_blank" rel="noopener">Ong Lang <span class="pin">📍</span></a></h4>
+      <p>Otelimizin plajı. Batı kıyısında, ağaç gölgeli ve sakin; güneş doğrudan denize iniyor. Kumu Bai Sao kadar beyaz değil ama kalabalık da değil — sabah kahvaltıdan sonra iki adımda buradayız.</p>
+      <div class="tags"><span>Kapımızın önü</span><span>Gün batımı 5/5</span><span>Aile lokantaları</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Sao+Beach+Phu+Quoc" target="_blank" rel="noopener">Bai Sao <span class="pin">📍</span></a></h4>
+      <p>Adanın posta kartı plajı: un gibi beyaz kum, uzun süre sığ turkuaz su. Doğa için en iyi yüzme yeri. Güneyde ~45 dk; sabah erken gidin, öğleden sonra tur otobüsleri doluyor.</p>
+      <div class="tags"><span>Beyaz kum</span><span>Çok sığ</span><span class="w">45 dk uzakta</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Khem+Beach+Phu+Quoc" target="_blank" rel="noopener">Bai Khem <span class="pin">📍</span></a></h4>
+      <p>Güneyin diğer yıldızı: yumuşak kum, dalgasız deniz. Hon Thom teleferiğiyle aynı bölgede — ikisini aynı güne koymak mantıklı.</p>
+      <div class="tags"><span>Dalgasız</span><span>Teleferiğe yakın</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=VinWonders+Phu+Quoc" target="_blank" rel="noopener">VinWonders <span class="pin">📍</span></a></h4>
+      <p>Adanın büyük tema parkı: su parkı, hız trenleri, akvaryum. Tam gün sürüyor. Bazı oyunlarda boy sınırı var — 8 yaş çoğuna yetiyor, girişte panoya bakın. Mayo ve yedek kıyafet şart.</p>
+      <div class="tags"><span>Tam gün</span><span class="w">Sabah erken</span><span>Mayo + yedek</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Vinpearl+Safari+Phu+Quoc" target="_blank" rel="noopener">Vinpearl Safari <span class="pin">📍</span></a></h4>
+      <p>Açık safari: otobüsle hayvanların arasından geçiliyor, zürafa besleme bölümü çocukların favorisi. Yarım gün yeter, sonrası Grand World'e bağlanır.</p>
+      <div class="tags"><span>Yarım gün</span><span>Zürafa besleme</span><span>Gölgeli</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Grand+World+Phu+Quoc" target="_blank" rel="noopener">Grand World <span class="pin">📍</span></a></h4>
+      <p>Kanalda gondol, bambu müzesi, akşamları açık hava gösterisi. Gündüz sıcakta boş; asıl akşamüstü canlanıyor. Safariden sonra buraya geçmek güzel bir gün kapanışı.</p>
+      <div class="tags"><span>Akşam gidin</span><span>Ücretsiz alanlar var</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Sun+World+Hon+Thom+Phu+Quoc" target="_blank" rel="noopener">Hon Thom teleferiği <span class="pin">📍</span></a></h4>
+      <p>Dünyanın en uzun deniz teleferiği, ~8 km. Altınızda An Thoi takımadaları ve balıkçı tekneleri; karşıda Aquatopia su parkı. Ocak'ta deniz en durgun dönemde, şnorkel turları için en iyi zaman.</p>
+      <div class="tags"><span>Manzara 5/5</span><span>Su parkı bağlantılı</span><span class="w">Rüzgârda kapanabilir</span></div>
+    </article>
+
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Dinh+Cau+Rock+Phu+Quoc" target="_blank" rel="noopener">Dinh Cau &amp; gece pazarı <span class="pin">📍</span></a></h4>
+      <p>Duong Dong'un ucunda denize uzanan kayanın üstünde küçük tapınak — balıkçıların uğurlandığı yer, gün batımının en iyi noktası. Yürüme mesafesinde gece pazarı başlıyor.</p>
+      <div class="tags"><span>Gün batımı</span><span>Pazara yürüme</span></div>
+    </article>
+
+    <div class="card">
+      <h4>🦑 Gece pazarında yemek</h4>
+      <p class="meta">Tezgâhta canlı seçip tarttırıyorsunuz. <b>Kilo fiyatını tartıdan önce sorun ve teyit edin</b> — en sık yaşanan sürpriz bu.</p>
+      <ul class="dishes">
+        <li><b>Mực nướng</b><span>Izgara kalamar — en popüleri</span></li>
+        <li><b>Ghẹ hấp</b><span>Buharda mavi yengeç; Ham Ninh'de taze</span></li>
+        <li><b>Gỏi cá trích</b><span>Phu Quoc'a özgü ringa salatası, hindistancevizi ve otla</span></li>
+        <li><b>Nhum nướng</b><span>Izgara deniz kestanesi — meraklısına</span></li>
+      </ul>
+    </div>
   </div>
 
-  <div class="card" id="pq-sao">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Sao+Beach+Phu+Quoc" target="_blank" rel="noopener">⭐ Bai Sao <span class="pin">📍</span></a></h4>
-    <p class="meta">Adanın posta kartı plajı: un gibi beyaz kum, uzun süre sığ turkuaz su. Doğa için en iyi yüzme yeri. Güneyde, ~45 dk yol; sabah erken gidin, öğleden sonra turlar doluyor.</p>
-    <div class="tags"><span class="tag">Beyaz kum</span><span class="tag">Çok sığ</span><span class="tag warn">45 dk uzakta</span><span class="tag">Şezlong ücretli</span></div>
-  </div>
+  <!-- SAIGON -->
+  <div id="pl-sg" hidden>
+    <div class="section-head">
+      <span class="kicker">Şehir</span>
+      <h3>Saigon'da nereye?</h3>
+      <p class="lede">Dairemiz District 4'te — Ben Thanh ve nehir kenarı 5 dakikalık Grab mesafesinde.</p>
+    </div>
 
-  <div class="card" id="pq-khem">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Khem+Beach+Phu+Quoc" target="_blank" rel="noopener">🏝️ Bai Khem <span class="pin">📍</span></a></h4>
-    <p class="meta">Güneyin diğer yıldızı; yumuşak kum, dalgasız deniz. Hon Thom teleferiğiyle aynı bölgede — ikisini aynı güne koymak mantıklı.</p>
-    <div class="tags"><span class="tag">Dalgasız</span><span class="tag">Teleferiğe yakın</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Nguyen+Hue+Walking+Street" target="_blank" rel="noopener">Nguyen Hue caddesi <span class="pin">📍</span></a></h4>
+      <p>Şehrin salonu: geniş yaya aksı, akşamları aileler, paten kayan çocuklar, eski kahve binası. Tết öncesi burası <b>çiçek sokağına</b> dönüşüyor — bizim günlerde kurulumunu, belki açılışını yakalayacağız.</p>
+      <div class="tags"><span>Akşam gidin</span><span class="g">Tết çiçek sokağı</span><span>Daireye yakın</span></div>
+    </article>
 
-  <div class="card" id="pq-vinwonders">
-    <h4><a class="tlink" href="https://maps.google.com/?q=VinWonders+Phu+Quoc" target="_blank" rel="noopener">🎢 VinWonders <span class="pin">📍</span></a></h4>
-    <p class="meta">Adanın büyük tema parkı: su parkı, roller coaster'lar, akvaryum. Tam gün sürer. Boy sınırları bazı oyunlar için geçerli — 8 yaş çoğuna yetiyor ama girişte panoya bakın.</p>
-    <div class="tags"><span class="tag">Tam gün</span><span class="tag warn">Sabah erken gidin</span><span class="tag">Mayo + yedek kıyafet</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Ben+Thanh+Market" target="_blank" rel="noopener">Ben Thanh Pazarı <span class="pin">📍</span></a></h4>
+      <p>Şehrin simgesi kapalı çarşı: sıcak, kalabalık, hareketli. Pazarlık standart — ilk fiyatın üçte birinden başlayıp yarısında anlaşmak normal. Akşam dışarıda sokak yemeği tezgâhları kuruluyor.</p>
+      <div class="tags"><span class="w">Pazarlık şart</span><span>Hediyelik</span><span>Akşam sokak yemeği</span></div>
+    </article>
 
-  <div class="card" id="pq-safari">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Vinpearl+Safari+Phu+Quoc" target="_blank" rel="noopener">🦒 Vinpearl Safari <span class="pin">📍</span></a></h4>
-    <p class="meta">Açık safari alanı; otobüsle hayvanların arasından geçiliyor, zürafa besleme bölümü çocukların favorisi. Yarım gün yeter, sonrası Grand World'e bağlanır.</p>
-    <div class="tags"><span class="tag">Yarım gün</span><span class="tag">Zürafa besleme</span><span class="tag">Gölgeli</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Saigon+Central+Post+Office" target="_blank" rel="noopener">Merkez Postane <span class="pin">📍</span></a></h4>
+      <p>Sömürge döneminden kalma kemerli salon, hâlâ çalışan bir postane. Doğa'ya buradan eve kartpostal attırmak gezinin en güzel hatırası olabilir. Karşısında Notre Dame Katedrali.</p>
+      <div class="tags"><span>Serin, gölgeli</span><span class="g">Kartpostal 💌</span></div>
+    </article>
 
-  <div class="card" id="pq-grandworld">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Grand+World+Phu+Quoc" target="_blank" rel="noopener">🎭 Grand World <span class="pin">📍</span></a></h4>
-    <p class="meta">Kanalda gondol, bambu müzesi, akşamları açık hava gösterisi. Gündüz sıcakta boş, asıl akşamüstü canlanıyor — safariden sonrası için ideal.</p>
-    <div class="tags"><span class="tag">Akşam gidin</span><span class="tag">Giriş ücretsiz alanlar var</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Independence+Palace+Ho+Chi+Minh+City" target="_blank" rel="noopener">Bağımsızlık Sarayı <span class="pin">📍</span></a></h4>
+      <p>1960'larda donmuş bir bina: toplantı odaları, harita masaları, bodrumdaki komuta merkezi, bahçede tanklar. Çocuk için en iyi kısmı bodrum ve çatıdaki helikopter.</p>
+      <div class="tags"><span>~1,5 saat</span><span>Çocuk dostu</span></div>
+    </article>
 
-  <div class="card" id="pq-honthom">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Sun+World+Hon+Thom+Phu+Quoc" target="_blank" rel="noopener">🚡 Hon Thom teleferiği <span class="pin">📍</span></a></h4>
-    <p class="meta">Dünyanın en uzun deniz teleferiği (~8 km). Altınızda An Thoi takımadaları ve balıkçı tekneleri. Karşıda Aquatopia su parkı var. Ocak'ta deniz durgun, şnorkel turları için en iyi dönem.</p>
-    <div class="tags"><span class="tag">Manzara 5/5</span><span class="tag">Su parkı bağlantılı</span><span class="tag warn">Rüzgârlı günde kapanabilir</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Golden+Dragon+Water+Puppet+Theatre" target="_blank" rel="noopener">Su kuklası gösterisi <span class="pin">📍</span></a></h4>
+      <p>Kuklalar suyun üstünde oynuyor, canlı geleneksel müzik eşlik ediyor. Yaklaşık 50 dakika, dil bilmeye gerek yok. Akşam seansları için bileti önceden alın.</p>
+      <div class="tags"><span>~50 dk</span><span>Dil gerekmez</span><span class="w">Bilet önceden</span></div>
+    </article>
 
-  <div class="card" id="pq-dinhcau">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Dinh+Cau+Rock+Phu+Quoc" target="_blank" rel="noopener">🌅 Dinh Cau Kayası <span class="pin">📍</span></a></h4>
-    <p class="meta">Duong Dong'un ucunda, denize uzanan kayanın üstünde küçük tapınak. Balıkçıların uğurlandığı yer; gün batımının en iyi izlendiği nokta. Gece pazarına yürüme mesafesi.</p>
-    <div class="tags"><span class="tag">Gün batımı</span><span class="tag">Gece pazarına yakın</span></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Mekong+Delta+My+Tho" target="_blank" rel="noopener">Mekong Deltası <span class="pin">📍</span></a></h4>
+      <p>Şehirden ~2 saat. Küçük sampan kayıkla hindistancevizi kanallarında gezinti, meyve bahçesi, şeker atölyesi, bal çayı. Çocukla gezinin en sevilen günü olma ihtimali yüksek — tur almak en pratiği.</p>
+      <div class="tags"><span>Tam gün</span><span class="g">Doğa favorisi</span><span>Şapka + krem</span></div>
+    </article>
 
-  <div class="section-head">
-    <span class="kicker">Adada yemek</span>
-    <h3>Ne yiyelim?</h3>
-    <div class="zig" aria-hidden="true"></div>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=Cu+Chi+Tunnels" target="_blank" rel="noopener">Cu Chi Tünelleri <span class="pin">📍</span></a></h4>
+      <p>Yer altı tünel ağı; bir bölümü ziyarete açık, sürünerek geçiliyor. Etkileyici ama dar ve sıcak. Mekong ile aynı güne sıkıştırmayın — araları 4 saat sürüyor.</p>
+      <div class="tags"><span>~2 saat yol</span><span class="w">Dar alan</span></div>
+    </article>
 
-  <div class="card">
-    <h4>🦑 Gece pazarı ve deniz ürünleri</h4>
-    <p class="meta">Duong Dong gece pazarı 17:00 civarı açılıyor, gece yarısına kadar sürüyor. Tezgâhta canlı seçip tarttırıyorsunuz — <strong>fiyatı tartıdan önce sorun ve kilo fiyatını teyit edin</strong>, en sık yaşanan sürpriz bu.</p>
-    <ul>
-      <li><strong>Mực nướng</strong> — ızgara kalamar, en popülerleri</li>
-      <li><strong>Ghẹ hấp</strong> — buharda mavi yengeç; Ham Ninh köyünde taze</li>
-      <li><strong>Nhum nướng</strong> — ızgara deniz kestanesi (meraklısına)</li>
-      <li><strong>Gỏi cá trích</strong> — Phu Quoc'a özgü çiğ ringa salatası, hindistancevizi ve otla</li>
-    </ul>
-    <a class="btn ghost" href="https://maps.google.com/?q=Phu+Quoc+Night+Market+Duong+Dong" target="_blank" rel="noopener">📍 Gece pazarı</a>
-  </div>
+    <article class="card place">
+      <h4><a href="https://maps.google.com/?q=War+Remnants+Museum" target="_blank" rel="noopener">Savaş Kalıntıları Müzesi <span class="pin">📍</span></a></h4>
+      <p>Güçlü ve sarsıcı. Yetişkin için şehrin en önemli durağı ama <b>8 yaş için ağır</b> — fotoğraflar çok sert. Bahçedeki uçak ve tank bölümünü gezip üst katları atlamak iyi bir orta yol.</p>
+      <div class="tags"><span class="w">8 yaş için ağır</span><span>Bahçesi uygun</span></div>
+    </article>
 
-  <div class="card">
-    <h4>🍜 Doğa'nın güvenli limanları</h4>
-    <p class="meta">Çocuk damağına kolay gelen, her yerde bulunan şeyler:</p>
-    <ul>
-      <li><strong>Phở gà</strong> — tavuklu erişte çorbası, baharatsız istenebilir</li>
-      <li><strong>Bánh mì</strong> — Vietnam sandviçi; acısız söyleyin ("không cay")</li>
-      <li><strong>Cơm chiên</strong> — kızarmış pilav</li>
-      <li><strong>Chả giò</strong> — kızarmış küçük börek/spring roll</li>
-      <li><strong>Sinh tố xoài</strong> — mango smoothie 🥭</li>
-    </ul>
-    <p class="meta">Otelin kahvaltısı dahil — sabahları bu iş çözülmüş durumda.</p>
-  </div>
-</section>
-
-<!-- ================= PANEL: SAIGON ================= -->
-<section class="panel" id="panel-saigon">
-  <div class="section-head">
-    <span class="kicker">Şehir rehberi</span>
-    <h3>Saigon'da nereye?</h3>
-    <p class="lede">Dairemiz District 4'te — Ben Thanh ve nehir kenarı yürüme/5 dakika Grab mesafesinde.</p>
-    <div class="zig" aria-hidden="true"></div>
-  </div>
-
-  <div class="card" id="sg-nguyenhue">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Nguyen+Hue+Walking+Street" target="_blank" rel="noopener">🌸 Nguyen Hue yaya caddesi <span class="pin">📍</span></a></h4>
-    <p class="meta">Şehrin salonu: geniş yaya aksı, akşamları aileler, paten kayan çocuklar, kahve binası. <strong>Tết öncesi burası çiçek sokağına dönüşüyor</strong> — bizim günlerde kurulumunu, belki açılışını yakalayabiliriz.</p>
-    <div class="tags"><span class="tag">Akşam gidin</span><span class="tag gold">Tết çiçek sokağı</span><span class="tag">Daireye yakın</span></div>
-  </div>
-
-  <div class="card" id="sg-benthanh">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Ben+Thanh+Market" target="_blank" rel="noopener">🛍️ Ben Thanh Pazarı <span class="pin">📍</span></a></h4>
-    <p class="meta">Şehrin simgesi kapalı çarşı. İçerisi sıcak ve hareketli; pazarlık standart — ilk fiyatın üçte birinden başlayıp yarısında anlaşmak normal. Akşam dışarıda sokak yemeği tezgâhları kuruluyor.</p>
-    <div class="tags"><span class="tag warn">Pazarlık şart</span><span class="tag">Hediyelik</span><span class="tag">Akşam sokak yemeği</span></div>
-  </div>
-
-  <div class="card" id="sg-postane">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Saigon+Central+Post+Office" target="_blank" rel="noopener">💌 Merkez Postane &amp; Katedral <span class="pin">📍</span></a></h4>
-    <p class="meta">Sömürge döneminden kalma kemerli salon — hâlâ çalışan bir postane. Doğa'ya buradan eve kartpostal attırmak güzel bir hatıra olur. Karşısında Notre Dame Katedrali (restorasyon durumunu yerinde görürsünüz).</p>
-    <div class="tags"><span class="tag">Serin, gölgeli</span><span class="tag gold">Kartpostal fikri 💌</span></div>
-  </div>
-
-  <div class="card" id="sg-saray">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Independence+Palace+Ho+Chi+Minh+City" target="_blank" rel="noopener">🏛️ Bağımsızlık Sarayı <span class="pin">📍</span></a></h4>
-    <p class="meta">1960'larda donmuş bir binа: toplantı odaları, harita masaları, bodrumdaki komuta merkezi ve bahçedeki tanklar. Çocuk için en iyi kısmı bodrum ve çatıdaki helikopter.</p>
-    <div class="tags"><span class="tag">~1,5 saat</span><span class="tag">Çocuk dostu</span></div>
-  </div>
-
-  <div class="card" id="sg-kukla">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Golden+Dragon+Water+Puppet+Theatre" target="_blank" rel="noopener">🐉 Su kuklası gösterisi <span class="pin">📍</span></a></h4>
-    <p class="meta">Kuklalar suyun üstünde oynuyor, canlı geleneksel müzik eşlik ediyor. Yaklaşık 50 dakika, dil bilmeye gerek yok — Doğa için gezinin en eğlenceli yarım saatlerinden biri olabilir. Akşam seansları için önceden bilet alın.</p>
-    <div class="tags"><span class="tag">~50 dk</span><span class="tag">Dil gerekmez</span><span class="tag warn">Bilet önceden</span></div>
-  </div>
-
-  <div class="card" id="sg-savas">
-    <h4><a class="tlink" href="https://maps.google.com/?q=War+Remnants+Museum" target="_blank" rel="noopener">🕊️ Savaş Kalıntıları Müzesi <span class="pin">📍</span></a></h4>
-    <p class="meta">Güçlü ve sarsıcı bir müze. Yetişkin için şehrin en önemli durağı, ama <strong>8 yaş için ağır</strong> — fotoğraflar çok sert. Gitmek isterseniz bahçedeki uçak/tank bölümünü gezip üst katları atlayabilirsiniz.</p>
-    <div class="tags"><span class="tag warn">8 yaş için ağır</span><span class="tag">Bahçe kısmı uygun</span></div>
-  </div>
-
-  <div class="card" id="sg-mekong">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Mekong+Delta+My+Tho" target="_blank" rel="noopener">🛶 Mekong Deltası (tam gün) <span class="pin">📍</span></a></h4>
-    <p class="meta">Şehirden ~2 saat. Küçük sampan kayıkla hindistancevizi kanallarında gezinti, meyve bahçesi, hindistancevizi şekeri atölyesi, bal çayı. Çocukla gezinin en sevilen günü olma ihtimali yüksek. Tur almak en pratiği.</p>
-    <div class="tags"><span class="tag">Tam gün</span><span class="tag gold">Çocuk favorisi</span><span class="tag">Şapka + güneş kremi</span></div>
-  </div>
-
-  <div class="card" id="sg-cuchi">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Cu+Chi+Tunnels" target="_blank" rel="noopener">🕳️ Cu Chi Tünelleri <span class="pin">📍</span></a></h4>
-    <p class="meta">Yer altı tünel ağı; bir bölümü ziyarete açık, sürünerek geçiliyor. Etkileyici ama dar ve sıcak — kapalı alan sevmeyen için zor. Mekong ile aynı güne sıkıştırmayın, araları 4 saat sürüyor.</p>
-    <div class="tags"><span class="tag">~2 saat yol</span><span class="tag warn">Dar alan</span><span class="tag">Yarım/tam gün</span></div>
-  </div>
-
-  <div class="card" id="sg-damsen">
-    <h4><a class="tlink" href="https://maps.google.com/?q=Dam+Sen+Water+Park" target="_blank" rel="noopener">🌊 Dam Sen Su Parkı <span class="pin">📍</span></a></h4>
-    <p class="meta">Şehir içinde kaydıraklı su parkı. Sıcak bir günde Doğa için en iyi yatırım; yarım gün yeter. Yanındaki Dam Sen kültür parkında da oyun alanları var.</p>
-    <div class="tags"><span class="tag">Yarım gün</span><span class="tag gold">Doğa günü</span></div>
-  </div>
-
-  <div class="section-head">
-    <span class="kicker">Şehirde yemek</span>
-    <h3>Saigon tabağı</h3>
-    <p class="lede">Sokak yemeği burada mutfağın kendisi. Kalabalık tezgâh = taze malzeme; boş tezgâhtan uzak durun.</p>
-    <div class="zig" aria-hidden="true"></div>
-  </div>
-
-  <div class="card">
-    <h4>🍲 Denenecek tabaklar</h4>
-    <ul class="dishes">
-      <li><b>Phở</b><span>Erişte çorbası. Kuzeyde sade, güneyde yanında fesleğen ve filiz tabağıyla gelir.</span></li>
-      <li><b>Bánh mì</b><span>Fransız baget + Vietnam iç harcı. Şehrin en ünlüsü Bánh Mì Huỳnh Hoa, kuyruğu uzun olur.</span></li>
-      <li><b>Cơm tấm</b><span>Kırık pirinç + ızgara domuz pirzola. Saigon'un öğle yemeği.</span></li>
-      <li><b>Bún thịt nướng</b><span>Soğuk erişte, ızgara et, taze ot, üstüne sos. Sıcak günde en rahatı.</span></li>
-      <li><b>Cà phê sữa đá</b><span>Buzlu sütlü kahve — yoğunluk uyarısı, akşamüstünden sonra içmeyin.</span></li>
-      <li><b>Cà phê trứng</b><span>Yumurtalı kahve; tatlı gibi. Doğa için "kahvesiz" versiyonunu sorun.</span></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h4>🧠 Sokak yemeği taktikleri</h4>
-    <ul>
-      <li>Kalabalık ve devri hızlı tezgâh seçin — malzeme taze döner.</li>
-      <li>Buz genelde fabrika üretimi ve güvenli; yine de açık büfe soslarda temkinli olun.</li>
-      <li>"Không cay" = acısız, "không rau mùi" = kişnişsiz. Doğa için bu iki kelime altın.</li>
-      <li>Küçük banknot taşıyın; tezgâhlar büyük parayı bozamayabilir.</li>
-    </ul>
+    <div class="card">
+      <h4>🍲 Saigon tabağı</h4>
+      <p class="meta">Sokak yemeği burada mutfağın kendisi. Kalabalık tezgâh = taze malzeme; boş tezgâhtan uzak durun.</p>
+      <ul class="dishes">
+        <li><b>Phở</b><span>Erişte çorbası; güneyde yanında fesleğen ve filiz tabağıyla gelir</span></li>
+        <li><b>Bánh mì</b><span>Baget + Vietnam iç harcı. Doğa için "không cay" (acısız) deyin</span></li>
+        <li><b>Cơm tấm</b><span>Kırık pirinç + ızgara pirzola — Saigon'un öğle yemeği</span></li>
+        <li><b>Bún thịt nướng</b><span>Soğuk erişte, ızgara et, taze ot. Sıcak günde en rahatı</span></li>
+        <li><b>Cà phê sữa đá</b><span>Buzlu sütlü kahve — çok sert, akşamüstünden sonra içmeyin</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- ================= PANEL: DOĞA ================= -->
+<!-- ================= DOĞA ================= -->
 <section class="panel" id="panel-doga">
   <div class="section-head">
     <span class="kicker">Doğa'nın köşesi</span>
-    <h3>Vietnam Bingo 🎯</h3>
-    <p class="lede">Görevi yapan kutuya basar, damga alır. Hepsini toplayan dönüş uçağında madalyayı kapar!</p>
-    <div class="zig" aria-hidden="true"></div>
+    <h3>Vietnam Bingo</h3>
+    <p class="lede">Görevi yapan kutuya basar. Hepsini toplayan dönüş uçağında madalyayı kapar!</p>
   </div>
-
-  <div class="bingo-grid" id="bingoGrid"></div>
+  <div class="bingo" id="bingoGrid"></div>
   <p class="bingo-status" id="bingoStatus"></p>
-  <div style="text-align:center">
-    <button class="btn ghost" id="bingoReset">Bingoyu sıfırla</button>
-  </div>
+  <div class="center"><button class="btn ghost" id="bingoReset">Sıfırla</button></div>
 
   <div class="section-head">
     <span class="kicker">Mini dil okulu</span>
     <h3>10 kelime Vietnamca</h3>
-    <p class="lede">Bir "cảm ơn" demek her yerde gülümseme getiriyor. Okunuşlar yaklaşık — asıl olay denemek.</p>
-    <div class="zig" aria-hidden="true"></div>
+    <p class="lede">Kelimeye dokun — karşındakine gösterebileceğin büyük kart açılır.</p>
   </div>
-
-  <div class="card">
-    <div class="phrase"><span class="gr">Xin chào <small>(sin çao)</small></span><span class="tr">Merhaba</span></div>
-    <div class="phrase"><span class="gr">Cảm ơn <small>(kam ın)</small></span><span class="tr">Teşekkürler</span></div>
-    <div class="phrase"><span class="gr">Dạ / Vâng</span><span class="tr">Evet</span></div>
-    <div class="phrase"><span class="gr">Không <small>(hom)</small></span><span class="tr">Hayır / yok</span></div>
-    <div class="phrase"><span class="gr">Bao nhiêu? <small>(bao nyeu)</small></span><span class="tr">Kaç para?</span></div>
-    <div class="phrase"><span class="gr">Ngon quá! <small>(ngon kua)</small></span><span class="tr">Çok lezzetli!</span></div>
-    <div class="phrase"><span class="gr">Không cay</span><span class="tr">Acısız lütfen 🌶️</span></div>
-    <div class="phrase"><span class="gr">Nước</span><span class="tr">Su</span></div>
-    <div class="phrase"><span class="gr">Kem</span><span class="tr">Dondurma 🍦 (Türkçeye benziyor!)</span></div>
-    <div class="phrase"><span class="gr">Tạm biệt</span><span class="tr">Hoşça kal</span></div>
-  </div>
+  <div class="card" id="phraseBox"></div>
 
   <div class="card">
     <h4>🚗 Yolda oyunlar</h4>
     <ul>
-      <li><strong>Scooter sayımı:</strong> Kırmızı ışıkta kaç scooter var? 50'yi geçen kazanır (geçer, merak etmeyin).</li>
-      <li><strong>Ejderha avı:</strong> Tapınaklarda, çatılarda, kapı kollarında kaç ejderha bulabiliriz?</li>
-      <li><strong>Meyve testi:</strong> Her yeni meyvede bir ısırık kuralı — ejder meyvesi, rambutan, mangosten, longan.</li>
-      <li><strong>Konik şapka:</strong> Nón lá takan kaç kişi gördün? Fotoğrafla, gezi sonunda sayarız.</li>
+      <li><b>Scooter sayımı:</b> Kırmızı ışıkta kaç scooter var? 50'yi geçen kazanır (geçer, merak etmeyin).</li>
+      <li><b>Ejderha avı:</b> Tapınaklarda, çatılarda, kapı kollarında kaç ejderha bulabiliriz?</li>
+      <li><b>Meyve testi:</b> Her yeni meyvede bir ısırık kuralı — ejder meyvesi, rambutan, mangosten, longan.</li>
+      <li><b>Nón lá:</b> Konik şapka takan kaç kişi gördün? Fotoğrafla, gezi sonunda sayarız.</li>
     </ul>
   </div>
 </section>
 
-<!-- ================= PANEL: CEPTE ================= -->
+<!-- ================= CEPTE ================= -->
 <section class="panel" id="panel-cepte">
-  <div class="section-head">
-    <span class="kicker">Cepte dursun</span>
-    <h3>Para, vize, pratik</h3>
-    <div class="zig" aria-hidden="true"></div>
-  </div>
 
+  <div class="section-head">
+    <span class="kicker">Hızlı erişim</span>
+    <h3>Uygulamalar</h3>
+    <p class="lede">Yüklüyse doğrudan uygulama açılır. Gitmeden kurun ve hesap açın.</p>
+  </div>
+  <div class="apps" id="appsFull"></div>
+
+  <div class="section-head">
+    <span class="kicker">Taksiye göster</span>
+    <h3>Adres kartları</h3>
+    <p class="lede">Telefonu uzatmanız yeterli — Vietnamca yazılı adres.</p>
+  </div>
+  <div id="addrCards"></div>
+
+  <div class="section-head">
+    <span class="kicker">Para</span>
+    <h3>Dong hesabı</h3>
+  </div>
   <div class="card" id="moneyCard">
-    <h4>💱 Dong hesap makinesi</h4>
     <div class="conv">
-      <label>₫ <input id="vndIn" type="number" inputmode="numeric" placeholder="100000"></label>
-      <span class="conv-eq">=</span>
-      <label>₺ <input id="tryIn" type="number" inputmode="decimal" placeholder="—"></label>
+      <label>₫<input id="vndIn" type="number" inputmode="numeric" placeholder="100000"></label>
+      <span>=</span>
+      <label>₺<input id="tryIn" type="text" inputmode="decimal" placeholder="—"></label>
     </div>
     <p class="meta" id="rateNote">Kur alınıyor…</p>
-    <h4 style="margin-top:14px">🧾 Fiyat çıpaları</h4>
+    <h4>Fiyat çıpaları</h4>
     <ul class="anchors" id="anchorList"></ul>
+    <h4>Nakit planı</h4>
+    <ul class="anchors" id="cashList"></ul>
   </div>
 
+  <div class="section-head">
+    <span class="kicker">Belgeler</span>
+    <h3>Vize ve giriş</h3>
+  </div>
   <div class="card">
-    <h4>🛂 Vize ve giriş</h4>
     <ul>
-      <li>Türk pasaportu için <strong>e-vize gerekiyor</strong> — 90 gün, çok girişli, yaklaşık 25 $.</li>
-      <li>Başvuru birkaç iş günü sürüyor; <strong>resmî portaldan</strong> yapın, aracı siteler kat kat fazla alıyor.</li>
-      <li>Pasaport dönüş tarihinden itibaren <strong>6 ay geçerli</strong> olmalı, en az 2 boş sayfa.</li>
-      <li>E-vize çıktısını yanınızda bulundurun; kontrolde sorabiliyorlar.</li>
-      <li>Phu Quoc'a doğrudan girişte vizesiz istisna var ama biz Saigon'dan giriyoruz — <strong>bize e-vize şart.</strong></li>
+      <li>Türk pasaportu için <b>e-vize gerekiyor</b> — 90 gün, çok girişli, ~25 $.</li>
+      <li>Başvuru birkaç iş günü sürüyor. <b>Resmî portaldan</b> yapın; aracı siteler kat kat fazla alıyor.</li>
+      <li>Pasaport dönüşten itibaren <b>6 ay geçerli</b>, en az 2 boş sayfa.</li>
+      <li>E-vize çıktısını yanınızda bulundurun — kontrolde sorabiliyorlar.</li>
+      <li>Phu Quoc'un vizesiz istisnası var ama biz Saigon'dan giriyoruz: <b>bize e-vize şart</b>.</li>
     </ul>
-    <a class="btn gold" href="https://evisa.gov.vn/" target="_blank" rel="noopener">🔗 Resmî e-vize portalı</a>
+    <a class="btn" href="https://evisa.gov.vn/" target="_blank" rel="noopener">Resmî e-vize portalı →</a>
   </div>
 
+  <div class="section-head">
+    <span class="kicker">Pratik</span>
+    <h3>Bilmekte fayda var</h3>
+  </div>
   <div class="card">
-    <h4>📱 Telefon, ulaşım, ödeme</h4>
     <ul>
-      <li><strong>Grab</strong> her şeyin cevabı: taksi, motor taksi, yemek. Uçaktan inmeden kurun, fiyat önceden belli.</li>
-      <li><strong>eSIM</strong> alın — iner inmez internet olur, Grab ve harita için şart. Telefonun eSIM desteklediğinden emin olun.</li>
-      <li><strong>Nakit</strong> hâlâ kral: sokak yemeği, pazar, küçük esnaf. ATM çekimlerinde %2–5 komisyon olabiliyor.</li>
-      <li><strong>Küçük banknot</strong> biriktirin; 500.000 ₫ bozdurmak sorun olabiliyor.</li>
-      <li>500.000 ve 20.000 ₫ banknotları <strong>benzer renkte</strong> — ödeme yaparken iki kez bakın.</li>
-      <li>Saigon dairesi <strong>sadece nakit</strong>: 7.005.566 ₫'u önceden ayırın.</li>
+      <li><b>Saat farkı +4</b> — Vietnam, Türkiye'den 4 saat ileri. İlk gün erken yatış.</li>
+      <li><b>Nakit kral.</b> Sokak yemeği, pazar, küçük esnaf. ATM'lerde %2–5 komisyon olabiliyor.</li>
+      <li><b>500.000 ve 20.000 ₫ benzer renkte</b> — ödeme yaparken iki kez bakın.</li>
+      <li><b>Musluk suyu içilmez.</b> Şişe su her yerde ucuz; buz genelde fabrika üretimi ve güvenli.</li>
+      <li><b>Karşıdan karşıya:</b> yavaş ve sabit adımla yürüyün, koşmayın — scooterlar etrafınızdan akar. Doğa'nın elini bırakmayın.</li>
+      <li><b>Güneş sert:</b> 50+ krem, şapka, uzun kollu rashguard. Akşamları sivrisinek kovucu.</li>
+      <li><b>Zalo</b> Vietnam'ın WhatsApp'ı — oteller ve sürücüler bunu kullanıyor.</li>
     </ul>
-  </div>
-
-  <div class="card">
-    <h4>🎎 Tết — Ay Yılbaşı</h4>
-    <p class="meta">2027 Tết'i <strong>6 Şubat Cumartesi</strong>, resmî tatil 4–10 Şubat. Biz 4 Şubat akşamı dönüyoruz, yani tatilin ilk günü.</p>
-    <ul>
-      <li><strong>Güzel tarafı:</strong> Son günlerimizde şehir çiçek, fener ve kumquat ağaçlarıyla donanıyor. Nguyen Hue çiçek sokağı tam bu günlerde kuruluyor.</li>
-      <li><strong>Dikkat:</strong> 3–4 Şubat'ta bazı dükkân ve lokantalar erken kapanmaya başlıyor; plan B'niz olsun.</li>
-      <li><strong>Trafik:</strong> 4 Şubat'ta herkes memleketine gidiyor — havalimanı yolu için bol zaman bırakın.</li>
-      <li>Kırmızı zarf (lì xì) geleneği var; Doğa'ya veren olursa iki elle alıp "cảm ơn" demesi hoş karşılanır.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h4>👧 8 yaşla yolculuk notları</h4>
-    <ul>
-      <li>Uzun uçuş (İstanbul → Aşkabat → Saigon, ~19 saat): tablet + kulaklık + boyama, bol atıştırmalık.</li>
-      <li>Saat farkı <strong>+4 saat</strong> (Vietnam, Türkiye'den 4 saat ileri). İlk gün erken yatış.</li>
-      <li>Güneş çok sert: 50+ krem, şapka, uzun kollu rashguard. Deniz ayakkabısı çakıl ve iskelede işe yarar.</li>
-      <li>Sivrisinek kovucu akşamları şart; otel odasında da bir tane bulunsun.</li>
-      <li>Trafikte karşıdan karşıya geçiş: yavaş ve sabit adımla yürüyün, koşmayın — scooterlar etrafınızdan akıyor. Doğa'nın elini bırakmayın.</li>
-      <li>Musluk suyu içilmez; şişe su her yerde ucuz.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h4>📞 Numaralar ve künyeler</h4>
-    <ul id="pocketRefs"></ul>
-    <p class="meta">Acil durum Vietnam: Polis <a href="tel:113">113</a> · İtfaiye <a href="tel:114">114</a> · Ambulans <a href="tel:115">115</a></p>
   </div>
 
   <div class="section-head">
     <span class="kicker">Son kontrol</span>
     <h3>Bavul listesi</h3>
-    <p class="lede">İşaretledikleriniz telefonda kayıtlı kalır.</p>
-    <div class="zig" aria-hidden="true"></div>
   </div>
-
   <div class="card" id="checklist"></div>
-  <div style="text-align:center">
-    <button class="btn ghost" id="checkReset">Listeyi sıfırla</button>
+  <div class="center"><button class="btn ghost" id="checkReset">Listeyi sıfırla</button></div>
+
+  <div class="section-head">
+    <span class="kicker">Künye</span>
+    <h3>Numaralar</h3>
+  </div>
+  <div class="card">
+    <ul id="pocketRefs"></ul>
+    <p class="meta">Vietnam acil: Polis <a href="tel:113">113</a> · İtfaiye <a href="tel:114">114</a> · Ambulans <a href="tel:115">115</a></p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="lotus on-dark" aria-hidden="true" style="margin:-26px -16px 18px"></div>
-  <p class="fam">Doğan · Gizem · Doğa — Vietnam 2027</p>
-  <p>Uzak doğuya ilk adım. 🇻🇳</p>
-  <p style="opacity:0.6;font-size:0.75rem">Hava durumu: Open-Meteo · Kur: exchangerate-api</p>
+  <p class="fam">Doğan · Gizem · Doğa</p>
+  <p>Vietnam 2027 — uzak doğuya ilk adım 🇻🇳</p>
 </footer>
 
 <nav class="tabbar" aria-label="Bölümler">
-  <button class="active" data-panel="panel-rota"><span class="ico">🗺️</span>Rota</button>
-  <button data-panel="panel-phuquoc"><span class="ico">🏝️</span>Phu Quoc</button>
-  <button data-panel="panel-saigon"><span class="ico">🏙️</span>Saigon</button>
-  <button data-panel="panel-doga"><span class="ico">🎯</span>Doğa</button>
-  <button data-panel="panel-cepte"><span class="ico">🎒</span>Cepte</button>
+  <button class="active" data-panel="panel-bugun"><span>☀️</span>Bugün</button>
+  <button data-panel="panel-plan"><span>🗺️</span>Plan</button>
+  <button data-panel="panel-yerler"><span>📍</span>Yerler</button>
+  <button data-panel="panel-doga"><span>🎯</span>Doğa</button>
+  <button data-panel="panel-cepte"><span>🎒</span>Cepte</button>
 </nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <button class="sheet-x" id="sheetX" aria-label="Kapat">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 

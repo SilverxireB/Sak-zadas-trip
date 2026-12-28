@@ -1,675 +1,620 @@
-/* Vietnam '27 — uygulama mantığı */
+/* Vietnam '27 — uygulama */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function $(s, r) { return (r || document).querySelector(s); }
-  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  function telHref(n) { return "tel:" + n.replace(/[^+\d]/g, ""); }
-  function mapsUrl(q) { return "https://maps.google.com/?q=" + encodeURIComponent(q); }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+  var tel = function (n) { return "tel:" + n.replace(/[^+\d]/g, ""); };
+  var maps = function (q) { return "https://maps.google.com/?q=" + encodeURIComponent(q); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+  var DAYSTR = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
-  var toastTimer;
-  function toast(msg, ms) {
+  var tTimer;
+  function toast(m, ms) {
     var el = $("#toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("show"); }, ms || 2600);
-  }
-  function confetti(n) {
-    if (reduceMotion) return;
-    var colors = ["#f2c14e", "#a7231d", "#1f6f5c", "#c73c2e", "#faf5ea"];
-    for (var i = 0; i < (n || 60); i++) {
-      var c = document.createElement("div");
-      c.className = "confetti";
-      c.style.left = Math.random() * 100 + "vw";
-      c.style.background = colors[i % colors.length];
-      c.style.animationDuration = 2.2 + Math.random() * 2 + "s";
-      c.style.animationDelay = Math.random() * 0.6 + "s";
-      c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
-      document.body.appendChild(c);
-      c.addEventListener("animationend", function () { this.remove(); });
-    }
+    el.textContent = m; el.classList.add("show");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { el.classList.remove("show"); }, ms || 2600);
   }
 
-  /* ---------- zaman: Vietnam (+07) ve Türkiye (+03) ---------- */
-  var VN_OFFSET = 7 * 3600000, TR_OFFSET = 3 * 3600000;
-  function zoned(ms, off) { return new Date(ms + off); }     // alanları UTC getter'larıyla okunur
-  function vnParts(ms) {
-    var d = zoned(ms, VN_OFFSET);
+  /* ---- zaman: Vietnam +07, Türkiye +03 ---- */
+  var VN = 7 * 36e5, TR = 3 * 36e5;
+  function vn(ms) {
+    var d = new Date(ms + VN);
     return { h: d.getUTCHours(), m: d.getUTCMinutes(), s: d.getUTCSeconds(),
-             date: d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) };
+      dow: d.getUTCDay(), dd: d.getUTCDate(), mo: d.getUTCMonth(),
+      iso: d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) };
   }
-  function trClock(ms) {
-    var d = zoned(ms, TR_OFFSET);
-    return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+  function trClock(ms) { var d = new Date(ms + TR); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
+  // Uçuş saatleri her zaman o havalimanının YEREL saati —
+  // ISO metni zaten doğru ofseti taşıdığı için doğrudan okuyoruz.
+  function hhmm(iso) { return iso.slice(11, 16); }
+  function dmy(iso) { var p = iso.slice(0, 10).split("-"); return (+p[2]) + " " + MONTHS[+p[1] - 1]; }
+  function dur(ms) {
+    var m = Math.max(0, Math.floor(ms / 6e4));
+    if (m < 60) return m + " dk";
+    var h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d >= 1) return d + " gün " + (h % 24) + " sa";
+    return h + " sa " + pad(m % 60) + " dk";
   }
 
-  var START = new Date(TRIP.startISO).getTime();
-  var END = new Date(TRIP.endISO).getTime();
+  var START = +new Date(TRIP.startISO), END = +new Date(TRIP.endISO);
   var LEGS = TRIP.legs.map(function (l) {
-    return { key: l.key, name: l.name, sub: l.sub,
-             from: new Date(l.from).getTime(), to: new Date(l.to).getTime() };
+    return { key: l.key, name: l.name, sub: l.sub, mood: l.mood, from: +new Date(l.from), to: +new Date(l.to) };
   });
-  function currentLeg(ms) {
-    for (var i = 0; i < LEGS.length; i++) {
-      if (ms >= LEGS[i].from && ms < LEGS[i].to) return { leg: LEGS[i], i: i };
-    }
+  function legAt(ms) {
+    for (var i = 0; i < LEGS.length; i++) if (ms >= LEGS[i].from && ms < LEGS[i].to) return { l: LEGS[i], i: i };
     return null;
   }
 
-  /* ---------- yapılacaklar ---------- */
-  $("#todoBox").innerHTML = TRIP.todos.map(function (t) {
-    return "<div class='todo'><b>⚠️ " + t.t + "</b><p>" + t.d + "</p>" +
-      (t.url ? "<a href='" + t.url + "' target='_blank' rel='noopener'>" + t.cta + " →</a>" : "") +
-      "</div>";
-  }).join("");
-
-  /* ---------- uçuşlar ---------- */
-  function flightRow(f) {
-    return "<li><span class='fl-code'>" + f.code + "</span><span class='fl-main'>" +
-      "<span class='fl-route'>" + f.from + " → " + f.to + "</span>" +
-      "<span class='fl-time'>" + f.dep + " → " + f.arr + "</span>" +
-      (f.pnr ? "<span class='fl-note'>" + f.pnr + "</span>" : "") +
-      "</span></li>";
+  /* zaman çizgisindeki olaylar — "sırada ne var" */
+  var EVENTS = [];
+  TRIP.segments.forEach(function (s) {
+    if (s.layover || s.missing) return;
+    EVENTS.push({ at: +new Date(s.dep), label: s.code + " · " + s.from + " → " + s.to, icon: "✈️" });
+  });
+  TRIP.stays.forEach(function (s) {
+    EVENTS.push({ at: +new Date(s.inISO), label: s.name + " girişi", icon: "🏨" });
+    EVENTS.push({ at: +new Date(s.outISO), label: s.name + " çıkışı", icon: "🧳" });
+  });
+  EVENTS.push({ at: +new Date("2027-02-04T15:30:00+07:00"), label: "Havalimanına çıkış (Tết trafiği)", icon: "🚕" });
+  EVENTS.sort(function (a, b) { return a.at - b.at; });
+  function nextEvent(now) {
+    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].at > now) return EVENTS[i];
+    return null;
   }
-  $("#flightsOut").innerHTML = TRIP.flights.out.map(flightRow).join("");
-  $("#flightsBack").innerHTML = TRIP.flights.back.map(flightRow).join("");
-  $("#flightMeta").textContent = TRIP.flights.baggage + " · " + TRIP.flights.paid;
 
-  /* ---------- konaklama ---------- */
-  $("#staysBox").innerHTML = TRIP.stays.map(function (s) {
-    return "<div class='stay'><h5><a href='" + s.maps + "' target='_blank' rel='noopener'>" +
-      s.name + " 📍</a></h5>" +
-      "<div class='when'>" + s.inOut + "</div>" +
-      "<div class='line'>" + s.addr + " · " + s.area + "</div>" +
-      "<div class='line'>" + s.room + "</div>" +
-      "<ul>" + s.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" +
-      "<a class='btn ghost' href='" + telHref(s.phone) + "'>📞 " + s.phone + "</a>" +
-      "<div class='line' style='margin-top:6px'>" + s.ref + "</div></div>";
-  }).join("");
-
-  /* ---------- cepteki künyeler ---------- */
-  $("#pocketRefs").innerHTML =
-    TRIP.stays.map(function (s) {
-      return "<li>🏠 <strong>" + s.name + "</strong> — " + s.ref +
-        " · <a href='" + telHref(s.phone) + "'>" + s.phone + "</a></li>";
-    }).join("") +
-    "<li>✈️ VietJet PQ uçuşu — PNR <strong>7T9WNA</strong> (VJ329, 23 Oca 06:50)</li>" +
-    "<li>🛂 E-vize çıktısı + pasaportlar (6 ay geçerli)</li>";
-
-  /* ---------- rota ---------- */
-  function renderRoute() {
-    var now = Date.now();
-    var cur = currentLeg(now);
-    var LABELS = ["22–23 Oca", "23–31 Oca", "31 Oca – 4 Şub", "4–5 Şub"];
-    $("#routeList").innerHTML = LEGS.map(function (l, i) {
-      var isNow = cur && cur.i === i;
-      return "<li" + (isNow ? " class='now'" : "") + ">" +
-        "<span class='r-name'>" + l.name + "</span>" +
-        "<span class='r-sub'>" + l.sub + "</span>" +
-        "<span class='r-when'>" + LABELS[i] + (isNow ? " · şu an buradayız" : "") + "</span></li>";
-    }).join("");
-  }
-  renderRoute();
-
-  /* ---------- hero: geri sayım / canlı panel ---------- */
-  var wxNow = null, wxCityName = "", liveBuilt = false;
-
-  function greeting(h) {
-    if (h >= 5 && h < 11) return "☀️ Günaydın!";
-    if (h >= 11 && h < 17) return "🌴 İyi günler!";
-    if (h >= 17 && h < 22) return "🌇 İyi akşamlar!";
-    return "🌙 İyi geceler!";
-  }
+  /* ============================================================
+     HERO
+     ============================================================ */
+  var hero = $("#hero"), slot = $("#heroSlot"), built = "";
 
   function renderHero() {
-    var box = $("#countdown");
     var now = Date.now();
+    var cur = legAt(now);
+    var mood = cur ? cur.l.mood : (now >= END ? "island" : "island");
+    if (!hero.classList.contains(mood)) {
+      hero.className = "hero " + mood;
+    }
 
     if (now >= END) {
-      box.className = "countdown msg";
-      box.innerHTML = "<div class='cell'><span class='num'>Hatıralar hâlâ taze 💛</span></div>";
-      return;
-    }
-
-    if (now >= START) {
-      var cur = currentLeg(now) || { leg: LEGS[LEGS.length - 1], i: LEGS.length - 1 };
-      var vp = vnParts(now);
-
-      if (!liveBuilt) {
-        box.className = "countdown live-wrap";
-        box.innerHTML =
-          "<div class='live'>" +
-          "<div class='live-head' id='liveHead'></div>" +
-          "<div class='live-clock' id='liveClock'></div>" +
-          "<div class='live-tz' id='liveTz'></div>" +
-          "<button type='button' class='live-now' id='heroNow' hidden></button>" +
-          "<div class='trip-track'>" +
-            "<span class='tt-stop' style='left:0'>Yol</span>" +
-            "<span class='tt-stop' style='left:38%'>Phu Quoc</span>" +
-            "<span class='tt-stop' style='left:78%'>Saigon</span>" +
-            "<span class='tt-boat' id='ttBoat'>⛵</span></div>" +
-          "<div class='return-wrap' id='returnWrap' hidden></div>" +
-          "<div class='live-wx' id='heroWx' hidden></div>" +
-          "<div class='live-chips'>" +
-          "<button type='button' data-go='panel-phuquoc' data-scroll='nearCard'>📍 Yakınım</button>" +
-          "<button type='button' data-go='panel-rota' data-scroll='ideaCard'>🤔 Ne yapsak?</button>" +
-          "<button type='button' data-go='panel-doga'>🎯 Bingo</button>" +
-          "<button type='button' data-go='panel-cepte' data-scroll='moneyCard'>💱 Kur</button>" +
-          "</div></div>";
-        liveBuilt = true;
-        var h2 = $(".hero h2");
-        if (h2) h2.innerHTML = "Vietnam'<span class='thin'>dayız!</span>";
-        var sub = $("#heroSub");
-        if (sub) sub.textContent = "Plan cebinizde — panel sizi takip ediyor.";
-        $all(".live-chips [data-go]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var t = b.dataset.scroll && $("#" + b.dataset.scroll);
-            showPanel(b.dataset.go, { noScroll: !!t });
-            if (t) {
-              t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-              t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
-            }
-          });
-        });
-        $("#heroNow").addEventListener("click", function () {
-          var li = $(".tl li.now");
-          showPanel("panel-rota", { noScroll: !!li });
-          if (li) li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-        });
+      if (built !== "done") {
+        built = "done";
+        $("#heroTitle").innerHTML = "Vietnam'<em>daydık</em>";
+        $("#heroEyebrow").textContent = TRIP.dates;
+        slot.innerHTML = "<div class='today'><h3>Hatıralar hâlâ taze</h3><p>14 gün, iki ada iki şehir, bir sürü phở.</p></div>";
       }
-
-      var dayNo = Math.floor((now - START) / 86400000) + 1;
-      $("#liveHead").innerHTML = greeting(vp.h) + " <b>" + dayNo + ". gün · " + cur.leg.name + "</b>";
-      $("#liveClock").innerHTML = pad(vp.h) + ":" + pad(vp.m) + "<span>:" + pad(vp.s) + "</span>";
-      $("#liveTz").textContent = "Vietnam saati · Türkiye " + trClock(now);
-      var pct = Math.max(0, Math.min(100, (now - START) / (END - START) * 100));
-      $("#ttBoat").style.left = pct + "%";
-
-      // son gün: havalimanı ve uçuş geri sayımı
-      var rw = $("#returnWrap");
-      if (vp.date === "2027-02-04") {
-        var mk = function (label, hh, mm) {
-          var target = new Date(TRIP.endISO).getTime();
-          // 4 Şubat Vietnam saatiyle hh:mm
-          var base = Date.UTC(2027, 1, 4, hh - 7, mm, 0);
-          var diff = base - now;
-          if (diff <= 0) return "<div class='rb done'><span class='rb-l'>" + label + "</span><span class='rb-v'>geçti ✓</span></div>";
-          var mins = Math.floor(diff / 60000);
-          var val = mins >= 60 ? Math.floor(mins / 60) + "s " + pad(mins % 60) + "dk" : mins + " dk";
-          return "<div class='rb" + (mins <= 90 ? " urgent" : "") + "'><span class='rb-l'>" + label +
-            "</span><span class='rb-v'>" + val + "</span></div>";
-        };
-        rw.innerHTML = mk("🚕 Havalimanına çık", 15, 30) + mk("✈️ Uçuş T5654", 19, 20);
-        rw.hidden = false;
-      } else { rw.hidden = true; }
-
-      renderRoute();
       return;
     }
 
-    // gezi öncesi
-    box.className = "countdown";
-    var d = START - now;
-    var days = Math.floor(d / 86400000);
-    var hrs = Math.floor((d % 86400000) / 3600000);
-    var min = Math.floor((d % 3600000) / 60000);
-    var sec = Math.floor((d % 60000) / 1000);
-    box.innerHTML =
-      "<div class='cell'><span class='num'>" + days + "</span><span class='lbl'>gün</span></div>" +
-      "<div class='cell'><span class='num'>" + pad(hrs) + "</span><span class='lbl'>saat</span></div>" +
-      "<div class='cell'><span class='num'>" + pad(min) + "</span><span class='lbl'>dakika</span></div>" +
-      "<div class='cell'><span class='num'>" + pad(sec) + "</span><span class='lbl'>saniye</span></div>";
+    if (now < START) {
+      if (built !== "pre") { built = "pre"; $("#heroTitle").innerHTML = "Vietnam'a<br><em>gidiyoruz</em>"; }
+      var d = START - now;
+      slot.innerHTML = "<div class='cd'>" +
+        "<div><b>" + Math.floor(d / 864e5) + "</b><span>gün</span></div>" +
+        "<div><b>" + pad(Math.floor(d % 864e5 / 36e5)) + "</b><span>saat</span></div>" +
+        "<div><b>" + pad(Math.floor(d % 36e5 / 6e4)) + "</b><span>dakika</span></div>" +
+        "<div><b>" + pad(Math.floor(d % 6e4 / 1e3)) + "</b><span>saniye</span></div></div>";
+      return;
+    }
+
+    // gezi sürüyor
+    if (built !== "live") {
+      built = "live";
+      $("#heroTitle").innerHTML = "Vietnam'<em>dayız</em>";
+    }
+    var v = vn(now);
+    var dayNo = Math.floor((now - START) / 864e5) + 1;
+    var totalDays = Math.ceil((END - START) / 864e5);
+    $("#heroEyebrow").textContent = v.dd + " " + MONTHS[v.mo] + " " + DAYSTR[v.dow] + " · " + dayNo + " / " + totalDays;
+
+    var today = SG_DAYS.filter(function (x) { return x.d === v.iso; })[0];
+    var title = today ? today.t : (cur ? cur.l.name : "Vietnam");
+    var sub = today ? today.n : (cur ? cur.l.sub : "");
+
+    var bars = "";
+    for (var i = 0; i < totalDays; i++) bars += "<i class='" + (i < dayNo ? "on" : "") + "'></i>";
+
+    var ne = nextEvent(now);
+    var nextHtml = ne ? "<div class='t-next'><b>" + dur(ne.at - now) + "</b><span>" + ne.icon + " " + ne.label + "</span></div>" : "";
+
+    slot.innerHTML = "<div class='today'>" +
+      "<div class='t-top'><div><div class='t-day'>" + (cur ? cur.l.name : "") + "</div>" +
+      "<div class='t-clock'>" + pad(v.h) + ":" + pad(v.m) + "</div></div>" +
+      "<div class='t-tz'>Vietnam<br>TR " + trClock(now) + "</div></div>" +
+      "<h3>" + title + "</h3><p>" + sub + "</p>" +
+      "<div class='t-bar'>" + bars + "</div>" + nextHtml + "</div>";
   }
   renderHero();
   setInterval(renderHero, 1000);
 
-  /* ---------- sekmeler ---------- */
-  var mainEl = document.querySelector("main");
-  function scrollToContent() {
-    var top = mainEl.getBoundingClientRect().top + window.scrollY - 56;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
-  }
-  function showPanel(id, opts) {
-    $all(".panel").forEach(function (p) { p.classList.toggle("active", p.id === id); });
-    $all(".tabbar button").forEach(function (b) { b.classList.toggle("active", b.dataset.panel === id); });
-    if (!(opts && opts.noScroll)) scrollToContent();
-    if (history.replaceState) history.replaceState(null, "", "#" + id.replace("panel-", ""));
-  }
-  $all(".tabbar button").forEach(function (b) {
-    b.addEventListener("click", function () { showPanel(b.dataset.panel); });
-  });
-  var hash = location.hash.replace("#", "");
-  if (hash && $("#panel-" + hash)) showPanel("panel-" + hash, { noScroll: true });
-  window.addEventListener("hashchange", function () {
-    var h = location.hash.replace("#", "");
-    if (h && $("#panel-" + h)) showPanel("panel-" + h);
-  });
-
-  /* ---------- "şu an" bandı (Saigon günleri) ---------- */
-  var SAIGON_DATES = ["2027-01-31", "2027-02-01", "2027-02-02", "2027-02-03", "2027-02-04"];
-  function updateNow() {
+  /* ============================================================
+     PLAN
+     ============================================================ */
+  var LEG_WHEN = ["22–23 Oca", "23–31 Oca", "31 Oca – 4 Şub", "4–5 Şub"];
+  function renderRoute() {
     var now = Date.now();
-    var vp = vnParts(now);
-    var banner = $("#nowBanner");
-    var hn = $("#heroNow");
-    $all(".tl li.now").forEach(function (li) { li.classList.remove("now"); });
-
-    var cur = currentLeg(now);
-    if (!cur) { banner.hidden = true; if (hn) hn.hidden = true; return; }
-
-    var idx = SAIGON_DATES.indexOf(vp.date);
-    if (idx > -1) {
-      var items = $all("#saigonPlan > li");
-      if (items[idx]) {
-        items[idx].classList.add("now");
-        var what = items[idx].querySelector(".what").textContent;
-        var next = items[idx + 1];
-        banner.hidden = false;
-        banner.innerHTML = "📍 Bugün: <strong>" + what + "</strong>" +
-          (next ? "<span class='nb-next'>Yarın: " + next.querySelector(".what").textContent + "</span>" : "");
-        if (hn) {
-          hn.innerHTML = "📍 <b>" + what + "</b>" +
-            (next ? "<span class='ln-next'>Yarın · " + next.querySelector(".what").textContent + " ›</span>" : "");
-          hn.hidden = false;
-        }
-        return;
-      }
-    }
-
-    banner.hidden = false;
-    banner.innerHTML = "📍 Şu an: <strong>" + cur.leg.name + "</strong>" +
-      "<span class='nb-next'>" + cur.leg.sub + "</span>";
-    if (hn) {
-      hn.innerHTML = "📍 <b>" + cur.leg.name + "</b><span class='ln-next'>" + cur.leg.sub + " ›</span>";
-      hn.hidden = false;
-    }
+    $("#routeList").innerHTML = LEGS.map(function (l, i) {
+      var cls = now >= l.to ? "past" : (now >= l.from ? "now" : "");
+      return "<li class='" + cls + "'><span class='rn'>" + l.name + "</span>" +
+        "<span class='rs'>" + l.sub + "</span>" +
+        "<span class='rw'>" + LEG_WHEN[i] + (cls === "now" ? " · şu an buradayız" : "") + "</span></li>";
+    }).join("");
   }
-  updateNow();
-  setInterval(updateNow, 60000);
+  renderRoute();
+  setInterval(renderRoute, 6e4);
 
-  /* ---------- hava durumu ---------- */
+  function segHtml(s) {
+    var cls = "seg" + (s.layover ? " lay" : "") + (s.tight ? " warn" : "") + (s.missing ? " miss" : "");
+    var right = s.layover
+      ? "<div class='rt'>" + (s.tight ? "Aktarma — dar!" : "Aktarma") + "</div><div class='tm'>" + dur(+new Date(s.arr) - +new Date(s.dep)) + " bekleme</div>"
+      : "<div class='rt'><span class='code'>" + s.code + "</span>" + s.from + " → " + s.to + "</div>" +
+        "<div class='tm'>" + dmy(s.dep) + " " + hhmm(s.dep) + " → " + hhmm(s.arr) + " · " + s.line + "</div>";
+    return "<div class='" + cls + "'><div class='rail'></div><div class='body'>" + right +
+      (s.note ? "<div class='nt'>" + s.note + "</div>" : "") + "</div></div>";
+  }
+  $("#segOut").innerHTML = TRIP.segments.filter(function (s) { return s.dir === "out"; }).map(segHtml).join("");
+  $("#segBack").innerHTML = TRIP.segments.filter(function (s) { return s.dir === "back"; }).map(segHtml).join("");
+  $("#flightNote").textContent = TRIP.flightNote;
+
+  $("#staysBox").innerHTML = TRIP.stays.map(function (s) {
+    return "<div class='card stay'><h4><a href='" + s.maps + "' target='_blank' rel='noopener'>" + s.name + " 📍</a></h4>" +
+      "<div class='when'>" + s.inOut + "</div>" +
+      "<div class='ln'>" + s.area + " · " + s.room + "</div>" +
+      "<ul>" + s.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" +
+      "<div class='ln' style='margin-top:8px'>" + s.ref + "</div>" +
+      "<a class='btn ghost' href='" + tel(s.phone) + "'>📞 " + s.phone + "</a></div>";
+  }).join("");
+
+  $("#pqIdeas").innerHTML = PQ_IDEAS.map(function (x) {
+    return "<li><span class='e'>" + x.e + "</span><div><b>" + x.t + "</b><p>" + x.d + "</p></div></li>";
+  }).join("");
+
+  function renderDays() {
+    var iso = vn(Date.now()).iso;
+    $("#sgDays").innerHTML = SG_DAYS.map(function (x) {
+      var cls = (x.d === iso ? "now " : "") + (x.hot ? "hot" : "");
+      return "<li class='" + cls.trim() + "'><span class='dt'>" + dmy(x.d + "T12:00:00+07:00") + "</span>" +
+        "<b>" + x.t + "</b><p>" + x.n + "</p></li>";
+    }).join("");
+  }
+  renderDays();
+
+  /* ---- uyarılar (tamamlananı hatırla) ---- */
+  var DKEY = "vn-todo-done", doneT;
+  try { doneT = JSON.parse(localStorage.getItem(DKEY) || "[]"); } catch (e) { doneT = []; }
+  function renderTodos() {
+    $("#todoBox").innerHTML = TRIP.todos.map(function (t) {
+      var on = doneT.indexOf(t.id) > -1;
+      return "<div class='todo" + (on ? " done" : "") + "' data-id='" + t.id + "'>" +
+        "<b>" + (on ? "✓ " : "⚠️ ") + t.t + "</b><p>" + t.d + "</p>" +
+        (t.url && !on ? "<a href='" + t.url + "' target='_blank' rel='noopener'>" + t.cta + " →</a>" : "") +
+        "<a href='#' class='mark' style='background:transparent;color:#8a6a5c;text-decoration:underline'>" +
+        (on ? "geri al" : "halloldu") + "</a></div>";
+    }).join("");
+    $$("#todoBox .mark").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var id = a.closest(".todo").dataset.id;
+        var i = doneT.indexOf(id);
+        if (i > -1) doneT.splice(i, 1); else doneT.push(id);
+        localStorage.setItem(DKEY, JSON.stringify(doneT));
+        renderTodos();
+      });
+    });
+  }
+  renderTodos();
+
+  /* ---- uygulamalar ---- */
+  function appHtml(a) {
+    return "<a class='app' href='" + a.u + "' target='_blank' rel='noopener'>" +
+      "<span class='ic' style='background:" + a.c + "'>" + a.e + "</span>" +
+      "<span><b>" + a.n + "</b><span class='d'>" + a.d + "</span></span></a>";
+  }
+  $("#appsFull").innerHTML = TRIP.apps.map(appHtml).join("");
+  $("#appsMini").innerHTML = TRIP.apps.slice(0, 4).map(appHtml).join("");
+
+  /* ---- adres kartları ---- */
+  $("#addrCards").innerHTML = TRIP.stays.map(function (s, i) {
+    return "<div class='addr'><div class='who'>" + s.name + "</div>" +
+      "<div class='vi'>" + s.addrVi + "</div><div class='acts'>" +
+      "<a href='" + s.maps + "' target='_blank' rel='noopener'>Haritada aç</a>" +
+      "<button type='button' data-copy='" + i + "'>Kopyala</button>" +
+      "<a href='" + tel(s.phone) + "'>Ara</a></div></div>";
+  }).join("");
+  $$("#addrCards [data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var txt = TRIP.stays[+b.dataset.copy].addrVi;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Adres kopyalandı"); });
+      else toast("Kopyalanamadı — elle seçin");
+    });
+  });
+
+  /* ---- künyeler ---- */
+  $("#pocketRefs").innerHTML =
+    TRIP.stays.map(function (s) {
+      return "<li>🏨 <b>" + s.name + "</b> — " + s.ref + " · <a href='" + tel(s.phone) + "'>" + s.phone + "</a></li>";
+    }).join("") +
+    "<li>✈️ VietJet VJ329 — PNR <b>7T9WNA</b> (23 Oca 06:50)</li>" +
+    "<li>🛂 E-vize çıktısı + pasaportlar (6 ay geçerli)</li>";
+
+  /* ============================================================
+     HAVA
+     ============================================================ */
   (function weather() {
-    var DAYS = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
-    var MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
     var ICONS = [[0, "☀️"], [1, "🌤️"], [2, "⛅"], [3, "☁️"], [45, "🌫️"], [51, "🌦️"], [61, "🌧️"], [80, "🌧️"], [95, "⛈️"]];
     function icon(c) { var b = "☀️"; ICONS.forEach(function (p) { if (c >= p[0]) b = p[1]; }); return b; }
-
-    var now = Date.now();
-    var cur = currentLeg(now);
-    var city = (cur && (cur.leg.key === "saigon" || cur.leg.key === "donus"))
-      ? TRIP.weather[1] : TRIP.weather[0];
-    wxCityName = city.name;
+    var cur = legAt(Date.now());
+    var city = (cur && (cur.l.key === "saigon" || cur.l.key === "donus")) ? TRIP.weather[1] : TRIP.weather[0];
     $("#wxCity").textContent = city.name;
+    var KEY = "vn-wx-" + city.key;
 
-    var KEY = "vn26-wx-" + city.key;
-    function render(data) {
+    function draw(data) {
       var d = data.daily;
       if (!d || !d.time) return;
-      var html = "";
+      var h = "";
       for (var i = 0; i < Math.min(4, d.time.length); i++) {
         var dt = new Date(d.time[i] + "T12:00:00Z");
-        html += "<div class='wx-day'><div class='d'>" + dt.getUTCDate() + " " +
-          MONTHS[dt.getUTCMonth()] + "<br>" + DAYS[dt.getUTCDay()] + "</div>" +
-          "<div class='i'>" + icon(d.weather_code[i]) + "</div>" +
-          "<div class='tt'>" + Math.round(d.temperature_2m_max[i]) + "°</div>" +
-          "<div class='tn'>gece " + Math.round(d.temperature_2m_min[i]) + "°</div></div>";
+        h += "<div class='wx-day'><div class='d'>" + dt.getUTCDate() + " " + MONTHS[dt.getUTCMonth()] +
+          "<br>" + DAYSTR[dt.getUTCDay()] + "</div><div class='i'>" + icon(d.weather_code[i]) + "</div>" +
+          "<div class='mx'>" + Math.round(d.temperature_2m_max[i]) + "°</div>" +
+          "<div class='mn'>gece " + Math.round(d.temperature_2m_min[i]) + "°</div></div>";
       }
-      $("#wxStrip").innerHTML = html;
-      $("#wxNote").textContent = "Ocak, güneyin kuru mevsimi — yağmur nadir, nem yüksek. Güneş kremi ve şapka her gün.";
-      $("#weatherCard").hidden = false;
-      if (data.current) {
-        wxNow = data.current;
-        var hw = $("#heroWx");
-        if (hw) {
-          hw.innerHTML = wxCityName + " <b>" + Math.round(data.current.temperature_2m) + "°</b> " +
-            icon(data.current.weather_code) + " · 💧 %" + Math.round(data.current.relative_humidity_2m || 0);
-          hw.hidden = false;
-        }
-      }
+      $("#wxStrip").innerHTML = h;
+      var sunset = d.sunset && d.sunset[0] ? d.sunset[0].slice(11, 16) : null;
+      $("#wxNote").textContent = "Ocak güneyin kuru mevsimi — yağmur nadir, nem yüksek." +
+        (sunset ? " Bugün gün batımı " + sunset + "." : "");
+      $("#wxCard").hidden = false;
     }
     try {
-      var cached = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (cached && Date.now() - cached.at < 6 * 3600 * 1000) render(cached.data);
+      var c = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (c && Date.now() - c.at < 6 * 36e5) draw(c.data);
     } catch (e) {}
-
-    if (Date.now() > START - 10 * 86400000 && Date.now() < END + 86400000) {
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon +
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
-        "&current=temperature_2m,weather_code,relative_humidity_2m" +
-        "&timezone=Asia%2FHo_Chi_Minh&forecast_days=4";
-      fetch(url).then(function (r) { return r.json(); }).then(function (data) {
-        render(data);
-        try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
-      }).catch(function () {});
+    if (Date.now() > START - 12 * 864e5 && Date.now() < END + 864e5) {
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunset&timezone=Asia%2FHo_Chi_Minh&forecast_days=4")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          draw(data);
+          try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
+        }).catch(function () {});
     }
   })();
 
-  /* ---------- konum ---------- */
-  var lastPos = null, watchId = null, posAt = null;
-  try { lastPos = JSON.parse(sessionStorage.getItem("vn26-pos") || "null"); } catch (e) {}
+  /* ============================================================
+     SOR (AI)
+     ============================================================ */
+  (function ask() {
+    var out = $("#askOut"), input = $("#askInput"), busy = false;
 
-  function haversine(a1, o1, a2, o2) {
-    var R = 6371, rad = Math.PI / 180;
-    var dLa = (a2 - a1) * rad, dLo = (o2 - o1) * rad;
-    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) +
-      Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    function ctx() {
+      var now = Date.now(), v = vn(now), cur = legAt(now), ne = nextEvent(now);
+      var parts = ["Şu an Türkiye'de " + trClock(now) + ", Vietnam'da " + pad(v.h) + ":" + pad(v.m) +
+        ", tarih " + v.iso + "."];
+      if (now < START) parts.push("Geziye " + Math.ceil((START - now) / 864e5) + " gün var, henüz yola çıkılmadı.");
+      else if (now > END) parts.push("Gezi bitti, evdeyiz.");
+      else parts.push("Şu an " + cur.l.name + " bacağındayız (" + cur.l.sub + "). Gezinin " +
+        (Math.floor((now - START) / 864e5) + 1) + ". günü.");
+      if (ne) parts.push("Sıradaki olay: " + ne.label + ", " + dur(ne.at - now) + " sonra.");
+      return parts.join(" ");
+    }
+
+    function send(q) {
+      if (busy || !q.trim()) return;
+      busy = true;
+      out.hidden = false;
+      out.className = "ask-out";
+      out.innerHTML = "<span class='ask-q'>" + q.replace(/</g, "&lt;") + "</span>" +
+        "<span class='dots'><span></span><span></span><span></span></span>";
+      fetch("/api/sor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: q, ctx: ctx() })
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        busy = false;
+        if (!res.ok || !res.j.a) {
+          out.className = "ask-out err";
+          out.textContent = res.j && res.j.error
+            ? res.j.error
+            : "Cevap alınamadı. İnternet yoksa bu özellik çalışmaz.";
+          return;
+        }
+        out.className = "ask-out";
+        out.innerHTML = "<span class='ask-q'>" + q.replace(/</g, "&lt;") + "</span>";
+        out.appendChild(document.createTextNode(res.j.a));
+      }).catch(function () {
+        busy = false;
+        out.className = "ask-out err";
+        out.textContent = "Bağlanılamadı — internet gerekiyor.";
+      });
+    }
+
+    $("#askForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = input.value;
+      input.value = "";
+      input.blur();
+      send(q);
+    });
+    $$("#askChips button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var q = b.dataset.q;
+        if (q.slice(-2) === ": ") { input.value = q; input.focus(); return; }
+        send(q);
+      });
+    });
+  })();
+
+  /* ============================================================
+     KONUM
+     ============================================================ */
+  var pos = null, watch = null, posAt = null, filt = "all";
+  try { pos = JSON.parse(sessionStorage.getItem("vn-pos") || "null"); } catch (e) {}
+  var ICO = { beach: "🏖️", spot: "📌", food: "🍜", park: "🎢" };
+
+  function hav(a1, o1, a2, o2) {
+    var R = 6371, r = Math.PI / 180;
+    var dA = (a2 - a1) * r, dO = (o2 - o1) * r;
+    var x = Math.sin(dA / 2) * Math.sin(dA / 2) + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) * Math.sin(dO / 2);
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
   }
-  function fmtDist(km) {
-    if (km < 0.06) return "buradasın";
-    return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km";
-  }
-  function fmtTravel(km) {
-    if (km < 0.06) return "🎯";
-    if (km < 0.9) return "yürüme";
-    return "~" + Math.max(2, Math.round(km / 30 * 60)) + " dk";
-  }
-  function nearestOf(type, skip) {
-    if (!lastPos) return null;
-    var list = PLACES.filter(function (p) { return !type || p.t === type; })
-      .map(function (p) { return { p: p, km: haversine(lastPos.la, lastPos.lo, p.la, p.lo) }; })
-      .sort(function (a, b) { return a.km - b.km; });
-    return list[(skip || 0) % Math.max(1, list.length)] || null;
-  }
-  function onFix(p) {
-    lastPos = { la: p.coords.latitude, lo: p.coords.longitude };
-    posAt = new Date();
-    try { sessionStorage.setItem("vn26-pos", JSON.stringify(lastPos)); } catch (e) {}
-    renderNear();
-    if (!$("#ideaOut").hidden) showIdea();
-  }
-  function startWatch() {
-    if (watchId !== null) return;
-    if (!navigator.geolocation) { toast("Bu tarayıcı konum paylaşmıyor.", 4000); return; }
-    watchId = navigator.geolocation.watchPosition(onFix, function (err) {
-      if (err && err.code === 1) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-        $("#nearStatus").hidden = true;
-        $("#nearHint").hidden = false;
-        $("#nearBtn").hidden = false;
-        $("#nearBtn").textContent = "📍 Konumumu kullan";
-        toast("Konum izni kapalı — tarayıcı ayarlarından açabilirsiniz.", 4500);
-        return;
-      }
-      if (!lastPos) $("#nearBtn").textContent = "Konum aranıyor…";
-    }, { enableHighAccuracy: false, timeout: 25000, maximumAge: 20000 });
-  }
+  function fD(km) { return km < 0.06 ? "buradasın" : (km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km"); }
+  function fT(km) { return km < 0.06 ? "🎯" : (km < 0.9 ? "yürüme" : "~" + Math.max(2, Math.round(km / 30 * 60)) + " dk"); }
 
-  var nearFilter = "all";
-  var ICO = { beach: "🏖️", spot: "📌", food: "🍜", park: "🎢" };
-  function renderNear() {
-    if (!lastPos) return;
-    var rows = PLACES
-      .map(function (p) { return { p: p, km: haversine(lastPos.la, lastPos.lo, p.la, p.lo) }; })
-      .filter(function (x) { return nearFilter === "all" || x.p.t === nearFilter; })
-      .sort(function (a, b) { return a.km - b.km; })
-      .slice(0, 8);
+  function drawNear() {
+    if (!pos) return;
+    var rows = PLACES.map(function (p) { return { p: p, km: hav(pos.la, pos.lo, p.la, p.lo) }; })
+      .filter(function (x) { return filt === "all" || x.p.t === filt; })
+      .sort(function (a, b) { return a.km - b.km; }).slice(0, 8);
     $("#nearList").innerHTML = rows.map(function (x, i) {
-      return "<a class='near-row" + (i === 0 ? " closest" : "") + "' href='" + mapsUrl(x.p.q) +
-        "' target='_blank' rel='noopener'><span class='nr-ico'>" + ICO[x.p.t] + "</span>" +
-        "<span class='nr-main'><span class='nr-name'>" + x.p.n + "</span>" +
-        "<span class='nr-desc'>" + x.p.d + "</span></span>" +
-        "<span class='nr-dist'>" + fmtDist(x.km) + "<small>" + fmtTravel(x.km) + "</small></span></a>";
+      return "<a class='nrow" + (i === 0 ? " first" : "") + "' href='" + maps(x.p.q) + "' target='_blank' rel='noopener'>" +
+        "<span class='ni'>" + ICO[x.p.t] + "</span><span class='nm'><span class='nn'>" + x.p.n + "</span>" +
+        "<span class='nd'>" + x.p.d + "</span></span>" +
+        "<span class='nx'>" + fD(x.km) + "<small>" + fT(x.km) + "</small></span></a>";
     }).join("");
     $("#nearFilters").hidden = false;
     $("#nearBtn").hidden = true;
     $("#nearHint").hidden = true;
     var st = $("#nearStatus");
-    st.innerHTML = "<span class='live-dot'></span>Konum canlı izleniyor" +
-      (posAt ? " · " + pad(posAt.getHours()) + ":" + pad(posAt.getMinutes()) + " güncellendi" : "");
+    st.innerHTML = "<span class='dot-live'></span>Konum canlı" +
+      (posAt ? " · " + pad(posAt.getHours()) + ":" + pad(posAt.getMinutes()) : "");
     st.hidden = false;
   }
-  $("#nearBtn").addEventListener("click", function () {
-    $("#nearBtn").textContent = "Konum alınıyor…";
-    startWatch();
-  });
-  $all("#nearFilters button").forEach(function (b) {
+  function startWatch() {
+    if (watch !== null) return;
+    if (!navigator.geolocation) { toast("Bu tarayıcı konum paylaşmıyor."); return; }
+    watch = navigator.geolocation.watchPosition(function (p) {
+      pos = { la: p.coords.latitude, lo: p.coords.longitude };
+      posAt = new Date();
+      try { sessionStorage.setItem("vn-pos", JSON.stringify(pos)); } catch (e) {}
+      drawNear();
+    }, function (err) {
+      if (err && err.code === 1) {
+        navigator.geolocation.clearWatch(watch); watch = null;
+        $("#nearStatus").hidden = true; $("#nearHint").hidden = false;
+        $("#nearBtn").hidden = false; $("#nearBtn").textContent = "Konumumu kullan";
+        toast("Konum izni kapalı — ayarlardan açabilirsiniz.", 4200);
+      } else if (!pos) { $("#nearBtn").textContent = "Konum aranıyor…"; }
+    }, { enableHighAccuracy: false, timeout: 25000, maximumAge: 20000 });
+  }
+  $("#nearBtn").addEventListener("click", function () { $("#nearBtn").textContent = "Konum alınıyor…"; startWatch(); });
+  $$("#nearFilters button").forEach(function (b) {
     b.addEventListener("click", function () {
-      nearFilter = b.dataset.f;
-      $all("#nearFilters button").forEach(function (x) { x.classList.toggle("active", x === b); });
-      renderNear();
+      filt = b.dataset.f;
+      $$("#nearFilters button").forEach(function (x) { x.classList.toggle("active", x === b); });
+      drawNear();
     });
   });
-  if (lastPos) renderNear();
+  if (pos) drawNear();
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: "geolocation" }).then(function (st) {
       if (st.state === "granted") startWatch();
       st.onchange = function () { if (st.state === "granted") startWatch(); };
-    }).catch(function () { if (lastPos) startWatch(); });
-  } else if (lastPos) { startWatch(); }
+    }).catch(function () { if (pos) startWatch(); });
+  } else if (pos) startWatch();
 
-  /* ---------- "Şimdi ne yapsak?" ---------- */
-  var ideaTurn = 0;
-  function buildIdea() {
-    var now = Date.now();
-    var vp = vnParts(now);
-    var h = vp.h + vp.m / 60;
-    var temp = wxNow ? Math.round(wxNow.temperature_2m) : null;
-    var cur = currentLeg(now);
-    var inSaigon = cur && (cur.leg.key === "saigon" || cur.leg.key === "donus");
-
-    if (vp.date === "2027-02-04" && h >= 13) {
-      return { head: "Toparlanma vakti", km: null,
-        place: { n: "Tan Son Nhat Havalimanı", q: "Tan Son Nhat International Airport" },
-        why: "Tết tatilinin ilk günü — trafik ağır. Uçuş 19:20, en geç 15:30'da yola çıkın." };
-    }
-
-    var want, head, why;
-    if (h < 8) { want = inSaigon ? "spot" : "beach"; head = "Erken saat"; why = "Sıcak basmadan dışarı çıkmak için en iyi pencere; 10'dan sonra güneş sertleşiyor."; }
-    else if (h < 11) { want = inSaigon ? "spot" : "beach"; head = "Sabah turu"; why = "Hava henüz ılık. Gezilecek yerler bu saatte daha tenha."; }
-    else if (h < 13.5) { want = inSaigon ? "spot" : "beach"; head = "Son serin saat"; why = "13:00'ten sonra gölge arayın; şemsiye altı ya da kapalı mekân."; }
-    else if (h < 16) { want = "food"; head = "Gölgede uzun öğle"; why = (temp ? "Günün en sıcak saati (" + temp + "°). " : "") + "Uzun bir öğle + klima molası en mantıklısı."; }
-    else if (h < 18) { want = inSaigon ? "park" : "beach"; head = "İkindi"; why = "Güneş eğildi, su ve açık hava yeniden keyifli."; }
-    else if (h < 20) { want = inSaigon ? "spot" : "beach"; head = "Altın saat"; why = "Gün batımı için en iyi zaman — fotoğraflar bambaşka oluyor."; }
-    else if (h < 22.5) { want = "food"; head = "Akşam yemeği"; why = "Sokak tezgâhları ve gece pazarı şimdi en canlı."; }
-    else { want = "food"; head = "Son bir tur"; why = "Kısa bir yürüyüş + meyve ya da dondurma, sonra yatış."; }
-
-    if (temp && temp >= 33) why = "🌡️ " + temp + "° — gölge ve bol su. " + why;
-
-    var hit = nearestOf(want, ideaTurn);
-    if (hit) return { head: head, why: why, place: hit.p, km: hit.km };
-    var fb = {
-      beach: { n: "Ong Lang Plajı", q: "Ong Lang Beach Phu Quoc" },
-      spot: { n: "Nguyen Hue yaya caddesi", q: "Nguyen Hue Walking Street" },
-      park: { n: "VinWonders Phu Quoc", q: "VinWonders Phu Quoc" },
-      food: { n: "Gece Pazarı", q: "Phu Quoc Night Market Duong Dong" }
-    };
-    return { head: head, why: why, place: fb[want], km: null };
-  }
-  function showIdea() {
-    var i = buildIdea();
-    var out = $("#ideaOut");
-    out.innerHTML = "<b>" + i.head + " → " + i.place.n + "</b>" +
-      (i.km !== null ? " <span class='tag'>" + fmtDist(i.km) + " · " + fmtTravel(i.km) + "</span>" : "") +
-      "<span class='io-why'>" + i.why + "</span>" +
-      "<a href='" + mapsUrl(i.place.q) + "' target='_blank' rel='noopener'>📍 Yol tarifi</a>";
-    out.hidden = false;
-    $("#ideaBtn").textContent = "🔄 Başka bir şey öner";
-  }
-  $("#ideaBtn").addEventListener("click", function () {
-    if (!$("#ideaOut").hidden) ideaTurn++;
-    if (!lastPos) startWatch();
-    showIdea();
+  /* ---- Phu Quoc / Saigon geçişi ---- */
+  $$("#placeTabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#placeTabs button").forEach(function (x) { x.classList.toggle("active", x === b); });
+      $("#pl-pq").hidden = b.dataset.pl !== "pq";
+      $("#pl-sg").hidden = b.dataset.pl !== "sg";
+    });
   });
+  // gezi Saigon bacağındaysa oradan başlat
+  (function () {
+    var c = legAt(Date.now());
+    if (c && (c.l.key === "saigon" || c.l.key === "donus")) {
+      var b = $("#placeTabs button[data-pl='sg']");
+      if (b) b.click();
+    }
+  })();
 
-  /* ---------- para çevirici ---------- */
+  /* ============================================================
+     PARA
+     ============================================================ */
   (function money() {
-    var RKEY = "vn26-rate";
-    var tryPerVnd = null, rateAt = null, rateLive = false;
-    try {
-      var c = JSON.parse(localStorage.getItem(RKEY) || "null");
-      if (c && c.r) { tryPerVnd = c.r; rateAt = c.at; }
-    } catch (e) {}
+    var RK = "vn-rate", rate = null, at = null, live = false;
+    try { var c = JSON.parse(localStorage.getItem(RK) || "null"); if (c && c.r) { rate = c.r; at = c.at; } } catch (e) {}
 
     $("#anchorList").innerHTML = TRIP.money.anchors.map(function (a) {
       return "<li><span>" + a[0] + "</span><b>" + a[1] + "</b></li>";
     }).join("");
-
-    function fmtTry(v) {
-      return v.toLocaleString("tr-TR", { maximumFractionDigits: v < 10 ? 2 : 0 });
-    }
-    function fmtVnd(v) { return Math.round(v).toLocaleString("tr-TR"); }
+    var tot = TRIP.cash.items.reduce(function (s, x) { return s + x[1]; }, 0);
+    $("#cashList").innerHTML = TRIP.cash.items.map(function (a) {
+      return "<li><span>" + a[0] + "</span><b>" + a[1].toLocaleString("tr-TR") + " ₫</b></li>";
+    }).join("") + "<li class='sum'><span>Yanımızda olsun</span><b>" + tot.toLocaleString("tr-TR") + " ₫</b></li>";
 
     function note() {
       var el = $("#rateNote");
-      if (!tryPerVnd) { el.textContent = "Kur alınamadı — internet gerekiyor. Aşağıdaki çıpalar yine de iş görür."; return; }
-      var per = Math.round(1 / tryPerVnd);
-      el.textContent = "1 ₺ ≈ " + per.toLocaleString("tr-TR") + " ₫" +
-        (rateLive ? " · canlı kur" : (rateAt ? " · " + new Date(rateAt).toLocaleDateString("tr-TR") + " kuru" : ""));
+      if (!rate) { el.textContent = "Kur alınamadı — internet gerekiyor. Çıpalar yine de iş görür."; return; }
+      el.textContent = "1 ₺ ≈ " + Math.round(1 / rate).toLocaleString("tr-TR") + " ₫" +
+        (live ? " · canlı" : (at ? " · " + new Date(at).toLocaleDateString("tr-TR") : ""));
     }
-    function recalc(from) {
-      if (!tryPerVnd) return;
+    function calc(src) {
+      if (!rate) return;
       var vi = $("#vndIn"), ti = $("#tryIn");
-      if (from === "vnd") {
+      if (src === "v") {
         var v = parseFloat(vi.value);
-        ti.value = isNaN(v) ? "" : fmtTry(v * tryPerVnd);
+        ti.value = isNaN(v) ? "" : (v * rate).toLocaleString("tr-TR", { maximumFractionDigits: v * rate < 10 ? 2 : 0 });
       } else {
-        var t = parseFloat(String(ti.value).replace(",", "."));
-        vi.value = isNaN(t) ? "" : Math.round(t / tryPerVnd);
+        var t = parseFloat(String(ti.value).replace(/\./g, "").replace(",", "."));
+        vi.value = isNaN(t) ? "" : Math.round(t / rate);
       }
     }
-    $("#vndIn").addEventListener("input", function () { recalc("vnd"); });
-    $("#tryIn").addEventListener("input", function () { recalc("try"); });
+    $("#vndIn").addEventListener("input", function () { calc("v"); });
+    $("#tryIn").addEventListener("input", function () { calc("t"); });
     note();
 
-    fetch("https://open.er-api.com/v6/latest/VND")
-      .then(function (r) { return r.json(); })
+    fetch("https://open.er-api.com/v6/latest/VND").then(function (r) { return r.json(); })
       .then(function (d) {
         if (d && d.rates && d.rates.TRY) {
-          tryPerVnd = d.rates.TRY;
-          rateLive = true;
-          rateAt = Date.now();
-          try { localStorage.setItem(RKEY, JSON.stringify({ r: tryPerVnd, at: rateAt })); } catch (e) {}
-          note();
-          recalc("vnd");
+          rate = d.rates.TRY; live = true; at = Date.now();
+          try { localStorage.setItem(RK, JSON.stringify({ r: rate, at: at })); } catch (e) {}
+          note(); calc("v");
         }
       }).catch(function () { note(); });
   })();
 
-  /* ---------- Bingo ---------- */
+  /* ============================================================
+     DOĞA
+     ============================================================ */
   var BINGO = [
-    { emo: "🛵", txt: "Bir ışıkta 50 scooter say" },
-    { emo: "🥢", txt: "Çubukla bir öğün bitir" },
-    { emo: "🐉", txt: "Üç ejderha bul" },
-    { emo: "🥭", txt: "Hiç yemediğin bir meyve dene" },
-    { emo: "👋", txt: "Birine 'Xin chào' de" },
-    { emo: "🧺", txt: "Konik şapka (nón lá) dene" },
-    { emo: "🚡", txt: "Teleferikten denizi gör" },
-    { emo: "🦒", txt: "Safaride zürafa besle" },
-    { emo: "🐚", txt: "Plajda deniz kabuğu topla" },
-    { emo: "🐉", txt: "Su kuklası gösterisini izle" },
-    { emo: "🌸", txt: "Tết süsü / çiçek fotoğrafla" },
-    { emo: "💌", txt: "Postaneden kartpostal at" }
+    ["🛵", "Bir ışıkta 50 scooter say"], ["🥢", "Çubukla bir öğün bitir"],
+    ["🐉", "Üç ejderha bul"], ["🥭", "Hiç yemediğin meyveyi dene"],
+    ["👋", "Birine 'Xin chào' de"], ["🧺", "Konik şapka dene"],
+    ["🚡", "Teleferikten denizi gör"], ["🦒", "Safaride zürafa besle"],
+    ["🐚", "Plajda deniz kabuğu topla"], ["🎭", "Su kuklası izle"],
+    ["🌸", "Tết süsü fotoğrafla"], ["💌", "Postaneden kartpostal at"]
   ];
-  var BKEY = "vn26-bingo", bingoState;
-  try { bingoState = JSON.parse(localStorage.getItem(BKEY) || "[]"); } catch (e) { bingoState = []; }
-
+  var BK = "vn-bingo", bs;
+  try { bs = JSON.parse(localStorage.getItem(BK) || "[]"); } catch (e) { bs = []; }
   var grid = $("#bingoGrid");
-  BINGO.forEach(function (item, i) {
-    var cell = document.createElement("button");
-    cell.type = "button";
-    cell.className = "bingo-cell" + (bingoState.indexOf(i) > -1 ? " done" : "");
-    cell.innerHTML = "<span class='emo'>" + item.emo + "</span>" + item.txt;
-    cell.addEventListener("click", function () {
-      var idx = bingoState.indexOf(i);
-      if (idx > -1) { bingoState.splice(idx, 1); cell.classList.remove("done"); }
+  BINGO.forEach(function (it, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = bs.indexOf(i) > -1 ? "on" : "";
+    b.innerHTML = "<span class='e'>" + it[0] + "</span>" + it[1];
+    b.addEventListener("click", function () {
+      var k = bs.indexOf(i);
+      if (k > -1) { bs.splice(k, 1); b.classList.remove("on"); }
       else {
-        bingoState.push(i);
-        cell.classList.add("done");
-        confetti(18);
-        if (bingoState.length === BINGO.length) {
-          confetti(120);
-          toast("🏆 BİNGO! Doğa şampiyon — madalya dönüş uçağında!", 4200);
-        } else {
-          toast("Damga alındı! " + bingoState.length + "/" + BINGO.length + " ✔");
-        }
+        bs.push(i); b.classList.add("on");
+        if (bs.length === BINGO.length) toast("🏆 BİNGO! Doğa şampiyon!", 4000);
+        else toast("Damga alındı! " + bs.length + "/" + BINGO.length);
       }
-      localStorage.setItem(BKEY, JSON.stringify(bingoState));
-      renderBingoStatus();
+      localStorage.setItem(BK, JSON.stringify(bs));
+      bst();
     });
-    grid.appendChild(cell);
+    grid.appendChild(b);
   });
-  function renderBingoStatus() {
-    $("#bingoStatus").textContent = bingoState.length === BINGO.length
-      ? "🏆 HEPSİ TAMAM — ŞAMPİYON!"
-      : bingoState.length + " / " + BINGO.length + " görev tamamlandı";
+  function bst() {
+    $("#bingoStatus").textContent = bs.length === BINGO.length ? "🏆 HEPSİ TAMAM — ŞAMPİYON!" :
+      bs.length + " / " + BINGO.length + " görev";
   }
-  renderBingoStatus();
+  bst();
   $("#bingoReset").addEventListener("click", function () {
-    bingoState = [];
-    localStorage.setItem(BKEY, "[]");
-    $all(".bingo-cell").forEach(function (c) { c.classList.remove("done"); });
-    renderBingoStatus();
-    toast("Bingo sıfırlandı.");
+    bs = []; localStorage.setItem(BK, "[]");
+    $$("#bingoGrid button").forEach(function (b) { b.classList.remove("on"); });
+    bst(); toast("Bingo sıfırlandı.");
   });
 
-  /* ---------- bavul listesi ---------- */
+  /* ---- sözlük + göster kartı ---- */
+  $("#phraseBox").innerHTML = TRIP.phrases.map(function (p, i) {
+    return "<div class='ph' data-i='" + i + "'><div><div class='vi'>" + p.vi + "</div>" +
+      "<div class='say'>" + p.say + "</div></div><div class='tr'>" + p.tr + "</div></div>";
+  }).join("");
+  var sheet = $("#sheet");
+  function openSheet(html) { $("#sheetBody").innerHTML = html; sheet.hidden = false; }
+  $("#sheetX").addEventListener("click", function () { sheet.hidden = true; });
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.hidden = true; });
+  $$("#phraseBox .ph").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var p = TRIP.phrases[+el.dataset.i];
+      openSheet("<div class='big-vi'>" + p.vi + "</div><div class='big-tr'>" + p.tr + "</div>" +
+        "<div class='big-say'>okunuşu: " + p.say + "</div>");
+    });
+  });
+
+  /* ============================================================
+     BAVUL
+     ============================================================ */
   var CHECKS = [
     "Pasaportlar (6 ay geçerli, 2 boş sayfa)",
     "E-vize onayı — çıktı + telefonda PDF",
     "Uçuş biletleri + VietJet PNR 7T9WNA",
-    "Otel onayları (Cavella 6209484640 · OlaStay 5852558795)",
+    "Otel onayları (6209484640 · 5852558795)",
     "Seyahat sağlık sigortası",
     "eSIM alındı / kuruldu",
-    "Grab uygulaması kuruldu, hesap açıldı",
-    "Nakit ₫ planı: OlaStay 7.005.566 ₫ + Cavella 2.000.000 ₫ depozito",
-    "Kredi kartı yurt dışı kullanıma açık, banka bilgilendirildi",
-    "Evrensel priz adaptörü (Vietnam'da A/C/F fişler)",
+    "Grab hesabı açıldı",
+    "Nakit ₫ planı hazır (~9 milyon)",
+    "Kart yurt dışına açık, banka bilgilendirildi",
+    "Priz adaptörü",
     "Güneş kremi 50+ · şapka · rashguard",
     "Sivrisinek kovucu + ısırık kremi",
-    "Deniz ayakkabısı (iskele ve çakıl için)",
+    "Deniz ayakkabısı",
     "İlk yardım: ateş düşürücü, ishal ilacı, termometre",
-    "Uçuş için: tablet, kulaklık, boyama, atıştırmalık",
-    "Powerbank + şarj kabloları",
-    "Islak mendil + el dezenfektanı",
-    "Yağmurluk / ince kaban (Aşkabat aktarması soğuk olabilir)"
+    "Uçuş çantası: tablet, kulaklık, boyama, atıştırmalık",
+    "Powerbank + kablolar",
+    "Aşkabat aktarması için ince kaban"
   ];
-  var CKEY = "vn26-check", checkState;
-  try { checkState = JSON.parse(localStorage.getItem(CKEY) || "[]"); } catch (e) { checkState = []; }
-
-  var list = $("#checklist");
-  CHECKS.forEach(function (txt, i) {
-    var label = document.createElement("label");
-    label.className = "check" + (checkState.indexOf(i) > -1 ? " done" : "");
-    var box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = checkState.indexOf(i) > -1;
-    var span = document.createElement("span");
-    span.textContent = txt;
-    label.appendChild(box); label.appendChild(span);
-    box.addEventListener("change", function () {
-      var idx = checkState.indexOf(i);
-      if (box.checked && idx === -1) checkState.push(i);
-      if (!box.checked && idx > -1) checkState.splice(idx, 1);
-      label.classList.toggle("done", box.checked);
-      localStorage.setItem(CKEY, JSON.stringify(checkState));
-      if (checkState.length === CHECKS.length) { confetti(80); toast("🧳 Bavullar tamam — Vietnam sizi bekliyor!"); }
+  var CK = "vn-check", cs;
+  try { cs = JSON.parse(localStorage.getItem(CK) || "[]"); } catch (e) { cs = []; }
+  var cl = $("#checklist");
+  CHECKS.forEach(function (t, i) {
+    var l = document.createElement("label");
+    l.className = "chk" + (cs.indexOf(i) > -1 ? " done" : "");
+    var b = document.createElement("input");
+    b.type = "checkbox"; b.checked = cs.indexOf(i) > -1;
+    var s = document.createElement("span"); s.textContent = t;
+    l.appendChild(b); l.appendChild(s);
+    b.addEventListener("change", function () {
+      var k = cs.indexOf(i);
+      if (b.checked && k === -1) cs.push(i);
+      if (!b.checked && k > -1) cs.splice(k, 1);
+      l.classList.toggle("done", b.checked);
+      localStorage.setItem(CK, JSON.stringify(cs));
+      if (cs.length === CHECKS.length) toast("🧳 Bavullar tamam!");
     });
-    list.appendChild(label);
+    cl.appendChild(l);
   });
   $("#checkReset").addEventListener("click", function () {
-    checkState = [];
-    localStorage.setItem(CKEY, "[]");
-    $all("#checklist input").forEach(function (b) { b.checked = false; });
-    $all("#checklist .check").forEach(function (c) { c.classList.remove("done"); });
+    cs = []; localStorage.setItem(CK, "[]");
+    $$("#checklist input").forEach(function (b) { b.checked = false; });
+    $$("#checklist .chk").forEach(function (c) { c.classList.remove("done"); });
     toast("Liste sıfırlandı.");
   });
 
-  /* ---------- gizli sürpriz ---------- */
-  var taps = 0, tapTimer;
-  $("#logoStar").addEventListener("click", function () {
-    taps++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(function () { taps = 0; }, 1600);
-    if (taps >= 5) {
-      taps = 0;
-      confetti(120);
-      toast("🤫 Gizli yıldızı buldun! Chúc mừng — ilk bánh mì senden 😄", 4200);
-    }
+  /* ============================================================
+     SEKMELER
+     ============================================================ */
+  var mainEl = document.querySelector("main");
+  function show(id) {
+    $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === id); });
+    $$(".tabbar button").forEach(function (b) { b.classList.toggle("active", b.dataset.panel === id); });
+    var top = mainEl.getBoundingClientRect().top + window.scrollY - 56;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", "#" + id.replace("panel-", ""));
+  }
+  $$(".tabbar button").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.panel); });
+  });
+  var h = location.hash.replace("#", "");
+  if (h && $("#panel-" + h)) {
+    $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + h); });
+    $$(".tabbar button").forEach(function (b) { b.classList.toggle("active", b.dataset.panel === "panel-" + h); });
+  }
+
+  /* gizli sürpriz */
+  var taps = 0, tt;
+  $("#logoTap").addEventListener("click", function () {
+    taps++; clearTimeout(tt);
+    tt = setTimeout(function () { taps = 0; }, 1600);
+    if (taps >= 5) { taps = 0; toast("🤫 Chúc mừng! İlk bánh mì senden 😄", 4000); }
   });
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
