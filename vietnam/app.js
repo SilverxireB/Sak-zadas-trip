@@ -252,17 +252,34 @@
   renderTodayPlan();
 
   /* ---- uygulamalar ----
-     Android'de intent:// ile uygulamayı açıyoruz; yüklü değilse
-     browser_fallback_url devreye girip siteye düşüyor. */
+     Android'de önce uygulamanın kendi şeması denenir; açılmazsa Play Store
+     kartına ya da siteye düşer. https adresiyle denemek işe yaramıyor:
+     uygulamalar tanıtım sayfalarını sahiplenmediği için hep yedeğe düşüyordu. */
   var IS_ANDROID = /Android/i.test(navigator.userAgent);
+  var PLAY = "https://play.google.com/store/apps/details?id=";
+
   function appLink(a) {
-    if (!a.pkg || !IS_ANDROID) return a.u;
-    var rest = a.u.replace(/^https?:\/\//, "");
-    return "intent://" + rest + "#Intent;scheme=https;package=" + a.pkg +
-      ";S.browser_fallback_url=" + encodeURIComponent(a.u) + ";end";
+    if (!IS_ANDROID) return a.u;
+    if (a.uri) return a.uri;                       // geo: gibi standart şemalar
+    if (!a.pkg) return a.u;
+    // Uygulama açılmazsa nereye düşsün: Play Store kartı ("Aç" tuşu) ya da site
+    var fb = a.store ? PLAY + a.pkg : a.u;
+    var scheme = "https", rest = a.u.replace(/^https?:\/\//, "");
+    if (a.scheme) {
+      var m = a.scheme.match(/^([a-z0-9+.\-]+):\/\/(.*)$/i);
+      if (m) { scheme = m[1]; rest = m[2]; }
+    }
+    return "intent://" + rest + "#Intent;scheme=" + scheme + ";package=" + a.pkg +
+      ";S.browser_fallback_url=" + encodeURIComponent(fb) + ";end";
   }
+
   function appHtml(a) {
-    return "<a class='app' href='" + appLink(a) + "' target='_blank' rel='noopener'>" +
+    var href = appLink(a);
+    // intent:// ve geo: yeni sekmede açılırsa Chrome "kullanıcı dokunuşu yok"
+    // sayıp uygulamayı açmadan yedeğe düşüyor — bunlar aynı sekmede gitmeli.
+    var ext = /^https?:/.test(href);
+    return "<a class='app' href='" + href + "'" +
+      (ext ? " target='_blank' rel='noopener'" : "") + ">" +
       "<span class='ic' style='background:" + a.c + "'>" + a.e + "</span>" +
       "<span><b>" + a.n + "</b><span class='d'>" + a.d + "</span></span></a>";
   }

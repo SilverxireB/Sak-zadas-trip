@@ -124,18 +124,22 @@ const TRIP = {
 
   /* Uygulamalar — Android'de yüklüyse uygulamayı açar (pkg), değilse siteye düşer */
   apps: [
+    /* Android'de önce uygulamanın kendi şeması denenir (scheme), açılmazsa
+       store:true olanlar Play Store kartına düşer — orada "Aç" tuşu var.
+       Böylece en kötü ihtimalde tek dokunuş fazladan, işe yaramaz bir
+       tanıtım sayfası değil. uri verilenler doğrudan o şemayla açılır. */
     { n: "Grab", d: "Taksi, motor taksi, yemek", u: "https://www.grab.com/vn/en/",
-      e: "🚗", c: "#00b14f", pkg: "com.grabtaxi.passenger" },
+      e: "🚗", c: "#00b14f", pkg: "com.grabtaxi.passenger", scheme: "grab://open", store: true },
     { n: "Klook", d: "Park ve tur bileti", u: "https://www.klook.com/",
-      e: "🎟️", c: "#ff5a2d", pkg: "com.klook" },
+      e: "🎟️", c: "#ff5a2d", pkg: "com.klook", scheme: "klook://home", store: true },
     { n: "Maps", d: "Çevrimdışı harita indir", u: "https://maps.google.com/",
-      e: "🗺️", c: "#34a853", pkg: "com.google.android.apps.maps" },
+      e: "🗺️", c: "#34a853", uri: "geo:10.2270,103.9570?z=10" },
     { n: "Çeviri", d: "Vietnamca paketini önceden indir", u: "https://translate.google.com/?sl=tr&tl=vi",
-      e: "🌐", c: "#4285f4", pkg: "com.google.android.apps.translate" },
+      e: "🌐", c: "#4285f4", pkg: "com.google.android.apps.translate", store: true },
     { n: "Booking", d: "Otel onayları", u: "https://www.booking.com/mytrips.html",
-      e: "🏨", c: "#1a4fa0", pkg: "com.booking" },
+      e: "🏨", c: "#1a4fa0", pkg: "com.booking", scheme: "booking://mytrips" },
     { n: "Trip.com", d: "İç hat bileti", u: "https://tr.trip.com/",
-      e: "🎫", c: "#287dfa", pkg: "ctrip.english" },
+      e: "🎫", c: "#287dfa", pkg: "ctrip.english", store: true },
     { n: "Xanh SM", d: "Elektrikli taksi — Grab alternatifi", u: "https://xanhsm.com/",
       e: "🔋", c: "#1aa36b" },
     { n: "VietJet", d: "VJ329 check-in · 7T9WNA", u: "https://www.vietjetair.com/en/checkin",
