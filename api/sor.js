@@ -35,12 +35,12 @@ module.exports = async function handler(req, res) {
   var key = process.env.ANTHROPIC_API_KEY;
 
   // Sağlık kontrolü: anahtar bağlı mı? (değeri asla dönmez)
-  if (req.method === "GET" && !(req.query && req.query.dene === "kurulum")) {
+  if (req.method === "GET") {
     res.setHeader("Cache-Control", "no-store");
     res.status(200).json({ ok: true, anahtar: !!key });
     return;
   }
-  if (req.method !== "POST" && req.method !== "GET") {
+  if (req.method !== "POST") {
     res.status(405).json({ error: "Yalnızca POST." });
     return;
   }
@@ -55,8 +55,6 @@ module.exports = async function handler(req, res) {
   var body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
-
-  if (req.method === "GET") { body = { q: "Tek kelimeyle 'tamam' yaz.", ctx: "" }; }
 
   var q = String(body.q || "").trim().slice(0, 600);
   var ctx = String(body.ctx || "").trim().slice(0, 600);
