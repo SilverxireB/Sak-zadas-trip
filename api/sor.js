@@ -32,12 +32,19 @@ var SYSTEM = [
 ].join("\n");
 
 module.exports = async function handler(req, res) {
+  var key = process.env.ANTHROPIC_API_KEY;
+
+  // Sağlık kontrolü: anahtar bağlı mı? (değeri asla dönmez)
+  if (req.method === "GET") {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(200).json({ ok: true, anahtar: !!key });
+    return;
+  }
   if (req.method !== "POST") {
     res.status(405).json({ error: "Yalnızca POST." });
     return;
   }
 
-  var key = process.env.ANTHROPIC_API_KEY;
   if (!key) {
     res.status(503).json({
       error: "Sor özelliği henüz bağlı değil. Vercel'de bu projeye ANTHROPIC_API_KEY eklenince çalışacak."
