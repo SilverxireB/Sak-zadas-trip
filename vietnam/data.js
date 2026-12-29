@@ -129,7 +129,10 @@ const TRIP = {
        Böylece en kötü ihtimalde tek dokunuş fazladan, işe yaramaz bir
        tanıtım sayfası değil. uri verilenler doğrudan o şemayla açılır. */
     { n: "Grab", d: "Taksi, motor taksi, yemek", u: "https://www.grab.com/vn/en/",
-      e: "🚗", c: "#00b14f", pkg: "com.grabtaxi.passenger", scheme: "grab://open", store: true },
+      /* grab://open tek başına yönlendiriciyi açıp kapanıyor; screenType şart.
+         BOOKING değeri Grab'ın kendi kampanya bağlantılarında geçiyor. */
+      e: "🚗", c: "#00b14f", pkg: "com.grabtaxi.passenger",
+      scheme: "grab://open?screenType=BOOKING", store: true },
     { n: "Klook", d: "Park ve tur bileti", u: "https://www.klook.com/",
       e: "🎟️", c: "#ff5a2d", pkg: "com.klook", scheme: "klook://home", store: true },
     { n: "Maps", d: "Çevrimdışı harita indir", u: "https://maps.google.com/",
