@@ -284,7 +284,162 @@
       "<span><b>" + a.n + "</b><span class='d'>" + a.d + "</span></span></a>";
   }
   $("#appsFull").innerHTML = TRIP.apps.map(appHtml).join("");
-  $("#appsMini").innerHTML = TRIP.apps.slice(0, 4).map(appHtml).join("");
+
+  // En üstteki şerit: yandan kayan yuvarlak simgeler, hepsi tek dokunuş
+  $("#quickBar").innerHTML = TRIP.apps.map(function (a) {
+    var href = appLink(a), ext = /^https?:/.test(href);
+    return "<a class='q' href='" + href + "'" + (ext ? " target='_blank' rel='noopener'" : "") + ">" +
+      "<span class='q-ic' style='background:" + a.c + "'>" + a.e + "</span>" +
+      "<span class='q-n'>" + a.n + "</span></a>";
+  }).join("");
+
+  /* ---- belgeler (şifreli kasa) ----
+     Site herkese açık; vizede pasaport no, doğum tarihi ve fotoğraf var.
+     Bu yüzden dosyalar sunucuda AES-GCM ile şifreli duruyor ve ancak
+     telefonda, parolayla çözülüyor. Çözülen anahtar cihazda saklanıyor
+     ki her açılışta parola sorulmasın ve çevrimdışı da çalışsın. */
+  (function docs() {
+    var box = $("#docsCard");
+    if (!box) return;
+    var ok = typeof DOCS !== "undefined" && DOCS.items && DOCS.items.length;
+    if (!ok) { box.innerHTML = "<p class='meta'>Henüz belge eklenmedi.</p>"; return; }
+    if (!window.crypto || !crypto.subtle) {
+      box.innerHTML = "<p class='meta'>Bu tarayıcı şifreli belgeleri açamıyor.</p>"; return;
+    }
+
+    var KKEY = "vn-doc-key", key = null, urls = {};
+
+    function b64d(s) {
+      var b = atob(s), u = new Uint8Array(b.length);
+      for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      return u;
+    }
+    function b64e(buf) {
+      var u = new Uint8Array(buf), s = "";
+      for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+      return btoa(s);
+    }
+    function impRaw(bits) {
+      return crypto.subtle.importKey("raw", bits, { name: "AES-GCM" }, true, ["decrypt"]);
+    }
+    function derive(pass) {
+      return crypto.subtle
+        .importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"])
+        .then(function (base) {
+          return crypto.subtle.deriveBits({
+            name: "PBKDF2", salt: b64d(DOCS.kdf.salt),
+            iterations: DOCS.kdf.iters, hash: "SHA-256"
+          }, base, 256);
+        })
+        .then(impRaw);
+    }
+    function unseal(k, iv, data) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(iv) }, k, data);
+    }
+    function verify(k) {
+      return unseal(k, DOCS.check.iv, b64d(DOCS.check.data)).then(function () { return k; });
+    }
+
+    function lockView(msg) {
+      box.innerHTML =
+        "<p class='lock-ln'>🔒 Belgeler şifreli. Parolayı bir kez girin, bu telefon hatırlar.</p>" +
+        "<form class='lock-form' id='docForm'>" +
+        "<input id='docPass' type='password' inputmode='text' autocomplete='off' placeholder='Parola'>" +
+        "<button type='submit'>Aç</button></form>" +
+        (msg ? "<p class='lock-err'>" + msg + "</p>" : "");
+      $("#docForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = $("#docPass").value.trim();
+        if (!v) return;
+        var btn = $("#docForm button"); btn.disabled = true; btn.textContent = "…";
+        derive(v).then(verify).then(function (k) {
+          key = k;
+          return crypto.subtle.exportKey("raw", k).then(function (raw) {
+            try { localStorage.setItem(KKEY, b64e(raw)); } catch (err) {}
+            listView();
+          });
+        }).catch(function () { lockView("Parola tutmadı."); });
+      });
+    }
+
+    function listView() {
+      var groups = {}, order = [];
+      DOCS.items.forEach(function (it) {
+        if (!groups[it.g]) { groups[it.g] = []; order.push(it.g); }
+        groups[it.g].push(it);
+      });
+      box.innerHTML = order.map(function (g) {
+        return "<div class='doc-g'>" + g + "</div><ul class='doc-list'>" +
+          groups[g].map(function (it) {
+            return "<li data-id='" + it.id + "'><span class='doc-e'>📄</span>" +
+              "<div><b>" + it.t + "</b>" + (it.note ? "<p>" + it.note + "</p>" : "") + "</div>" +
+              "<span class='doc-go'>Aç</span></li>";
+          }).join("") + "</ul>";
+      }).join("") +
+        "<button type='button' class='btn ghost' id='docLock'>Kilitle</button>";
+
+      $$("#docsCard .doc-list li").forEach(function (li) {
+        li.addEventListener("click", function () { openDoc(li.dataset.id, li); });
+      });
+      $("#docLock").addEventListener("click", function () {
+        try { localStorage.removeItem(KKEY); } catch (e) {}
+        Object.keys(urls).forEach(function (k) { URL.revokeObjectURL(urls[k]); });
+        urls = {}; key = null; lockView("");
+      });
+    }
+
+    function partUrl(it, i) {
+      var tag = it.id + "-" + i;
+      if (urls[tag]) return Promise.resolve(urls[tag]);
+      var p = it.parts[i];
+      return fetch(p.f).then(function (r) {
+        if (!r.ok) throw new Error("yok");
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        return unseal(key, p.iv, buf);
+      }).then(function (plain) {
+        urls[tag] = URL.createObjectURL(new Blob([plain], { type: p.k }));
+        return urls[tag];
+      });
+    }
+
+    function openDoc(id, li) {
+      var it = DOCS.items.filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      var go = li.querySelector(".doc-go"); go.textContent = "…";
+      partUrl(it, 0).then(function (url) {
+        go.textContent = "Aç";
+        var extra = it.parts.slice(1).map(function (p, i) {
+          return "<button type='button' class='btn ghost doc-alt' data-i='" + (i + 1) + "'>" +
+            p.name + " aç</button>";
+        }).join("");
+        openSheet("<div class='doc-view'><h4>" + it.t + "</h4>" +
+          "<img id='docImg' src='" + url + "' alt='" + it.t + "'>" +
+          "<p class='doc-hint'>Büyütmek için görüntüye dokunun</p>" + extra + "</div>");
+        // Pasaport kontrolünde QR'ın net okunması için tam boy aç
+        $("#docImg").addEventListener("click", function () { window.open(url, "_blank"); });
+        $$("#sheetBody .doc-alt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            b.textContent = "…";
+            partUrl(it, +b.dataset.i).then(function (u) {
+              b.textContent = it.parts[+b.dataset.i].name + " aç";
+              window.open(u, "_blank");
+            }).catch(function () { b.textContent = "Açılamadı"; });
+          });
+        });
+      }).catch(function () {
+        go.textContent = "Aç";
+        toast("Belge açılamadı — internet gerekebilir.");
+      });
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KKEY); } catch (e) {}
+    if (saved) {
+      impRaw(b64d(saved)).then(verify).then(function (k) { key = k; listView(); })
+        .catch(function () { lockView(""); });
+    } else { lockView(""); }
+  })();
 
   /* ---- vizeler ---- */
   (function visas() {

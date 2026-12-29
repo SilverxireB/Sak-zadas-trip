@@ -44,6 +44,8 @@
 <!-- ================= BUGÜN ================= -->
 <section class="panel active" id="panel-bugun">
 
+  <div class="quickbar" id="quickBar"></div>
+
   <div id="todayPlan"></div>
 
   <div class="card ask" id="askCard">
@@ -69,12 +71,6 @@
     <div class="wx-strip" id="wxStrip"></div>
     <p class="meta" id="wxNote"></p>
   </div>
-
-  <div class="section-head">
-    <span class="kicker">Hızlı erişim</span>
-    <h3>Sık kullanacaklarımız</h3>
-  </div>
-  <div class="apps mini" id="appsMini"></div>
 
 </section>
 
@@ -328,6 +324,13 @@
 <section class="panel" id="panel-cepte">
 
   <div class="section-head">
+    <span class="kicker">Kasa</span>
+    <h3>Belgeler</h3>
+    <p class="lede">Vize, bilet, rezervasyon. Şifreli duruyor — bir kez parolayı girin, sonra çevrimdışı da açılır.</p>
+  </div>
+  <div class="card" id="docsCard"></div>
+
+  <div class="section-head">
     <span class="kicker">Hızlı erişim</span>
     <h3>Uygulamalar</h3>
     <p class="lede">Dokununca uygulama açılır; açılmazsa Play Store'daki “Aç” tuşuna düşer. Gitmeden kurun ve hesap açın.</p>
@@ -422,6 +425,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>
+<script src="belgeler.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -41,3 +41,22 @@ Statik site, derleme yok. Vercel'de `main` dalı production'a bağlı.
 python3 -m http.server 8000
 # http://localhost:8000
 ```
+
+## Belgeler (şifreli kasa)
+
+Vize, bilet ve rezervasyon belgeleri `/vietnam/` altında **şifreli** duruyor
+(AES-256-GCM, anahtar PBKDF2-SHA256 ile paroladan türetiliyor). Site herkese
+açık bir adreste olduğu için asılları repoya hiç girmiyor.
+
+Yeni belge eklemek için:
+
+1. Dosyaları bir klasöre koyun (repo dışında; `belgeler-kaynak/` gitignore'da).
+   PDF ise ekranda göstermek üzere bir de JPEG üretin:
+   `pdftoppm -jpeg -r 200 -jpegopt quality=82 belge.pdf belge`
+2. `tools/belgeler.json` dosyasına kaydı ekleyin.
+3. Paketleyin: `node tools/belge-paketle.js <kaynak-klasör> tools/belgeler.json '<parola>'`
+4. `sw.js` içindeki SHELL listesine yeni `.bin` adlarını ekleyin ve
+   `CACHE` sürümünü artırın (çevrimdışı çalışsın diye).
+
+Komut `vietnam/belgeler/*.bin` dosyalarını ve `vietnam/belgeler.js`
+listesini baştan üretir; parola hiçbir dosyaya yazılmaz.

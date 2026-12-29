@@ -1,0 +1,32 @@
+[
+  {
+    "id": "vize-dogan",
+    "t": "Doğan — E-vize",
+    "g": "Vize",
+    "note": "110470534/EV · tek giriş · 23 Oca – 10 Şub",
+    "parts": [
+      { "name": "Görüntü", "src": "vize-dogan.jpg" },
+      { "name": "PDF", "src": "vize-dogan.pdf" }
+    ]
+  },
+  {
+    "id": "vize-gizem",
+    "t": "Gizem — E-vize",
+    "g": "Vize",
+    "note": "110470781/EV · tek giriş · 23 Oca – 10 Şub",
+    "parts": [
+      { "name": "Görüntü", "src": "vize-gizem.jpg" },
+      { "name": "PDF", "src": "vize-gizem.pdf" }
+    ]
+  },
+  {
+    "id": "vize-doga",
+    "t": "Doğa — E-vize",
+    "g": "Vize",
+    "note": "110470674/EV · tek giriş · 23 Oca – 10 Şub",
+    "parts": [
+      { "name": "Görüntü", "src": "vize-doga.jpg" },
+      { "name": "PDF", "src": "vize-doga.pdf" }
+    ]
+  }
+]
