@@ -106,13 +106,20 @@
       $("#heroTitle").innerHTML = "Vietnam'<em>dayız</em>";
     }
     var v = vn(now);
-    var dayNo = Math.floor((now - START) / 864e5) + 1;
-    var totalDays = Math.ceil((END - START) / 864e5);
+    // Gün numarası takvim gününe göre — Plan sekmesindeki kartlarla birebir aynı
+    var di = dayIndex(v.iso);
+    var totalDays = DAYS.length;
+    var dayNo = di > -1 ? di + 1 : Math.min(totalDays, Math.floor((now - START) / 864e5) + 1);
     $("#heroEyebrow").textContent = v.dd + " " + MONTHS[v.mo] + " " + DAYSTR[v.dow] + " · " + dayNo + " / " + totalDays;
 
-    var today = SG_DAYS.filter(function (x) { return x.d === v.iso; })[0];
-    var title = today ? today.t : (cur ? cur.l.name : "Vietnam");
-    var sub = today ? today.n : (cur ? cur.l.sub : "");
+    var today = DAYS.filter(function (x) { return x.d === v.iso; })[0];
+    var title = today ? today.e + " " + today.t : (cur ? cur.l.name : "Vietnam");
+    var sub = cur ? cur.l.sub : "";
+    if (today && today.b[0]) {
+      var txt = today.b[0][1].replace(/<[^>]+>/g, "");
+      if (txt.length > 96) txt = txt.slice(0, 95).replace(/\s+\S*$/, "") + "…";
+      sub = today.b[0][0] + ": " + txt;
+    }
 
     var bars = "";
     for (var i = 0; i < totalDays; i++) bars += "<i class='" + (i < dayNo ? "on" : "") + "'></i>";
@@ -168,19 +175,55 @@
       "<a class='btn ghost' href='" + tel(s.phone) + "'>📞 " + s.phone + "</a></div>";
   }).join("");
 
-  $("#pqIdeas").innerHTML = PQ_IDEAS.map(function (x) {
+  $("#spareList").innerHTML = SPARE.map(function (x) {
     return "<li><span class='e'>" + x.e + "</span><div><b>" + x.t + "</b><p>" + x.d + "</p></div></li>";
   }).join("");
 
+  /* ---- 14 günlük plan ---- */
+  function todayIso() { return vn(Date.now()).iso; }
+  function dayIndex(iso) {
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].d === iso) return i;
+    return -1;
+  }
+  function blocksHtml(day) {
+    return "<ol class='slots'>" + day.b.map(function (p) {
+      return "<li><span class='sl'>" + p[0] + "</span><p>" + p[1] + "</p></li>";
+    }).join("") + "</ol>" +
+      (day.tip ? "<p class='tipline'>💡 " + day.tip + "</p>" : "") +
+      (day.swap ? "<p class='swapline'><b>Alternatif:</b> " + day.swap + "</p>" : "");
+  }
   function renderDays() {
-    var iso = vn(Date.now()).iso;
-    $("#sgDays").innerHTML = SG_DAYS.map(function (x) {
-      var cls = (x.d === iso ? "now " : "") + (x.hot ? "hot" : "");
-      return "<li class='" + cls.trim() + "'><span class='dt'>" + dmy(x.d + "T12:00:00+07:00") + "</span>" +
-        "<b>" + x.t + "</b><p>" + x.n + "</p></li>";
+    var iso = todayIso();
+    $("#dayList").innerHTML = DAYS.map(function (x, i) {
+      var now = x.d === iso, past = x.d < iso;
+      return "<article class='card day" + (now ? " now" : "") + (past ? " past" : "") +
+        (x.hot ? " hot" : "") + "' id='gun-" + x.d + "'>" +
+        "<div class='day-top'><span class='day-no'>" + (i + 1) + ". GÜN</span>" +
+        "<span class='day-dt'>" + dmy(x.d + "T12:00:00+07:00") + " " + DAYSTR[new Date(x.d + "T12:00:00Z").getUTCDay()] + "</span></div>" +
+        "<h4><span class='day-e'>" + x.e + "</span>" + x.t + "</h4>" +
+        blocksHtml(x) + "</article>";
     }).join("");
   }
   renderDays();
+
+  /* Bugün sekmesindeki "bugünün planı" kartı */
+  function renderTodayPlan() {
+    var iso = todayIso(), i = dayIndex(iso), box = $("#todayPlan");
+    var day = i > -1 ? DAYS[i] : null, head;
+    if (day) {
+      head = "<span class='kicker'>Bugünün planı · " + (i + 1) + ". gün</span>";
+    } else if (Date.now() < START) {
+      day = DAYS[0];
+      head = "<span class='kicker'>İlk gün · " + dmy(day.d + "T12:00:00+07:00") + "</span>";
+    } else { box.innerHTML = ""; return; }
+    box.innerHTML = "<article class='card day today-plan" + (day.hot ? " hot" : "") + "'>" +
+      "<div class='day-top'>" + head + "</div>" +
+      "<h4><span class='day-e'>" + day.e + "</span>" + day.t + "</h4>" +
+      blocksHtml(day) +
+      "<button class='btn ghost' type='button' id='allDays'>Tüm günleri gör</button></article>";
+    var b = $("#allDays");
+    if (b) b.addEventListener("click", function () { show("panel-plan"); });
+  }
 
   /* ---- uyarılar (tamamlananı hatırla) ---- */
   var DKEY = "vn-todo-done", doneT;
@@ -206,15 +249,40 @@
     });
   }
   renderTodos();
+  renderTodayPlan();
 
-  /* ---- uygulamalar ---- */
+  /* ---- uygulamalar ----
+     Android'de intent:// ile uygulamayı açıyoruz; yüklü değilse
+     browser_fallback_url devreye girip siteye düşüyor. */
+  var IS_ANDROID = /Android/i.test(navigator.userAgent);
+  function appLink(a) {
+    if (!a.pkg || !IS_ANDROID) return a.u;
+    var rest = a.u.replace(/^https?:\/\//, "");
+    return "intent://" + rest + "#Intent;scheme=https;package=" + a.pkg +
+      ";S.browser_fallback_url=" + encodeURIComponent(a.u) + ";end";
+  }
   function appHtml(a) {
-    return "<a class='app' href='" + a.u + "' target='_blank' rel='noopener'>" +
+    return "<a class='app' href='" + appLink(a) + "' target='_blank' rel='noopener'>" +
       "<span class='ic' style='background:" + a.c + "'>" + a.e + "</span>" +
       "<span><b>" + a.n + "</b><span class='d'>" + a.d + "</span></span></a>";
   }
   $("#appsFull").innerHTML = TRIP.apps.map(appHtml).join("");
   $("#appsMini").innerHTML = TRIP.apps.slice(0, 4).map(appHtml).join("");
+
+  /* ---- vizeler ---- */
+  (function visas() {
+    var v = TRIP.visas;
+    $("#visaCard").innerHTML =
+      "<p class='visa-ok'>✅ Üç kişinin e-vizesi de alındı.</p>" +
+      "<div class='visa-band'><div><span>GEÇERLİ</span><b>" + v.validFrom + " – " + v.validTo + "</b></div>" +
+      "<div><span>GİRİŞ</span><b>" + v.entries + "</b></div></div>" +
+      "<ul class='visa-list'>" + v.people.map(function (p) {
+        return "<li><b>" + p.who + "</b><span class='vno'>" + p.no + "</span>" +
+          "<span class='vcode'>" + p.code + "</span></li>";
+      }).join("") + "</ul>" +
+      "<ul>" + v.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" +
+      "<a class='btn ghost' href='https://evisa.gov.vn/e-visa/search' target='_blank' rel='noopener'>Vizeyi portalda sorgula →</a>";
+  })();
 
   /* ---- adres kartları ---- */
   $("#addrCards").innerHTML = TRIP.stays.map(function (s, i) {
@@ -238,7 +306,9 @@
       return "<li>🏨 <b>" + s.name + "</b> — " + s.ref + " · <a href='" + tel(s.phone) + "'>" + s.phone + "</a></li>";
     }).join("") +
     "<li>✈️ VietJet VJ329 — PNR <b>7T9WNA</b> (23 Oca 06:50)</li>" +
-    "<li>🛂 E-vize çıktısı + pasaportlar (6 ay geçerli)</li>";
+    TRIP.visas.people.map(function (p) {
+      return "<li>🛂 <b>" + p.who + "</b> e-vize — " + p.no + "</li>";
+    }).join("");
 
   /* ============================================================
      HAVA
@@ -296,7 +366,13 @@
       if (now < START) parts.push("Geziye " + Math.ceil((START - now) / 864e5) + " gün var, henüz yola çıkılmadı.");
       else if (now > END) parts.push("Gezi bitti, evdeyiz.");
       else parts.push("Şu an " + cur.l.name + " bacağındayız (" + cur.l.sub + "). Gezinin " +
-        (Math.floor((now - START) / 864e5) + 1) + ". günü.");
+        (dayIndex(v.iso) + 1) + ". günü.");
+      var d = DAYS[dayIndex(v.iso)];
+      if (d) {
+        parts.push("Bugünün planı — " + d.t + ": " + d.b.map(function (p) {
+          return p[0] + ": " + p[1].replace(/<[^>]+>/g, "");
+        }).join(" | "));
+      }
       if (ne) parts.push("Sıradaki olay: " + ne.label + ", " + dur(ne.at - now) + " sonra.");
       return parts.join(" ");
     }
@@ -545,7 +621,7 @@
      ============================================================ */
   var CHECKS = [
     "Pasaportlar (6 ay geçerli, 2 boş sayfa)",
-    "E-vize onayı — çıktı + telefonda PDF",
+    "Üç e-vize PDF'i yazdırıldı (+ telefonda kopya)",
     "Uçuş biletleri + VietJet PNR 7T9WNA",
     "Otel onayları (6209484640 · 5852558795)",
     "Seyahat sağlık sigortası",
@@ -596,7 +672,13 @@
   function show(id) {
     $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === id); });
     $$(".tabbar button").forEach(function (b) { b.classList.toggle("active", b.dataset.panel === id); });
-    var top = mainEl.getBoundingClientRect().top + window.scrollY - 56;
+
+    // Plan sekmesine basınca doğrudan bugünün kartına git
+    var target = null;
+    if (id === "panel-plan") target = document.getElementById("gun-" + todayIso());
+    var top = target
+      ? target.getBoundingClientRect().top + window.scrollY - 62
+      : mainEl.getBoundingClientRect().top + window.scrollY - 56;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
     if (history.replaceState) history.replaceState(null, "", "#" + id.replace("panel-", ""));
   }

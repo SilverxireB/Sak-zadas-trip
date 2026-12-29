@@ -8,7 +8,7 @@ var TRIP_FACTS = [
   "SAIGON: 31 Ocak – 4 Şubat, 4 gece, OlaStay Serviced Apartments, 153 Bến Vân Đồn, District 4. SADECE NAKİT ödeme: 7.005.566 ₫. Çıkış 4 Şub 12:00.",
   "DÖNÜŞ: 4 Şub 19:20 Saigon→Aşkabat (T5654), 5 Şub 03:40 Aşkabat→İstanbul (T5915), 05:45 iniş.",
   "AÇIK KONU: 31 Ocak Phu Quoc→Saigon uçuşu HENÜZ ALINMADI. Sorulursa hatırlat.",
-  "VİZE: Türk pasaportu için Vietnam e-vizesi gerekiyor (evisa.gov.vn, ~25 $, birkaç iş günü).",
+  "VİZE: Üçünün de e-vizesi ALINDI. Tek girişli, turist, 23 Ocak – 10 Şubat 2027 arası geçerli. Tek giriş olduğu için Vietnam'dan ara çıkış yapılamaz.",
   "TẾT: 2027 Ay Yılbaşı 6 Şubat, resmî tatil 4–10 Şubat. Dönüş günleri (4 Şubat) tatilin ilk günü: trafik ağır, havalimanına erken çıkmalılar (15:30).",
   "ARAÇ YOK: şehir içi ulaşım Grab / Xanh SM. Phu Quoc'ta taksi veya otel servisi.",
   "MEVSİM: Ocak-Şubat güneyde kuru mevsim. Phu Quoc'ta deniz durgun, yağmur nadir, gündüz 30-32°, nem yüksek."
@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
   body = body || {};
 
   var q = String(body.q || "").trim().slice(0, 600);
-  var ctx = String(body.ctx || "").trim().slice(0, 600);
+  var ctx = String(body.ctx || "").trim().slice(0, 1600);
   if (!q) {
     res.status(400).json({ error: "Soru boş." });
     return;

@@ -20,7 +20,7 @@
 <body>
 
 <header class="topbar">
-  <a class="backlink" href="/" aria-label="Tüm seyahatler">‹</a>
+  <a class="backlink" href="/?tumu=1" aria-label="Tüm seyahatler">‹</a>
   <h1 id="logoTap">Vietnam '27</h1>
   <span class="dates">22 Oca – 5 Şub</span>
 </header>
@@ -43,6 +43,8 @@
 
 <!-- ================= BUGÜN ================= -->
 <section class="panel active" id="panel-bugun">
+
+  <div id="todayPlan"></div>
 
   <div class="card ask" id="askCard">
     <h3 class="ask-h">✨ Sor</h3>
@@ -103,18 +105,19 @@
   </div>
   <div id="staysBox"></div>
 
-  <div class="section-head">
-    <span class="kicker">Phu Quoc · 8 gün</span>
-    <h3>Fikir havuzu</h3>
-    <p class="lede">Program yok. Sabah kahvaltıda birini seçin — hepsini yapmak zorunda değiliz.</p>
+  <div class="section-head" id="planHead">
+    <span class="kicker">22 Ocak – 5 Şubat</span>
+    <h3>Günlük plan</h3>
+    <p class="lede">Taş değil, iskelet. Canınız istemediği gün değiştirin — her günün altında alternatifi var.</p>
   </div>
-  <div class="card"><ul class="ideas" id="pqIdeas"></ul></div>
+  <div id="dayList"></div>
 
   <div class="section-head">
-    <span class="kicker">Saigon · 4 gün</span>
-    <h3>Gün gün</h3>
+    <span class="kicker">Yedek</span>
+    <h3>Plan tutmazsa</h3>
+    <p class="lede">Hava bozarsa, bir yer kapalıysa ya da öylesine canınız çekerse.</p>
   </div>
-  <div class="card"><ol class="days" id="sgDays"></ol></div>
+  <div class="card"><ul class="ideas" id="spareList"></ul></div>
 
   <div class="section-head">
     <span class="kicker">Takvim</span>
@@ -357,18 +360,9 @@
 
   <div class="section-head">
     <span class="kicker">Belgeler</span>
-    <h3>Vize ve giriş</h3>
+    <h3>E-vizeler ✅</h3>
   </div>
-  <div class="card">
-    <ul>
-      <li>Türk pasaportu için <b>e-vize gerekiyor</b> — 90 gün, çok girişli, ~25 $.</li>
-      <li>Başvuru birkaç iş günü sürüyor. <b>Resmî portaldan</b> yapın; aracı siteler kat kat fazla alıyor.</li>
-      <li>Pasaport dönüşten itibaren <b>6 ay geçerli</b>, en az 2 boş sayfa.</li>
-      <li>E-vize çıktısını yanınızda bulundurun — kontrolde sorabiliyorlar.</li>
-      <li>Phu Quoc'un vizesiz istisnası var ama biz Saigon'dan giriyoruz: <b>bize e-vize şart</b>.</li>
-    </ul>
-    <a class="btn" href="https://evisa.gov.vn/" target="_blank" rel="noopener">Resmî e-vize portalı →</a>
-  </div>
+  <div class="card" id="visaCard"></div>
 
   <div class="section-head">
     <span class="kicker">Pratik</span>

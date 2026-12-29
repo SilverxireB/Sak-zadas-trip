@@ -24,14 +24,29 @@
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
-  function render() {
-    var now = Date.now();
-    var upcoming = TRIPS
+  /* Açılışta doğrudan en yakın seyahate gir.
+     Geri tuşu (/?tumu=1) ya da hiç yaklaşan gezi yoksa liste gösterilir.
+     location.replace kullanıyoruz ki tarayıcının geri tuşu döngüye girmesin. */
+  function maybeJump() {
+    if (/[?&]tumu=/.test(location.search)) return false;
+    var up = soonest(Date.now());
+    if (!up) return false;
+    location.replace(up.t.url);
+    return true;
+  }
+
+  function soonest(now) {
+    return TRIPS
       .map(function (t) {
         return { t: t, s: new Date(t.start).getTime(), e: new Date(t.end).getTime() };
       })
       .filter(function (x) { return x.e > now; })
       .sort(function (a, b) { return a.s - b.s; })[0];
+  }
+
+  function render() {
+    var now = Date.now();
+    var upcoming = soonest(now);
 
     var nu = document.getElementById("nextUp");
     var vnState = document.getElementById("vnState");
@@ -72,8 +87,15 @@
     nu.hidden = false;
   }
 
-  render();
-  setInterval(render, 1000);
+  if (maybeJump()) return;
+
+  function start() {
+    render();
+    setInterval(render, 1000);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else { start(); }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("/sw.js").catch(function () {});

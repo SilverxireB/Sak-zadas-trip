@@ -21,7 +21,7 @@ const TRIP = {
       from: "2027-02-04T16:00:00+07:00", to: "2027-02-05T05:45:00+03:00", mood: "night" }
   ],
 
-  /* Uçuşlar — geri sayımlar bu ISO saatleri kullanır */
+  /* Uçuşlar — saatler her havalimanının YEREL saati */
   segments: [
     { dir: "out", code: "T5916", line: "Turkmenistan", from: "İstanbul IST", to: "Aşkabat ASB",
       dep: "2027-01-22T07:20:00+03:00", arr: "2027-01-22T13:00:00+05:00", note: "46 kg bagaj" },
@@ -77,13 +77,27 @@ const TRIP = {
     }
   ],
 
+  /* E-vizeler alındı — 26 Aralık 2026 */
+  visas: {
+    validFrom: "23 Ocak 2027", validTo: "10 Şubat 2027",
+    entries: "TEK GİRİŞ", purpose: "Turist",
+    people: [
+      { who: "Doğan", no: "110470534/EV", code: "E261224TURU2635608544" },
+      { who: "Gizem", no: "110470781/EV", code: "E261224TURU3224879604" },
+      { who: "Doğa",  no: "110470674/EV", code: "E261224TURU4246699744" }
+    ],
+    notes: [
+      "Vizeler <b>tek girişli</b>: Vietnam'dan bir kez çıkılır, geri girilmez. Bizim rotada sorun yok — Phu Quoc ↔ Saigon iç hat.",
+      "Geçerlilik <b>23 Ocak'ta başlıyor</b>, uçağımız Saigon'a 23 Ocak 02:40'ta iniyor. Uyuyor ama payı yok; uçuş bir gün öne alınırsa vize geçersiz olur.",
+      "10 Şubat'a kadar geçerli, biz 4 Şubat'ta çıkıyoruz — 6 gün pay var.",
+      "Üç PDF'i de <b>yazdırıp</b> yanınızda bulundurun. Telefonda da olsun ama kâğıt isteyebiliyorlar."
+    ]
+  },
+
   todos: [
     { id: "ucus", t: "Phu Quoc → Saigon uçuşu (31 Ocak) alınmadı",
       d: "Elimizde sadece gidiş var. Otel çıkışı 11:30, Saigon girişi 15:00 — sabah uçuşu ideal.",
       cta: "Uçuş ara", url: "https://www.google.com/travel/flights?q=PQC%20to%20SGN%2031%20January%202027" },
-    { id: "vize", t: "Vietnam e-vizesi",
-      d: "Türk pasaportu için şart: 90 gün, çok girişli, ~25 $. Birkaç iş günü sürüyor. Resmî portaldan yapın.",
-      cta: "Resmî portal", url: "https://evisa.gov.vn/" },
     { id: "nakit", t: "Nakit ₫ planı",
       d: "Saigon dairesi sadece nakit (7.005.566 ₫) + Phu Quoc depozitosu (2.000.000 ₫). Toplam ~9 milyon ₫ hazır olmalı.",
       cta: null, url: null }
@@ -108,16 +122,24 @@ const TRIP = {
     ]
   },
 
-  /* Kullanacağımız uygulamalar — yüklüyse uygulamayı açar */
+  /* Uygulamalar — Android'de yüklüyse uygulamayı açar (pkg), değilse siteye düşer */
   apps: [
-    { n: "Grab", d: "Taksi, motor taksi, yemek", u: "https://www.grab.com/vn/en/", e: "🚗", c: "#00b14f" },
-    { n: "Xanh SM", d: "Elektrikli taksi — Grab alternatifi", u: "https://xanhsm.com/", e: "🔋", c: "#1aa36b" },
-    { n: "Klook", d: "Park ve tur bileti", u: "https://www.klook.com/", e: "🎟️", c: "#ff5a2d" },
-    { n: "Çeviri", d: "Vietnamca paketini önceden indir", u: "https://translate.google.com/?sl=tr&tl=vi", e: "🌐", c: "#4285f4" },
-    { n: "Maps", d: "Çevrimdışı harita indir", u: "https://maps.google.com/", e: "🗺️", c: "#34a853" },
-    { n: "VietJet", d: "VJ329 check-in · 7T9WNA", u: "https://www.vietjetair.com/en/checkin", e: "✈️", c: "#e4002b" },
-    { n: "Booking", d: "Otel onayları", u: "https://www.booking.com/mytrips.html", e: "🏨", c: "#1a4fa0" },
-    { n: "Trip.com", d: "İç hat bileti", u: "https://tr.trip.com/", e: "🎫", c: "#287dfa" }
+    { n: "Grab", d: "Taksi, motor taksi, yemek", u: "https://www.grab.com/vn/en/",
+      e: "🚗", c: "#00b14f", pkg: "com.grabtaxi.passenger" },
+    { n: "Klook", d: "Park ve tur bileti", u: "https://www.klook.com/",
+      e: "🎟️", c: "#ff5a2d", pkg: "com.klook" },
+    { n: "Maps", d: "Çevrimdışı harita indir", u: "https://maps.google.com/",
+      e: "🗺️", c: "#34a853", pkg: "com.google.android.apps.maps" },
+    { n: "Çeviri", d: "Vietnamca paketini önceden indir", u: "https://translate.google.com/?sl=tr&tl=vi",
+      e: "🌐", c: "#4285f4", pkg: "com.google.android.apps.translate" },
+    { n: "Booking", d: "Otel onayları", u: "https://www.booking.com/mytrips.html",
+      e: "🏨", c: "#1a4fa0", pkg: "com.booking" },
+    { n: "Trip.com", d: "İç hat bileti", u: "https://tr.trip.com/",
+      e: "🎫", c: "#287dfa", pkg: "ctrip.english" },
+    { n: "Xanh SM", d: "Elektrikli taksi — Grab alternatifi", u: "https://xanhsm.com/",
+      e: "🔋", c: "#1aa36b" },
+    { n: "VietJet", d: "VJ329 check-in · 7T9WNA", u: "https://www.vietjetair.com/en/checkin",
+      e: "✈️", c: "#e4002b" }
   ],
 
   phrases: [
@@ -139,24 +161,160 @@ const TRIP = {
   ]
 };
 
-/* Phu Quoc gün fikirleri — katı program yok */
-const PQ_IDEAS = [
-  { e: "🏖️", t: "Plaj günü", d: "Ong Lang kapımızın önünde. Güneye inerseniz Bai Sao bembeyaz ve uzun süre sığ — Doğa için adanın en iyisi." },
-  { e: "🎢", t: "VinWonders", d: "Adanın büyük tema parkı. Tam gün sürer; sabah erken girip öğlen gölgeye kaçın." },
-  { e: "🦒", t: "Safari + Grand World", d: "Sabah safaride zürafa besleme, akşamüstü Grand World'de gondol ve gösteri. İkisi yan yana." },
-  { e: "🚡", t: "Hon Thom teleferiği", d: "Dünyanın en uzun deniz teleferiği. Altınızda balıkçı tekneleri, karşıda su parkı. Ocak'ta deniz durgun." },
-  { e: "🌶️", t: "Kuzey keşif", d: "Biber çiftliği, arı çiftliği, inci çiftliği, milli park ormanı. Yarım gün, yol boyunca duraklar." },
-  { e: "🦑", t: "Duong Dong akşamı", d: "Dinh Cau Kayası'nda gün batımı, sonra gece pazarında deniz ürünleri." },
-  { e: "😴", t: "Hiçbir şey yapmama günü", d: "Havuz, kitap, uzun kahvaltı. 8 günlük adada bu da bir plan — hatta en iyisi." }
+/* ============================================================
+   14 GÜNLÜK PLAN — her gün sabah / öğleden sonra / akşam
+   "swap" = o gün canınız istemezse alternatifi
+   ============================================================ */
+const DAYS = [
+  {
+    d: "2027-01-22", leg: "yol", t: "Yola çıkıyoruz", e: "🛫",
+    b: [
+      ["Sabah", "07:20 İstanbul kalkış. Havalimanında <b>en geç 05:00</b>'te olun — 3 kişi, 46 kg bagaj, dış hat."],
+      ["Öğleden sonra", "13:00 Aşkabat. 4 sa 20 dk bekleme. Terminal küçük ve sakin; Doğa'nın tableti ve atıştırmalığı el çantasında olsun."],
+      ["Akşam", "17:20 Aşkabat kalkış, 9 saatlik gece uçuşu. Yemekten sonra ışıkları kapatıp uyumaya çalışın."]
+    ],
+    tip: "Vietnam Türkiye'den <b>4 saat ileri</b>. Uçakta Vietnam saatine göre uyursanız ilk gün çok daha rahat geçer."
+  },
+  {
+    d: "2027-01-23", leg: "phuquoc", t: "Varış — hiçbir şey yapmama günü", e: "🌴",
+    b: [
+      ["Gece", "02:40 Saigon. Pasaport kontrolü (e-vize çıktıları elde), bagaj, sonra iç hat terminaline geçiş. Acele etmeyin ama oyalanmayın da — 4 saatiniz var."],
+      ["Sabah", "06:50 VJ329 → 07:55 Phu Quoc. Otele ~25 dk. Oda 14:00'te hazır; bagajı bırakıp kahvaltıya oturun."],
+      ["Öğleden sonra", "Havuz, deniz, kısa bir uyku. 24 saattir yoldasınız — bugüne program koymayın."],
+      ["Akşam", "Otelde erken yemek, 21:00'de yatak."]
+    ],
+    tip: "Girişte <b>2.000.000 ₫ nakit depozito</b> isteyecekler. Çıkışta geri alıyorsunuz, makbuzu saklayın."
+  },
+  {
+    d: "2027-01-24", leg: "phuquoc", t: "Adaya ısınma", e: "🏖️",
+    b: [
+      ["Sabah", "Uzun kahvaltı, sonra kapının önündeki <b>Ong Lang plajı</b>. Sakin, ağaç gölgeli, deniz sığ."],
+      ["Öğleden sonra", "Havuz ve gölge. eSIM/SIM ve Grab hesabını burada test edin, şehre inmeden önce çalıştığından emin olun."],
+      ["Akşam", "Ong Lang'daki plaj lokantalarından birinde gün batımı yemeği — batı kıyısı, güneş denize iniyor."]
+    ],
+    tip: "Güneş 10:00–15:00 arası çok sert. Doğa'ya rashguard, hepinize 50+ krem.",
+    swap: "Hâlâ yorgunsanız bugünü de tamamen otelde geçirin — program kaçmaz, 8 gününüz var."
+  },
+  {
+    d: "2027-01-25", leg: "phuquoc", t: "VinWonders — tam gün", e: "🎢",
+    b: [
+      ["Sabah", "09:00'da kapıda olun, sabah kuyruk yok. Önce su parkı bölümü, serinken."],
+      ["Öğleden sonra", "En sıcak saatlerde akvaryum ve kapalı alanlar. Öğle yemeği park içinde."],
+      ["Akşam", "Gösteri varsa kalın, yoksa otele dönüp erken yemek — gün yorucu geçecek."]
+    ],
+    tip: "Mayo, yedek kıyafet, havlu, su ayakkabısı. Bileti <b>Klook'tan önceden</b> alın, kapıdan ucuza geliyor. Bazı oyunlarda boy sınırı var, girişte panoya bakın."
+  },
+  {
+    d: "2027-01-26", leg: "phuquoc", t: "Yavaş gün + Duong Dong akşamı", e: "🦑",
+    b: [
+      ["Sabah", "Plaj ve havuz. Dünkü parktan sonra herkesin buna ihtiyacı olacak."],
+      ["Öğleden sonra", "Duong Dong'a inin. Balık sosu fabrikası ya da inci çiftliği — ikisi de kısa durak, yarım saatlik."],
+      ["Akşam", "<b>Dinh Cau kayasında gün batımı</b>, sonra yürüme mesafesindeki gece pazarında deniz ürünleri."]
+    ],
+    tip: "Gece pazarında canlı seçip tarttırıyorsunuz: <b>kilo fiyatını tartıdan önce sorun ve teyit edin.</b> En sık yaşanan sürpriz bu."
+  },
+  {
+    d: "2027-01-27", leg: "phuquoc", t: "Güney: Bai Sao + teleferik", e: "🚡",
+    b: [
+      ["Sabah", "08:30'da çıkın. <b>Bai Sao</b>'ya ~45 dk. Un gibi beyaz kum, uzun süre sığ turkuaz su — Doğa için adanın en iyi plajı. Tur otobüsleri öğleden sonra geliyor, erken olun."],
+      ["Öğleden sonra", "Hon Thom teleferiği, Bai Sao'ya yakın. 8 km deniz üstünde; altınızda balıkçı tekneleri, karşıda su parkı."],
+      ["Akşam", "Dönüş yolunda An Thoi'de balık, sonra otele."]
+    ],
+    tip: "Ocak'ta deniz durgun, şnorkel için en iyi dönem.",
+    swap: "Teleferik rüzgârda kapanabiliyor — çıkmadan önce açık mı diye sorun. Kapalıysa <b>Bai Khem</b>'e geçin, 10 dakika uzakta ve dalgasız."
+  },
+  {
+    d: "2027-01-28", leg: "phuquoc", t: "Safari + Grand World", e: "🦒",
+    b: [
+      ["Sabah", "Vinpearl Safari açılışta (09:00) — otobüsle hayvanların arasından geçiyorsunuz, zürafa besleme bölümü çocukların favorisi. Yarım gün yeter."],
+      ["Öğleden sonra", "Otele dönün, havuz, en sıcak saatleri geçirin."],
+      ["Akşam", "Grand World — kanalda gondol, bambu müzesi, açık hava gösterisi. Gündüz boş, akşam canlanıyor."]
+    ],
+    tip: "Safari ve Grand World yan yana ama aralarında otele dönüp duş almak günü çok daha rahat kılıyor."
+  },
+  {
+    d: "2027-01-29", leg: "phuquoc", t: "Kuzey keşfi", e: "🌶️",
+    b: [
+      ["Sabah", "Kuzeye doğru: biber çiftliği ve arı çiftliği. Yol boyunca duraklar, hepsi kısa."],
+      ["Öğleden sonra", "Ganh Dau / Vung Bau tarafında sakin bir plajda öğle yemeği ve yüzme."],
+      ["Akşam", "Otelde yemek, erken yatış."]
+    ],
+    tip: "Phu Quoc biberi ve kaju iyi hediyelik — çiftlikten almak pazardan hem ucuz hem taze.",
+    swap: "Canınız yol istemiyorsa bugünü tamamen plaj günü yapın; kuzey kaçmaz."
+  },
+  {
+    d: "2027-01-30", leg: "phuquoc", t: "Adaya veda", e: "🐚",
+    b: [
+      ["Sabah", "Ham Ninh balıkçı köyü — ahşap iskele, buharda yengeç, sakin bir sabah."],
+      ["Öğleden sonra", "Son plaj ve havuz. Dönüşte bavulları toplayın."],
+      ["Akşam", "Bu 8 günde sevdiğiniz yerde son akşam yemeği."]
+    ],
+    tip: "Yarın sabah uçuş var: <b>2.000.000 ₫ depozitoyu çıkışta geri almayı unutmayın</b> ve nakitleri Saigon için ayırın."
+  },
+  {
+    d: "2027-01-31", leg: "saigon", t: "Saigon'a geçiş", e: "🏙️",
+    b: [
+      ["Sabah", "Otel çıkışı 11:30, havalimanına ~25 dk. Uçuş sabah saatlerinde olmalı."],
+      ["Öğleden sonra", "Saigon'a ~1 saat. Daireye 15:00 girişi — <b>7.005.566 ₫ nakit</b> hazır olsun, kart geçmiyor."],
+      ["Akşam", "Nguyen Hue yaya caddesi ve nehir kenarı. İlk Saigon akşamı için en doğru yer, daireye 5 dakika."]
+    ],
+    tip: "⚠️ Bu uçuş <b>henüz alınmadı</b>. Sabah kalkışlı bir bilet ayarlayın — öğleden sonraya kalırsa gün ziyan olur."
+  },
+  {
+    d: "2027-02-01", leg: "saigon", t: "Şehir klasikleri", e: "💌",
+    b: [
+      ["Sabah", "Merkez Postane ve karşısındaki Notre Dame. <b>Doğa buradan eve kartpostal atsın</b> — gezinin en güzel hatırası olabilir."],
+      ["Öğleden sonra", "Bağımsızlık Sarayı. 1960'larda donmuş bir bina; bodrumdaki komuta merkezi ve çatıdaki helikopter çocuk için en iyi kısmı."],
+      ["Akşam", "Su kuklası gösterisi (~50 dk, dil gerekmiyor), sonra Ben Thanh çevresinde sokak yemeği."]
+    ],
+    tip: "Öğle sıcağında kapalı mekânlarda olun. Su kuklası biletini sabahtan alın, akşam seansları doluyor."
+  },
+  {
+    d: "2027-02-02", leg: "saigon", t: "Mekong Deltası — tam gün", e: "🛶",
+    b: [
+      ["Sabah", "08:00 civarı tur kalkışı, şehirden ~2 saat yol."],
+      ["Öğleden sonra", "Sampan kayıkla hindistancevizi kanalları, meyve bahçesi, şeker atölyesi, bal çayı."],
+      ["Akşam", "~18:00 şehre dönüş. Daire yakınında hafif bir yemek, erken yatış."]
+    ],
+    tip: "Şapka, güneş kremi, sivrisinek kovucu. Tur almak en pratiği — kendi başınıza gitmek yarım gün daha sürer.",
+    swap: "Tarih ağır bassın derseniz <b>Cu Chi Tünelleri</b>. Ama ikisi aynı güne sığmaz, araları 4 saat. Doğa için Mekong daha eğlenceli."
+  },
+  {
+    d: "2027-02-03", leg: "saigon", t: "Doğa günü + Tết havası", e: "🌸",
+    b: [
+      ["Sabah", "Dam Sen su parkı (kaydıraklar) ya da Saigon Hayvanat Bahçesi (şehir içi, gölgeli). Doğa seçsin."],
+      ["Öğleden sonra", "Dinlenme ve hediyelik alışverişi. Ben Thanh'ta pazarlık: ilk fiyatın üçte birinden başlayıp yarısında anlaşın."],
+      ["Akşam", "<b>Şehir Tết süslerinde.</b> Nguyen Hue çiçek sokağı kuruluyor, her yerde kumquat ağaçları ve kırmızı fenerler. Gezinin en güzel fotoğraf gecesi."]
+    ],
+    tip: "Bavulu <b>bu akşam</b> toplayın. Yarın vakit olmayacak."
+  },
+  {
+    d: "2027-02-04", leg: "saigon", t: "Son gün — havalimanı", e: "🚕", hot: true,
+    b: [
+      ["Sabah", "Daire çıkışı 12:00. Bagajı resepsiyonda bırakıp son bir tur atın."],
+      ["Öğleden sonra", "Son yemek, kalan ₫'u harcayın. <b>15:30'da havalimanı yolunda olun.</b>"],
+      ["Akşam", "19:20 T5654 kalkış. Aşkabat'ta 01:00'de iniş."]
+    ],
+    tip: "⚠️ Bugün <b>Tết tatilinin ilk günü</b> — herkes memleketine gidiyor, trafik ağır ve havalimanı yoğun. 15:30 pazarlık konusu değil."
+  },
+  {
+    d: "2027-02-05", leg: "donus", t: "Eve dönüş", e: "🏠",
+    b: [
+      ["Gece", "01:00 Aşkabat, 03:40 kalkış."],
+      ["Sabah", "05:45 İstanbul. Hoş geldiniz — 14 gün, iki ada iki şehir, bir sürü phở."]
+    ],
+    tip: "Aşkabat aktarmasında soğuk olabiliyor, ince kaban el çantasında kalsın."
+  }
 ];
 
-/* Saigon günleri — tarihli */
-const SG_DAYS = [
-  { d: "2027-01-31", t: "Saigon'a geçiş", n: "Daireye 15:00'te giriş. Akşam Nguyen Hue yaya caddesinde ilk tur ve nehir kenarı." },
-  { d: "2027-02-01", t: "Şehir klasikleri", n: "Merkez Postane → Bağımsızlık Sarayı → Ben Thanh Pazarı. Akşam su kuklası gösterisi." },
-  { d: "2027-02-02", t: "Tam gün: Mekong ya da Cu Chi", n: "İkisini aynı güne sıkıştırmayın. Mekong çocukla daha eğlenceli, Cu Chi daha tarihî." },
-  { d: "2027-02-03", t: "Doğa günü + Tết hazırlığı", n: "Sabah Dam Sen su parkı ya da hayvanat bahçesi. Akşam şehir Tết süsleriyle dolu." },
-  { d: "2027-02-04", t: "Son gün · havalimanı", n: "Daire çıkışı 12:00, uçuş 19:20. Tết tatilinin ilk günü — en geç 15:30'da yola çıkın.", hot: true }
+/* Plan tutmazsa diye yedek fikirler */
+const SPARE = [
+  { e: "😴", t: "Hiçbir şey yapmama", d: "Havuz, kitap, uzun kahvaltı. 8 günlük adada bu da bir plan — hatta çoğu zaman en iyisi." },
+  { e: "🏖️", t: "Bai Khem", d: "Güneyin diğer yıldızı: yumuşak kum, dalgasız deniz. Teleferiğe yakın." },
+  { e: "🌊", t: "Long Beach", d: "Uzun kumsal, sıra sıra kafe ve şezlong. Duong Dong'a yürüme mesafesi." },
+  { e: "🐠", t: "Şnorkel turu", d: "An Thoi takımadaları. Ocak'ta deniz en durgun dönemde." },
+  { e: "🌳", t: "Milli park ormanı", d: "Adanın kuzeyi, serin ve gölgeli. Kısa yürüyüş parkurları." },
+  { e: "🏛️", t: "Savaş Kalıntıları Müzesi", d: "Saigon'un en önemli durağı ama 8 yaş için ağır. Bahçedeki uçak ve tankları gezip üst katları atlayın." }
 ];
 
 /* Yanımda ne var? — tip: beach | spot | food | park */

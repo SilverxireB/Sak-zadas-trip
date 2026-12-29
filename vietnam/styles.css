@@ -340,21 +340,64 @@ ul.ideas .e { font-size: 1.45rem; line-height: 1.2; flex-shrink: 0; }
 ul.ideas b { display: block; font-family: var(--disp); font-size: 1.02rem; }
 ul.ideas p { margin: 2px 0 0; font-size: 0.87rem; color: var(--ink-2); }
 
-ol.days { list-style: none; padding: 0; margin: 0; counter-reset: d; }
-ol.days li { position: relative; padding: 11px 0 11px 76px; border-bottom: 1px dashed var(--line); }
-ol.days li:last-child { border-bottom: none; }
-ol.days .dt {
-  position: absolute; left: 0; top: 12px; font-size: 0.74rem; font-weight: 800;
-  color: var(--gold); width: 64px; text-align: right;
+/* ---------- günlük plan kartları ---------- */
+.card.day { padding: 14px 16px 16px; }
+.card.day .day-top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
 }
-ol.days b { display: block; font-family: var(--disp); font-size: 1.02rem; }
-ol.days p { margin: 2px 0 0; font-size: 0.87rem; color: var(--ink-2); }
-ol.days li.now { background: var(--gold-l); border-radius: 12px; }
-ol.days li.now b::after {
-  content: "BUGÜN"; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em;
-  background: var(--gold); color: #fff; border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px;
+.day-no, .card.day .kicker {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
 }
-ol.days li.hot .dt { color: var(--coral-d); }
+.day-dt { font-size: 0.76rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.card.day h4 { font-size: 1.24rem; margin: 0 0 8px; display: flex; gap: 9px; align-items: baseline; }
+.card.day .day-e { font-size: 1.3rem; }
+.card.day.now { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-l), var(--sh); }
+.card.day.now .day-no::after {
+  content: " · BUGÜN"; color: var(--coral-d);
+}
+.card.day.past { opacity: 0.55; }
+.card.day.hot .day-no { color: var(--coral-d); }
+.card.day.today-plan { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-l), var(--sh); }
+
+ol.slots { list-style: none; padding: 0; margin: 0; }
+ol.slots li { display: flex; gap: 11px; padding: 7px 0; }
+ol.slots .sl {
+  flex-shrink: 0; width: 72px; font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--jade); padding-top: 3px;
+}
+ol.slots p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.tipline {
+  margin: 10px 0 0; padding: 9px 12px; background: var(--gold-l);
+  border-radius: 11px; font-size: 0.86rem; color: #7d5a10;
+}
+.swapline {
+  margin: 8px 0 0; padding: 9px 12px; background: var(--jade-l);
+  border-radius: 11px; font-size: 0.86rem; color: var(--jade);
+}
+.card.day .btn { width: 100%; text-align: center; }
+
+/* ---------- vize ---------- */
+.visa-ok { font-family: var(--disp); font-weight: 900; font-size: 1.05rem; color: var(--jade); margin: 0 0 10px; }
+.visa-band { display: flex; gap: 9px; }
+.visa-band div { flex: 1; background: var(--jade-l); border-radius: 13px; padding: 9px 12px; }
+.visa-band span {
+  display: block; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; color: var(--jade);
+}
+.visa-band b { font-family: var(--disp); font-size: 0.95rem; line-height: 1.25; display: block; }
+ul.visa-list { list-style: none; padding: 0; margin: 12px 0 4px; }
+ul.visa-list li {
+  display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+  padding: 9px 0; border-bottom: 1px dashed var(--line);
+}
+ul.visa-list li:last-child { border-bottom: none; }
+ul.visa-list b { font-family: var(--disp); font-size: 1rem; min-width: 56px; }
+.vno { font-weight: 800; font-size: 0.84rem; color: var(--coral-d); }
+.vcode {
+  flex-basis: 100%; font-size: 0.74rem; color: var(--ink-2);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em; word-break: break-all;
+}
 
 /* ---------- tet ---------- */
 ul.tet-list { list-style: none; padding: 0; margin: 10px 0 0; }
