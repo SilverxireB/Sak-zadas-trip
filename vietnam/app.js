@@ -175,6 +175,25 @@
       "<a class='btn ghost' href='" + tel(s.phone) + "'>📞 " + s.phone + "</a></div>";
   }).join("");
 
+  /* ---- alınacak biletler ---- */
+  $("#ticketList").innerHTML = TICKETS.map(function (k) {
+    return "<article class='card tk" + (k.hot ? " hot" : "") + "'>" +
+      "<div class='tk-top'><span class='tk-e'>" + k.e + "</span>" +
+      "<h4>" + k.t + "</h4>" +
+      (k.badge ? "<span class='tk-b'>" + k.badge + "</span>" : "") + "</div>" +
+      (k.lede ? "<p class='tk-lede'>" + k.lede + "</p>" : "") +
+      "<dl class='tk-rows'>" + k.rows.map(function (r) {
+        return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
+      }).join("") + "</dl>" +
+      (k.best ? "<p class='tk-best'>✅ " + k.best + "</p>" : "") +
+      (k.why ? "<p class='tk-why'>" + k.why + "</p>" : "") +
+      "<ul class='tk-notes'>" + k.notes.map(function (n) {
+        return "<li>" + n + "</li>";
+      }).join("") + "</ul>" +
+      (k.cta ? "<a class='btn' href='" + k.cta.u + "' target='_blank' rel='noopener'>" +
+        k.cta.l + " →</a>" : "") + "</article>";
+  }).join("");
+
   $("#spareList").innerHTML = SPARE.map(function (x) {
     return "<li><span class='e'>" + x.e + "</span><div><b>" + x.t + "</b><p>" + x.d + "</p></div></li>";
   }).join("");

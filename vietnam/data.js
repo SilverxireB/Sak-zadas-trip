@@ -96,7 +96,7 @@ const TRIP = {
 
   todos: [
     { id: "ucus", t: "Phu Quoc → Saigon uçuşu (31 Ocak) alınmadı",
-      d: "Elimizde sadece gidiş var. Otel çıkışı 11:30, Saigon girişi 15:00 — sabah uçuşu ideal.",
+      d: "Otel çıkışı 11:30, daire girişi 15:00 — 13:00-15:00 arası kalkış ideal. Tết yaklaşıyor, seferler doluyor.",
       cta: "Uçuş ara", url: "https://www.google.com/travel/flights?q=PQC%20to%20SGN%2031%20January%202027" },
     { id: "nakit", t: "Nakit ₫ planı",
       d: "Saigon dairesi sadece nakit (7.005.566 ₫) + Phu Quoc depozitosu (2.000.000 ₫). Toplam ~9 milyon ₫ hazır olmalı.",
@@ -322,6 +322,81 @@ const SPARE = [
   { e: "🐠", t: "Şnorkel turu", d: "An Thoi takımadaları. Ocak'ta deniz en durgun dönemde." },
   { e: "🌳", t: "Milli park ormanı", d: "Adanın kuzeyi, serin ve gölgeli. Kısa yürüyüş parkurları." },
   { e: "🏛️", t: "Savaş Kalıntıları Müzesi", d: "Saigon'un en önemli durağı ama 8 yaş için ağır. Bahçedeki uçak ve tankları gezip üst katları atlayın." }
+];
+
+/* ------------------------------------------------------------------
+   ALINACAK BİLETLER — araştırmayla doldurulmuş karar kartları.
+   Fiyatlar Aralık 2026 taramasıdır ve kaynaklar arasında oynuyor;
+   her kartta "almadan önce teyit et" notu var. Uydurma yok: emin
+   olmadığım yerde soru olarak bırakıldı.
+   ------------------------------------------------------------------ */
+const TICKETS = [
+  {
+    id: "ucus",
+    e: "✈️",
+    t: "Phu Quoc → Saigon · 31 Ocak",
+    badge: "ACİL",
+    hot: true,
+    lede: "Gezinin tek eksik bileti. Her gün pahalılaşıyor.",
+    rows: [
+      ["Süre", "~1 sa 5 dk, aktarmasız"],
+      ["Sefer", "Günde ~19 uçuş, 07:00 – 22:00 arası"],
+      ["Havayolu", "Vietnam Airlines (en çok sefer), VietJet, Vietravel, Sun PhuQuoc"],
+      ["Fiyat", "Tek yön ~780.000 – 2.710.000 ₫ (erken alana ucuz)"]
+    ],
+    best: "Kalkış için en iyi aralık: 13:00 – 15:00",
+    why: "Cavella çıkışı 11:30, havalimanı ~35 dk, iç hatta 45 dk önce orada olmak gerek — " +
+      "yani 13:00'ten önceye yetişmek koşturmaca olur. 14:00 kalkış Saigon'a ~15:05'te indirir, " +
+      "daire girişi zaten 15:00. Sabah uçuşu alırsak hem odadan erken atılırız hem Saigon'da " +
+      "bavullarla beklersiniz.",
+    notes: [
+      "<b>Bagaja dikkat:</b> yanınızda 46 kg var. VietJet ve Vietravel'de bagaj ayrı ücretli; " +
+      "Vietnam Airlines'ta genelde dahil. Ucuz görünen bilet bagajla pahalıya gelebilir — " +
+      "karşılaştırırken bagajı da fiyata katın.",
+      "<b>Tết baskısı:</b> 2027 Tết 6 Şubat, resmî tatil 4–10 Şubat. Aralık sonu itibarıyla " +
+      "uygun saatli iç hat seferleri %90 doluluğa ulaştı, bazıları tükendi. 1 Şubat'tan sonra " +
+      "fiyatlar 2–3 katına çıkıyor. 31 Ocak henüz zirvenin hemen öncesi — <b>bugün alın</b>."
+    ],
+    cta: { l: "Uçuşlara bak", u: "https://www.google.com/travel/flights?q=PQC%20to%20SGN%2031%20January%202027" }
+  },
+  {
+    id: "parklar",
+    e: "🎢",
+    t: "VinWonders · Safari · Grand World",
+    lede: "Planda 25 Ocak VinWonders, 28 Ocak Safari + Grand World var.",
+    rows: [
+      ["2 günlük kombo", "1.700.000 ₫ yetişkin · 1.300.000 ₫ çocuk — Grand World dahil"],
+      ["1 günlük kombo", "1.500.000 ₫ · 1.100.000 ₫ — ama ikisi aynı gün olmalı"],
+      ["Tek tek", "VinWonders ~1.050.000 ₫ · Safari 850.000 – 950.000 ₫"]
+    ],
+    best: "2 günlük kombo planımıza birebir oturuyor",
+    why: "Parkları iki ayrı güne yaydığımız için 1 günlük kombo işimize yaramaz. 2 günlük kombo " +
+      "hem Grand World'ü kapsıyor (zaten 28'inde oraya gidiyoruz) hem de tek tek almaktan ucuz.",
+    notes: [
+      "<b>Satın almadan şunu sorun:</b> 2 günlük kombonun iki günü <b>ardışık</b> olmak zorunda mı? " +
+      "Planda 25 ile 28 arasında üç gün var. Zorunluysa ya günleri yan yana getiririz ya tek tek alırız.",
+      "<b>Çocuk fiyatı yaşa değil boya göre:</b> 100–140 cm arası çocuk tarifesi. Doğa 8 yaşında, " +
+      "muhtemelen bu aralıkta — gitmeden boyunu ölçün, kasada tartışma çıkmasın."
+    ],
+    cta: { l: "VinWonders resmî site", u: "https://vinwonders.com/en/" }
+  },
+  {
+    id: "teleferik",
+    e: "🚡",
+    t: "Hon Thom teleferiği",
+    lede: "27 Ocak planında, Bai Sao'dan sonra.",
+    rows: [
+      ["Fiyat", "850.000 ₫ yetişkin · 700.000 ₫ çocuk (1 – 1,4 m)"],
+      ["Dahil", "Gidiş-dönüş teleferik + Aquatopia su parkı + Exotica"],
+      ["Uzunluk", "Dünyanın en uzun deniz üstü teleferiği, ~8 km"]
+    ],
+    notes: [
+      "Bilet su parkını da kapsıyor — <b>mayo ve havlu götürün</b>, yoksa yarısını boşa harcarız.",
+      "<b>Çalışma saatleri kaynaklara göre değişiyor</b> (bazıları 09:00–17:00 diyor, bazıları " +
+      "aralıklı seanslar). Gitmeden önce o günün saatini doğrulayın; sabah gidip kapalı bulmayalım."
+    ],
+    cta: null
+  }
 ];
 
 /* Yanımda ne var? — tip: beach | spot | food | park */

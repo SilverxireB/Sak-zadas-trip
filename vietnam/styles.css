@@ -378,6 +378,43 @@ ol.slots p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
 }
 .card.day .btn { width: 100%; text-align: center; }
 
+/* ---------- alınacak biletler ---------- */
+.card.tk { padding: 15px 16px 16px; }
+.card.tk.hot { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(226, 85, 47, 0.12), var(--sh); }
+.tk-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 4px; }
+.tk-e { font-size: 1.35rem; }
+.card.tk h4 { font-size: 1.16rem; margin: 0; flex: 1; min-width: 0; }
+.tk-b {
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; color: #fff;
+  background: var(--coral-d); border-radius: 999px; padding: 4px 10px;
+}
+.tk-lede { margin: 0 0 11px; font-size: 0.86rem; color: var(--ink-2); }
+dl.tk-rows {
+  margin: 0 0 11px; padding: 11px 13px; background: var(--paper-2, #f4eee5);
+  border-radius: 13px; font-size: 0.85rem;
+}
+dl.tk-rows dt {
+  float: left; clear: left; width: 94px; font-weight: 800; color: var(--jade);
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px;
+}
+dl.tk-rows dd { margin: 0 0 7px 102px; line-height: 1.45; }
+dl.tk-rows dd:last-child { margin-bottom: 0; }
+.tk-best {
+  margin: 0 0 8px; font-family: var(--disp); font-weight: 900;
+  font-size: 1rem; color: var(--jade);
+}
+.tk-why { margin: 0 0 11px; font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
+ul.tk-notes { list-style: none; padding: 0; margin: 0; }
+ul.tk-notes li {
+  position: relative; padding: 9px 12px 9px 34px; margin-bottom: 7px;
+  background: var(--gold-l); border-radius: 12px; font-size: 0.85rem; line-height: 1.5;
+}
+ul.tk-notes li::before {
+  content: "！"; position: absolute; left: 12px; top: 9px;
+  font-weight: 900; color: var(--gold); font-size: 0.85rem;
+}
+.card.tk .btn { width: 100%; text-align: center; margin-top: 4px; }
+
 /* ---------- en üstteki hızlı erişim şeridi ---------- */
 .quickbar {
   display: flex; gap: 14px; overflow-x: auto; padding: 2px 16px 10px;
