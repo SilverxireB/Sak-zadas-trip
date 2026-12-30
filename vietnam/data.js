@@ -14,9 +14,9 @@ const TRIP = {
     { key: "yol", name: "Yol", sub: "İstanbul → Aşkabat → Saigon → Phu Quoc",
       from: "2027-01-22T07:20:00+03:00", to: "2027-01-23T09:00:00+07:00", mood: "night" },
     { key: "phuquoc", name: "Phu Quoc", sub: "Ada günleri · Ong Lang",
-      from: "2027-01-23T09:00:00+07:00", to: "2027-01-31T12:00:00+07:00", mood: "island" },
+      from: "2027-01-23T09:00:00+07:00", to: "2027-01-31T18:00:00+07:00", mood: "island" },
     { key: "saigon", name: "Saigon", sub: "Şehir günleri · District 4",
-      from: "2027-01-31T12:00:00+07:00", to: "2027-02-04T16:00:00+07:00", mood: "city" },
+      from: "2027-01-31T18:00:00+07:00", to: "2027-02-04T16:00:00+07:00", mood: "city" },
     { key: "donus", name: "Dönüş", sub: "Saigon → Aşkabat → İstanbul",
       from: "2027-02-04T16:00:00+07:00", to: "2027-02-05T05:45:00+03:00", mood: "night" }
   ],
@@ -36,15 +36,15 @@ const TRIP = {
     { dir: "out", code: "VJ329", line: "VietJet", from: "Saigon SGN", to: "Phu Quoc PQC",
       dep: "2027-01-23T06:50:00+07:00", arr: "2027-01-23T07:55:00+07:00", note: "PNR 7T9WNA · 20 kg" },
 
-    { dir: "back", code: "—", line: "Alınmadı", from: "Phu Quoc PQC", to: "Saigon SGN",
-      dep: "2027-01-31T09:00:00+07:00", arr: "2027-01-31T10:05:00+07:00", missing: true,
-      note: "Bu uçuş henüz alınmadı" },
+    { dir: "back", code: "VJ332", line: "VietJet", from: "Phu Quoc PQC", to: "Saigon SGN T1",
+      dep: "2027-01-31T18:00:00+07:00", arr: "2027-01-31T19:05:00+07:00",
+      note: "Trip.com 1653720097641437 · 20 kg × 3 · iç hat T1" },
     { dir: "back", code: "T5654", line: "Turkmenistan", from: "Saigon SGN", to: "Aşkabat ASB",
       dep: "2027-02-04T19:20:00+07:00", arr: "2027-02-05T01:00:00+05:00", note: "Tết tatilinin ilk günü — erken çıkın" },
     { dir: "back", code: "T5915", line: "Turkmenistan", from: "Aşkabat ASB", to: "İstanbul IST",
       dep: "2027-02-05T03:40:00+05:00", arr: "2027-02-05T05:45:00+03:00", note: "Sabah 05:45'te evdeyiz" }
   ],
-  flightNote: "Turkmenistan 46 kg · VietJet 20 kg (+7 kg kabin) · 1.783 $ ödendi",
+  flightNote: "Turkmenistan 46 kg · VietJet 20 kg kişi başı (+7 kg kabin) · 1.783 $ + 8.509 ₺ ödendi. Tüm biletler alındı.",
 
   stays: [
     {
@@ -95,12 +95,12 @@ const TRIP = {
   },
 
   todos: [
-    { id: "ucus", t: "Phu Quoc → Saigon uçuşu (31 Ocak) alınmadı",
-      d: "Otel çıkışı 11:30, daire girişi 15:00 — 13:00-15:00 arası kalkış ideal. Tết yaklaşıyor, seferler doluyor.",
-      cta: "Uçuş ara", url: "https://www.google.com/travel/flights?q=PQC%20to%20SGN%2031%20January%202027" },
     { id: "nakit", t: "Nakit ₫ planı",
       d: "Saigon dairesi sadece nakit (7.005.566 ₫) + Phu Quoc depozitosu (2.000.000 ₫). Toplam ~9 milyon ₫ hazır olmalı.",
-      cta: null, url: null }
+      cta: null, url: null },
+    { id: "gecvaris", t: "OlaStay'e geç varışı haber verin",
+      d: "Daire girişi 15:00 yazıyor ama uçuş 19:05'te iniyor; apartmana ~20:00'de varacaksınız. Karşılayan kimse olmazsa kapıda kalırsınız.",
+      cta: "Ara", url: "tel:+84839686811" }
   ],
 
   cash: {
@@ -256,16 +256,17 @@ const DAYS = [
       ["Öğleden sonra", "Son plaj ve havuz. Dönüşte bavulları toplayın."],
       ["Akşam", "Bu 8 günde sevdiğiniz yerde son akşam yemeği."]
     ],
-    tip: "Yarın sabah uçuş var: <b>2.000.000 ₫ depozitoyu çıkışta geri almayı unutmayın</b> ve nakitleri Saigon için ayırın."
+    tip: "Yarın akşam uçuş var ama gün adada geçecek. Yine de bavulları bu akşam toplayın: <b>2.000.000 ₫ depozitoyu çıkışta geri almayı unutmayın</b> ve nakitleri Saigon için ayırın."
   },
   {
-    d: "2027-01-31", leg: "saigon", t: "Saigon'a geçiş", e: "🏙️",
+    d: "2027-01-31", leg: "saigon", t: "Adada son gün, akşam Saigon", e: "🛫",
     b: [
-      ["Sabah", "Otel çıkışı 11:30, havalimanına ~25 dk. Uçuş sabah saatlerinde olmalı."],
-      ["Öğleden sonra", "Saigon'a ~1 saat. Daireye 15:00 girişi — <b>7.005.566 ₫ nakit</b> hazır olsun, kart geçmiyor."],
-      ["Akşam", "Nguyen Hue yaya caddesi ve nehir kenarı. İlk Saigon akşamı için en doğru yer, daireye 5 dakika."]
+      ["Sabah", "Son kahvaltı, son deniz. Odadan 11:30'da çıkıyoruz ama <b>otelde kalabiliriz</b> — bavulları resepsiyona bırakıp havuzu ve sahili kullanın."],
+      ["Öğleden sonra", "Acelesiz bir öğle yemeği. <b>16:30 gibi havalimanına</b> doğru yola çıkın: ~35 dk yol, iç hatta 45 dk önce olmak yeter. Duş imkânı varsa uçuştan önce kullanın."],
+      ["Akşam", "<b>VJ332 · 18:00 → 19:05</b>, Tan Son Nhat <b>T1 (iç hat)</b>. Grab'i terminalden çağırın, District 4'e ~30-40 dk. Daireye ~20:00'de varırsınız — <b>7.005.566 ₫ nakit</b> elinizde hazır olsun, kart geçmiyor."]
     ],
-    tip: "⚠️ Bu uçuş <b>henüz alınmadı</b>. Sabah kalkışlı bir bilet ayarlayın — öğleden sonraya kalırsa gün ziyan olur."
+    tip: "Geç varış: OlaStay'e önceden haber verin (girişi 15:00 yazıyor, biz 20:00'de geleceğiz). Doğa uçakta acıkır — havalimanında bir şeyler atıştırın, Saigon'da yemek arayışı 21:00'i bulur.",
+    swap: "Yorgunsanız ilk akşam dışarı çıkmayın. Nguyen Hue yaya caddesi yarın da orada; daireye yerleşip erken yatmak kötü bir plan değil."
   },
   {
     d: "2027-02-01", leg: "saigon", t: "Şehir klasikleri", e: "💌",
@@ -333,31 +334,30 @@ const SPARE = [
 const TICKETS = [
   {
     id: "ucus",
-    e: "✈️",
-    t: "Phu Quoc → Saigon · 31 Ocak",
-    badge: "ACİL",
-    hot: true,
-    lede: "Gezinin tek eksik bileti. Her gün pahalılaşıyor.",
+    e: "✅",
+    t: "Phu Quoc → Saigon · alındı",
+    badge: "TAMAM",
+    good: true,
+    lede: "Gezinin bütün biletleri artık elimizde.",
     rows: [
-      ["Süre", "~1 sa 5 dk, aktarmasız"],
-      ["Sefer", "Günde ~19 uçuş, 07:00 – 22:00 arası"],
-      ["Havayolu", "Vietnam Airlines (en çok sefer), VietJet, Vietravel, Sun PhuQuoc"],
-      ["Fiyat", "Tek yön ~780.000 – 2.710.000 ₫ (erken alana ucuz)"]
+      ["Uçuş", "VietJet <b>VJ332</b> · 31 Ocak 18:00 → 19:05"],
+      ["Terminal", "Phú Quốc → Tân Sơn Nhất <b>T1 (iç hat)</b>"],
+      ["Bagaj", "Kişi başı <b>20 kg</b> + 7 kg kabin → toplam 60 kg"],
+      ["Kayıt", "Trip.com 1653720097641437 · 8.508,86 ₺ (3 kişi)"]
     ],
-    best: "Kalkış için en iyi aralık: 13:00 – 15:00",
-    why: "Cavella çıkışı 11:30, havalimanı ~35 dk, iç hatta 45 dk önce orada olmak gerek — " +
-      "yani 13:00'ten önceye yetişmek koşturmaca olur. 14:00 kalkış Saigon'a ~15:05'te indirir, " +
-      "daire girişi zaten 15:00. Sabah uçuşu alırsak hem odadan erken atılırız hem Saigon'da " +
-      "bavullarla beklersiniz.",
+    best: "Bagaj yettiği için doğru tercih",
+    why: "Yanınızda 46 kg var, hak 60 kg — ek bagaj ücreti ödemeyeceksiniz. Akşam uçuşu " +
+      "adada tam bir gün daha kazandırıyor: oda 11:30'da boşalsa da otelde kalıp havuzu ve " +
+      "sahili kullanabilirsiniz. Karşılığında ilk Saigon akşamı gidiyor — daireye ~20:00'de " +
+      "varacaksınız, o akşamı yolculuk akşamı sayın.",
     notes: [
-      "<b>Bagaja dikkat:</b> yanınızda 46 kg var. VietJet ve Vietravel'de bagaj ayrı ücretli; " +
-      "Vietnam Airlines'ta genelde dahil. Ucuz görünen bilet bagajla pahalıya gelebilir — " +
-      "karşılaştırırken bagajı da fiyata katın.",
-      "<b>Tết baskısı:</b> 2027 Tết 6 Şubat, resmî tatil 4–10 Şubat. Aralık sonu itibarıyla " +
-      "uygun saatli iç hat seferleri %90 doluluğa ulaştı, bazıları tükendi. 1 Şubat'tan sonra " +
-      "fiyatlar 2–3 katına çıkıyor. 31 Ocak henüz zirvenin hemen öncesi — <b>bugün alın</b>."
+      "<b>Daireye geç varış:</b> OlaStay girişi 15:00 yazıyor, siz 20:00'de geleceksiniz. " +
+      "Önceden haber verin ve <b>7.005.566 ₫ nakdi</b> ayrı bir zarfta hazır tutun — " +
+      "kart geçmiyor, gece saatinde bankamatik aramak istemezsiniz.",
+      "<b>Havalimanında yiyin:</b> 19:05 inişten sonra bavul, Grab ve yol derken daire 20:00'yi " +
+      "bulur. Doğa için PQC'de bir şeyler atıştırmak, Saigon'da 21:00'de yemek aramaktan iyi."
     ],
-    cta: { l: "Uçuşlara bak", u: "https://www.google.com/travel/flights?q=PQC%20to%20SGN%2031%20January%202027" }
+    cta: { l: "Rezervasyonu aç", u: "https://tr.trip.com/flightsorder/vieworder?orderid=1653720097641437" }
   },
   {
     id: "parklar",

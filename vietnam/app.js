@@ -180,7 +180,7 @@
     return "<article class='card tk" + (k.hot ? " hot" : "") + "'>" +
       "<div class='tk-top'><span class='tk-e'>" + k.e + "</span>" +
       "<h4>" + k.t + "</h4>" +
-      (k.badge ? "<span class='tk-b'>" + k.badge + "</span>" : "") + "</div>" +
+      (k.badge ? "<span class='tk-b" + (k.good ? " ok" : "") + "'>" + k.badge + "</span>" : "") + "</div>" +
       (k.lede ? "<p class='tk-lede'>" + k.lede + "</p>" : "") +
       "<dl class='tk-rows'>" + k.rows.map(function (r) {
         return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
@@ -497,6 +497,7 @@
       return "<li>🏨 <b>" + s.name + "</b> — " + s.ref + " · <a href='" + tel(s.phone) + "'>" + s.phone + "</a></li>";
     }).join("") +
     "<li>✈️ VietJet VJ329 — PNR <b>7T9WNA</b> (23 Oca 06:50)</li>" +
+    "<li>✈️ VietJet VJ332 — Trip.com <b>1653720097641437</b> (31 Oca 18:00)</li>" +
     TRIP.visas.people.map(function (p) {
       return "<li>🛂 <b>" + p.who + "</b> e-vize — " + p.no + "</li>";
     }).join("");

@@ -388,6 +388,7 @@ ol.slots p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
   font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; color: #fff;
   background: var(--coral-d); border-radius: 999px; padding: 4px 10px;
 }
+.tk-b.ok { background: var(--jade); }
 .tk-lede { margin: 0 0 11px; font-size: 0.86rem; color: var(--ink-2); }
 dl.tk-rows {
   margin: 0 0 11px; padding: 11px 13px; background: var(--paper-2, #f4eee5);

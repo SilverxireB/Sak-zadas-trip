@@ -7,7 +7,7 @@ var TRIP_FACTS = [
   "PHU QUOC: 23–31 Ocak, 8 gece, Cavella Phu Quoc Resort (Ong Lang, batı kıyısı). Kahvaltı dahil. Girişte 2.000.000 ₫ nakit depozito. Çıkış 31 Oca 11:30.",
   "SAIGON: 31 Ocak – 4 Şubat, 4 gece, OlaStay Serviced Apartments, 153 Bến Vân Đồn, District 4. SADECE NAKİT ödeme: 7.005.566 ₫. Çıkış 4 Şub 12:00.",
   "DÖNÜŞ: 4 Şub 19:20 Saigon→Aşkabat (T5654), 5 Şub 03:40 Aşkabat→İstanbul (T5915), 05:45 iniş.",
-  "AÇIK KONU: 31 Ocak Phu Quoc→Saigon uçuşu HENÜZ ALINMADI. Sorulursa hatırlat. ~1 saatlik uçuş, günde ~19 sefer, tek yön ~780.000-2.710.000 ₫. En iyi kalkış 13:00-15:00 (otel çıkışı 11:30, daire girişi 15:00). 46 kg bagaj var: VietJet/Vietravel'de bagaj ayrı ücretli, Vietnam Airlines'ta genelde dahil. Tết yüzünden seferler doluyor, 1 Şubat'tan sonra fiyat 2-3 kat.",
+  "İÇ HAT (alındı): 31 Ocak VietJet VJ332, Phu Quoc 18:00 → Saigon 19:05, Tan Son Nhat T1 iç hat terminali. Kişi başı 20 kg kayıtlı bagaj + 7 kg kabin. Trip.com kaydı 1653720097641437. Otel odası 11:30'da boşalıyor ama gün adada geçiyor; daireye ~20:00'de varılıyor, o yüzden ilk Saigon akşamı yolculuk akşamı sayılmalı.",
   "PARK BİLETLERİ: VinWonders+Safari 2 günlük kombo (Grand World dahil) 1.700.000 ₫ yetişkin / 1.300.000 ₫ çocuk; 1 günlük kombo 1.500.000/1.100.000 ama ikisi aynı gün olmalı. Hon Thom teleferiği 850.000 ₫ yetişkin / 700.000 ₫ çocuk, su parkı dahil (mayo götürün). Çocuk tarifesi boya göre: 100-140 cm. Fiyatlar Aralık 2026 taraması, teyit edilmeli.",
   "VİZE: Üçünün de e-vizesi ALINDI. Tek girişli, turist, 23 Ocak – 10 Şubat 2027 arası geçerli. Tek giriş olduğu için Vietnam'dan ara çıkış yapılamaz.",
   "TẾT: 2027 Ay Yılbaşı 6 Şubat, resmî tatil 4–10 Şubat. Dönüş günleri (4 Şubat) tatilin ilk günü: trafik ağır, havalimanına erken çıkmalılar (15:30).",
